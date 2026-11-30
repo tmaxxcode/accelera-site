@@ -2,7 +2,7 @@
 import Term from '../ui/Term.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
-import { prices, terms } from '../../config/offer';
+import { terms, audit, showSitePrice, prices } from '../../config/offer';
 import Lift from '../premium/Lift.tsx';
 
 /* premium: main-site pricing page only (cinematic upgrade). /lp/ pages leave it off and render exactly as before. */
@@ -11,7 +11,7 @@ const { premium = false } = Astro.props as { premium?: boolean };
 const parts = [
   {
     name: 'A website that gets found',
-    price: prices.site,
+    price: showSitePrice ? prices.site : { value: 'Ask about your website', approved: true },
     points: [
       'Built to show up when people search your trade and your city',
       'Your phone number one tap away on every page',
@@ -20,24 +20,24 @@ const parts = [
     extra: prices.payment,
   },
   {
-    name: 'Online booking',
-    price: prices.booking,
+    name: 'A free website audit',
+    price: audit,
     points: [
-      'Customers pick a job, a time and an address',
-      'No account or password for them',
-      'You get a text for every booked job',
+      'Review your site on mobile',
+      'Check the contact path',
+      'Identify the next improvements',
     ],
-    extra: terms.guarantee,
+    extra: audit,
   },
   {
-    name: 'After-hours answering',
-    price: prices.answering,
+    name: 'Content packages',
+    price: { value: 'Motion graphics and carousels', approved: true },
     points: [
-      'Calls get answered nights, weekends and holidays',
-      'The address gets read back and confirmed',
-      'The job lands on your calendar and you get a text',
+      'Short motion-graphics reels',
+      'Content for your business',
+      'Carousels available on request',
     ],
-    extra: terms.guarantee,
+    extra: audit,
   },
 ];
 ---
@@ -45,7 +45,7 @@ const parts = [
   <div class="container">
     <div class="offer__head">
       <h2 id="offer-h">One local team. Three parts. Take what you need.</h2>
-      <p class="offer__lead">Start with the website. Add booking or after-hours answering when you want them.</p>
+      <p class="offer__lead">Explore website builds, free website audits and content packages.</p>
     </div>
 
     <ul class="offer__grid" role="list" data-premium={premium ? 'pricing' : undefined}>
