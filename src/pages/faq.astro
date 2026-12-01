@@ -3,26 +3,26 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/site/PageHero.astro';
 import Section from '../components/site/Section.astro';
 import FaqList from '../components/site/FaqList.astro';
-import AuditForm from '../components/lp/AuditForm.astro';
+import AuditCta from '../components/site/AuditCta.astro';
 import { breadcrumbSchema, faqSchema } from '../config/schema';
 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq/' }];
 const general = [
-  { q: 'What does Accelera do?', a: 'We build websites, add online booking and set up after-hours call answering for plumbers, roofers, auto repair shops and contractors in the Twin Cities.' },
+  { q: 'What does Accelera do?', a: 'We build websites, run free website audits and make short videos for plumbers, roofers, auto repair shops and contractors in the Twin Cities.' },
   { q: 'Where do you work?', a: 'Only in the seven-county Twin Cities metro: Hennepin, Ramsey, Dakota, Anoka, Washington, Scott and Carver counties.' },
-  { q: 'What is the free audit?', a: 'Tyler checks your website, your booking and how your calls are handled. You get a short list of what to fix, even if you never hire us.' },
-  { q: 'Do I have to buy everything?', a: 'No. Start with the website. Add booking or after-hours answering when you want them.' },
+  { q: 'What is the free audit?', a: 'Tyler checks how fast your site loads on a phone, how it works on a phone, your Google Business Profile and how easy it is to call or book you. You get a short written report with the top three fixes, even if you never hire us.' },
+  { q: 'Do I have to buy everything?', a: 'No. Start with the free audit. Then pick a website, a content package, both, or nothing.' },
 ];
 const owners = [
   { q: 'I already paid an agency for search rankings and got nothing. Why is this different?', a: 'You pay for a finished site you can see and check, and nothing goes live until you approve it. No one can promise a ranking, and we will not.' },
-  { q: 'My spouse already takes the calls. Why would I need this?', a: 'Keep them on it. We cover the hours they are off: nights, weekends and holidays. Under 3% of callers who reach voicemail leave a message, according to Invoca.' },
+  { q: 'I get most of my work from word of mouth. Why do I need a website?', a: 'People who hear your name still look you up before they call. The site is where they check that you are real, that you do their kind of job and how to reach you.' },
   { q: 'I am too busy for a project like this.', a: 'Your part is one 15-minute call and one look at the finished site. We do the rest. There is no app or login to learn.' },
   { q: 'How do I know your numbers are real?', a: 'Every number on this site names its source, with a link where one exists. Where we checked something ourselves, we say so and say how many businesses we checked.' },
 ];
 ---
 <SiteLayout
   title="FAQ | Accelera, Twin Cities"
-  description="Straight answers about Accelera's websites, online booking and after-hours answering for Twin Cities trades."
+  description="Straight answers about Accelera's websites, free website audits and content packages for Twin Cities trades."
   schema={[breadcrumbSchema(Astro.site!, crumbs), faqSchema([...general, ...owners])]}
 >
   <PageHero title="Straight answers" lead="The questions owners ask us most, answered in plain words." crumbs={crumbs} />
@@ -32,5 +32,5 @@ const owners = [
   <Section id="owners" title="What owners push back on" layout="split" tone="card">
     <FaqList items={owners} name="owners" />
   </Section>
-  <AuditForm />
+  <AuditCta />
 </SiteLayout>

@@ -1,16 +1,11 @@
 ---
-/*
-  /lp/trades — LONG variant, all-trades angle (Tyler 2026-11-15). noindex.
-  A/B pair: /lp/trades-quick (short). Sections follow PLAN.md "Page anatomy".
-*/
-import LongLanding from '../../components/lp/LongLanding.astro';
-import { stats } from '../../config/stats';
+/* /lp/trades: ad landing page, noindex. One action: the free website audit. */
+import LandingPage from '../../components/lp/LandingPage.astro';
 ---
-<LongLanding
-  title="Never miss the 2 a.m. job | Accelera, Twin Cities"
-  description="Website, online booking and after-hours call answering for Twin Cities plumbers, roofers, auto shops and contractors."
+<LandingPage
+  title="Free Website Audit for Twin Cities Trades | Accelera"
+  description="A free website audit for Twin Cities plumbers, roofers, auto shops and contractors. Speed, mobile, Google profile and contact path, in a short report."
   variant="trades-long"
-  headline="The phone rings at 2 a.m. The job still gets booked."
-  sub="We give Twin Cities plumbers, roofers, auto shops and contractors a website, online booking and after-hours call answering. One local team sets it all up."
-  proof={[stats.unanswered, stats.voicemail, stats.bookOnCall]}
+  headline="Get a free website audit for your trade business"
+  sub="Send us your web address. Tyler checks your site and sends a short written report with the top three fixes. Twin Cities only."
 />

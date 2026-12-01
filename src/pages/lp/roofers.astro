@@ -1,20 +1,11 @@
 ---
-/* /lp/roofers — roofing ad set. LONG layout. noindex. Stats: 99 Calls roofing subset + Invoca. */
-import LongLanding from '../../components/lp/LongLanding.astro';
-import { stats } from '../../config/stats';
+/* /lp/roofers: ad landing page, noindex. One action: the free website audit. */
+import LandingPage from '../../components/lp/LandingPage.astro';
 ---
-<LongLanding
-  title="Book the storm calls | Accelera for Twin Cities roofers"
-  description="Website, online booking and after-hours call answering for Twin Cities roofers."
+<LandingPage
+  title="Free Website Audit for Twin Cities Roofers | Accelera"
+  description="A free website audit for Twin Cities roofers: speed on a phone, mobile layout, Google profile and how easy it is to reach you."
   variant="roofers"
-  headline="The storm hits at night. The roof job still gets booked."
-  sub="We give Twin Cities roofers a website, online booking and after-hours call answering. One local team sets it all up."
-  proof={[stats.roofers, stats.voicemail, stats.bookOnCall]}
-  call={{
-    quote: 'The storm tore shingles off. Water is getting in.',
-    job: 'Roof leak check, Wed 8:00 a.m.',
-    sms: 'New job booked: roof leak check, Maplewood, Wed 8:00 a.m. Address confirmed.',
-  }}
-  trade="roofing"
-  jobs={['Roof leak', 'Storm or hail damage', 'Ice dam', 'Estimate for a new roof']}
+  headline="A free website audit for Twin Cities roofers"
+  sub="Send us your web address. Tyler checks how your site works for a homeowner searching after a storm, and sends the top three fixes."
 />

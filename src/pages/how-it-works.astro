@@ -4,17 +4,17 @@ import PageHero from '../components/site/PageHero.astro';
 import Section from '../components/site/Section.astro';
 import Checklist from '../components/site/Checklist.astro';
 import Steps from '../components/lp/Steps.astro';
-import AuditForm from '../components/lp/AuditForm.astro';
+import AuditCta from '../components/site/AuditCta.astro';
 import { breadcrumbSchema } from '../config/schema';
 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'How it works', path: '/how-it-works/' }];
 ---
 <SiteLayout
   title="How It Works | Accelera, Twin Cities"
-  description="One 15-minute call, we build it, you approve it. How Accelera sets up your website, booking and after-hours answering."
+  description="One 15-minute call, we build it, you approve it. How Accelera builds your website, from a free audit to launch day."
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
-  <PageHero object="calendar" title="Your part takes about 15 minutes" lead="You tell us about your business. We do the building. Nothing goes live until you say yes." crumbs={crumbs} />
+  <PageHero title="Your part takes about 15 minutes" lead="You tell us about your business. We do the building. Nothing goes live until you say yes." crumbs={crumbs} />
 
   <Steps />
 
@@ -26,5 +26,5 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'How it works', path: '/how
     <Checklist items={['Write the words for your site', 'Learn a new app or log in to a dashboard', 'Sit through a long sales call', 'Guess what is working: every number we show you names its source']} />
   </Section>
 
-  <AuditForm />
+  <AuditCta />
 </SiteLayout>

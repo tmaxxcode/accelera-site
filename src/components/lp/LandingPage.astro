@@ -1,0 +1,35 @@
+---
+/*
+  Ad landing page (/lp/*, noindex, no site nav, one action: the free website audit).
+  Pages pass only what changes per ad set: the trade, the headline and the subhead. short = hero and audit only.
+*/
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import PageHero from '../site/PageHero.astro';
+import Section from '../site/Section.astro';
+import Checklist from '../site/Checklist.astro';
+import AuditCta from '../site/AuditCta.astro';
+import StickyCta from './StickyCta.astro';
+import LpFooter from './LpFooter.astro';
+import { auditChecks } from '../../config/offer';
+
+interface Props {
+  title: string;
+  description: string;
+  variant: string;
+  headline: string;
+  sub: string;
+  short?: boolean;
+}
+const { title, description, variant, headline, sub, short = false } = Astro.props;
+---
+<LandingLayout title={title} description={description} variant={variant}>
+  <PageHero title={headline} lead={sub} />
+  {!short && (
+    <Section id="checks" title="What the free audit checks" layout="split">
+      <Checklist items={auditChecks.map((c) => `${c.name}: ${c.detail}`)} />
+    </Section>
+  )}
+  <AuditCta />
+  <LpFooter />
+  <StickyCta slot="after" />
+</LandingLayout>

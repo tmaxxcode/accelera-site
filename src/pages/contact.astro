@@ -1,9 +1,9 @@
 ---
-/* Contact details are placeholders (offer.ts contact.*) until Tyler sets up phone, email and Cal.com (MASTER P3). */
+/* Contact details come from offer.ts contact.*. A Cal.com link is added only after Tyler confirms it is live. */
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/site/PageHero.astro';
 import Section from '../components/site/Section.astro';
-import AuditForm from '../components/lp/AuditForm.astro';
+import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import Icon from '../components/ui/Icon.astro';
 import { contact } from '../config/offer';
@@ -13,8 +13,8 @@ import { breadcrumbSchema } from '../config/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }];
 ---
 <SiteLayout
-  title="Contact Accelera | Free Missed-Call and Booking Audit"
-  description="Call Tyler or ask for a free missed-call and booking audit. Accelera works with trades in the Twin Cities metro only."
+  title="Contact Accelera | Free Website Audit, Twin Cities"
+  description="Call Tyler, send an email, or ask for a free website audit. Accelera works with home-service businesses in the Twin Cities metro only."
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
   <PageHero title="Talk to Tyler" lead="Call, send an email, or ask for the free audit below. Tyler reads and answers every one himself." crumbs={crumbs} />
@@ -30,20 +30,13 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/
         <a href={`mailto:${contact.email.value}`}><Term term={contact.email} nowrap /></a>
       </li>
       <li>
-        <Icon name="calendar" size={20} />
-        <span>
-          <a href={contact.calLink.value} data-track="book_call" data-track-label="cal">Book a 15-minute call</a>
-          {!contact.calLink.approved && <span class="ph">Placeholder link</span>}
-        </span>
-      </li>
-      <li>
         <Icon name="pin" size={20} />
         <span>{serviceArea.slice(0, -1).join(', ')} and {serviceArea.at(-1)} counties, Minnesota</span>
       </li>
     </ul>
   </Section>
 
-  <AuditForm showStory={false} />
+  <AuditCta />
 </SiteLayout>
 
 <style>

@@ -1,15 +1,15 @@
 ---
 /*
   Privacy page DRAFT (MASTER L-3). Describes only what the site does today (checked 2026-11-16):
-  no cookies, no third-party scripts or fonts, sessionStorage for ad tags + the calculator number,
-  and the audit form (name, mobile, business + ad tags). Tyler approves the wording; set
+  no cookies, no third-party scripts, sessionStorage for ad tags, and audit requests by email or phone
+  (no form). Tyler approves the wording; set
   contact.privacyUrl.approved in src/config/offer.ts when he does. Not legal advice.
-  Update this page before turning on GA4/Clarity (L-2) or connecting the form (L-1).
+  Update this page before turning on GA4/Clarity (L-2) or adding a form.
 */
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/site/PageHero.astro';
 import Section from '../components/site/Section.astro';
-import AuditForm from '../components/lp/AuditForm.astro';
+import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import { contact } from '../config/offer';
 import { breadcrumbSchema } from '../config/schema';
@@ -32,17 +32,12 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
     <div class="prose">
       {!draft.approved && <p><Term term={draft} suffix="." /></p>}
       <p>
-        <strong>If you send the audit form,</strong> we get your name, your mobile number and your business name or website. We
-        also get the page you came in on and any ad tags in the link you clicked, like utm_source. If you used the missed-call
-        calculator, we get its result too.
+        <strong>If you ask for an audit or write to us,</strong> we get what you send: usually your name, your business name,
+        your website address and your phone number.
       </p>
       <p>
         <strong>If you just read the site,</strong> we collect nothing about you. The site sets no cookies and loads no ad or
         analytics trackers.
-      </p>
-      <p>
-        Your browser keeps the ad tags and the calculator number for that one tab, so they can go with your form. They are gone when
-        you close the tab.
       </p>
     </div>
   </Section>
@@ -69,5 +64,5 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
     </div>
   </Section>
 
-  <AuditForm showStory={false} />
+  <AuditCta />
 </SiteLayout>

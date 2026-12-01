@@ -14,7 +14,6 @@ export const GET: APIRoute = ({ site }) => {
     section('Services', 'service'),
     section('Trades', 'trade'),
     section('Company', 'company'),
-    section('Tools', 'tool'),
   ].join('\n\n');
   return new Response(body + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

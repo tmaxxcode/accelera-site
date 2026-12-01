@@ -1,36 +1,23 @@
 ---
 import TradePage from '../components/site/TradePage.astro';
-import { stats } from '../config/stats';
 ---
 <TradePage
   path="/plumbers/"
   name="Plumbers"
-  title="Plumber Websites and After-Hours Answering, Twin Cities | Accelera"
-  description="Websites, online booking and after-hours call answering for plumbing businesses in the Twin Cities metro of Minnesota."
-  h1="Websites, booking and after-hours answering for Twin Cities plumbers"
-  lead="Get found for the plumbing jobs you want, let customers book online, and stop losing the 2 a.m. burst-pipe calls."
-  problemsTitle="Where plumbing jobs slip away"
+  title="Plumber Websites, Twin Cities | Accelera"
+  description="Websites, free website audits and short videos for plumbing businesses in the Twin Cities metro of Minnesota. Your trade, your towns, one tap to call."
+  h1="Websites for Twin Cities plumbers"
+  lead="A site that says what plumbing work you do and which towns you cover, loads fast on a phone, and puts your number one tap away."
+  problemsTitle="What a plumbing website has to do"
   problems={[
-    'Burst pipes and backups do not wait for business hours. The caller picks whoever answers.',
-    'Whoever answers your phone in the day cannot also take the 2 a.m. call.',
-    'A contact form sent at midnight gets an answer the next day. By then the job is gone.',
-    'People search for a plumber near them and call one of the first few names.',
+    'Show up when someone nearby searches for a plumber, a drain cleaning or a water heater.',
+    'Say in the first screen what you fix and where you work.',
+    'Put your phone number one tap away on every page.',
+    'Load fast on a phone, because that is where most people search when water is on the floor.',
   ]}
-  proof={[stats.plumbersMissed, stats.voicemail, stats.bookOnCall]}
-  trade="plumbing"
-  jobs={['Leak or burst pipe', 'Clogged drain', 'Water heater', 'Estimate for a project']}
   faq={[
-    {
-      q: 'Do you only work with plumbers in the Twin Cities?',
-      a: 'Yes. We work with plumbing businesses in the seven-county Twin Cities metro and nowhere else.',
-    },
-    {
-      q: 'Can my site say I offer emergency service?',
-      a: 'Yes, if you offer it. The site says what you do, where you do it and when, in plain words.',
-    },
-    {
-      q: 'What if I already answer my phone around the clock?',
-      a: 'Then you may not need after-hours answering. The free audit looks at how your calls are handled now, and we only suggest what fills a real gap.',
-    },
+    { q: 'Do you only work with plumbers in the Twin Cities?', a: 'Yes. We work with plumbing businesses in the seven-county Twin Cities metro and nowhere else.' },
+    { q: 'Can my site say I offer emergency service?', a: 'Yes, if you offer it. The site says what you do, where you do it and when, in plain words.' },
+    { q: 'I already have a website. Do I need a new one?', a: 'Maybe not. The free audit checks your current site and tells you what to fix first. If it already works, we will say so.' },
   ]}
 />

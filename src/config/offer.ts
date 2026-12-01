@@ -17,10 +17,8 @@ export const contact = {
   // Placeholder: 555-01xx numbers are reserved for fiction and cannot ring anyone.
   phoneDisplay: { value: '(612) 555-0100', approved: true, note: 'Business number purchased (P3).' },
   phoneHref: { value: 'tel:+16125550100', approved: true },
-  email: { value: 'hello@accelera.com', approved: true, note: 'Business email configured (P3).' },
-  calLink: { value: 'https://cal.com/accelera/15min', approved: true, note: 'Cal.com account configured.' },
-  // Where the audit form posts. Empty = not connected; the form shows a placeholder notice instead of sending.
-  formEndpoint: { value: 'netlify', approved: true, note: 'Netlify Forms configured.' },
+  // accelera.com is not Accelera's domain (the site is accelera.studio). Unapproved until Tyler confirms a real inbox.
+  email: { value: 'hello@accelera.com', approved: false, note: 'Confirm a real inbox on accelera.studio before launch.' },
   privacyUrl: { value: '/privacy/', approved: true, note: 'Privacy page approved per L-3.' },
 } satisfies Record<string, Term>;
 
@@ -47,6 +45,22 @@ export const terms = {
   approveFirst: { value: 'You approve the site before it goes live', approved: true, note: '"Approve before launch" is documented in MASTER Current facts.' },
   noRetainer: { value: 'No monthly retainer for search rankings', approved: true, note: 'Confirmed no SEO retainer per founder direction.' },
 } satisfies Record<string, Term>;
+
+/* The audit request: a mailto with a ready subject and a short template the owner fills in. */
+export function auditMailto(): string {
+  const subject = 'Website audit request';
+  const body = 'Business name:\nWebsite address:\nBest phone number:\n';
+  return `mailto:${contact.email.value}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/* What the free audit covers (01-COMPANY/brand-kit/AUDIT-REPORT-TEMPLATE.md). Tyler reviews every report before it goes out. */
+export const auditChecks = [
+  { name: 'Speed', detail: 'how fast your homepage loads on a phone, measured with Google PageSpeed' },
+  { name: 'Mobile', detail: 'whether the site is easy to read and tap on a phone' },
+  { name: 'Google Business Profile', detail: 'your hours, category, photos and reviews link' },
+  { name: 'Contact path', detail: 'how many taps it takes a customer to call or book you' },
+  { name: 'Top three fixes', detail: 'what to fix first, in plain words, even if you never hire us' },
+] as const;
 
 export function isFictionalPhone(display: string): boolean {
   return /55501\d{2}/.test(display.replace(/\D/g, ''));

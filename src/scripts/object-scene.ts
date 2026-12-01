@@ -1,6 +1,6 @@
 /*
   One small 3D object for an inner page hero (cinematic upgrade, 2026-11-18): a ringing phone
-  (after-hours answering), a calendar with a booked day (online booking) or a browser window (websites).
+  (retired), a calendar with a booked day (online booking) or a browser window (websites).
   Vanilla three.js, built from boxes like the home scene: no model files. Loaded lazily by PageHero.astro.
   It floats, tilts toward the pointer on desktop, turns a little with the scroll, and stops drawing
   when it is off screen or the tab is hidden.

@@ -1,18 +1,13 @@
 ---
-/* One trade page: unique copy, stats, example call, calculator trade and demo jobs come from the page. */
+/* One trade page: unique copy per trade, the three services, questions, and the free audit. */
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHero from './PageHero.astro';
 import Section from './Section.astro';
 import Checklist from './Checklist.astro';
 import FaqList from './FaqList.astro';
 import LinkCards from './LinkCards.astro';
-import CallCard, { type CallExample } from '../lp/CallCard.astro';
-import ProofBar from '../lp/ProofBar.astro';
-import Calculator from '../lp/Calculator.astro';
-import BookingDemo from '../lp/BookingDemo.astro';
-import AuditForm from '../lp/AuditForm.astro';
+import AuditCta from './AuditCta.astro';
 import { pages } from '../../config/site';
-import type { Stat } from '../../config/stats';
 import { breadcrumbSchema, faqSchema } from '../../config/schema';
 
 interface Props {
@@ -24,41 +19,23 @@ interface Props {
   lead: string;
   problemsTitle: string;
   problems: string[];
-  proof: Stat[];
-  call?: CallExample;
-  trade: 'plumbing' | 'roofing' | 'auto' | 'contracting';
-  jobs: string[];
-  ask?: { label: string; placeholder: string; error: string };
   faq: { q: string; a: string }[];
 }
 const p = Astro.props;
 const crumbs = [{ name: 'Home', path: '/' }, { name: p.name, path: p.path }];
 const site = Astro.site!;
-// 3D hero object per trade (cinematic upgrade): the missed-call trades get the phone.
-const objectFor: Record<string, 'phone' | 'calendar' | 'browser'> = { '/plumbers/': 'phone', '/roofers/': 'phone', '/auto-repair/': 'calendar', '/contractors/': 'browser' };
-const faq = [...p.faq, { q: 'What does it cost?', a: 'Each part has one flat price, and you can start with the website alone. The pricing page lists every price.' }];
+const faq = [...p.faq, { q: 'What does it cost?', a: 'The audit is free. Website prices are set after a short call about what you need. Content package prices are on the pricing page.' }];
 ---
 <SiteLayout title={p.title} description={p.description} schema={[breadcrumbSchema(site, crumbs), faqSchema(faq)]}>
-  <PageHero title={p.h1} lead={p.lead} crumbs={crumbs} object={objectFor[p.path]}>
-    <CallCard call={p.call} />
-  </PageHero>
-
+  <PageHero title={p.h1} lead={p.lead} crumbs={crumbs} />
   <Section id="problems" title={p.problemsTitle} layout="split">
     <Checklist items={p.problems} />
   </Section>
-
-  <ProofBar items={p.proof} screen={false} />
-
-  <Section id="services" title="What we set up for you" tone="card">
+  <Section id="services" title="What we do for you" tone="card">
     <LinkCards items={pages.filter((x) => x.group === 'service')} />
   </Section>
-
-  <Calculator trade={p.trade} screen={false} />
-  <BookingDemo jobs={p.jobs} ask={p.ask} screen={false} />
-
   <Section id="questions" title="Questions owners ask" layout="split">
-    <FaqList items={faq} name={p.trade} />
+    <FaqList items={faq} name={p.path.replaceAll('/', '')} />
   </Section>
-
-  <AuditForm />
+  <AuditCta />
 </SiteLayout>

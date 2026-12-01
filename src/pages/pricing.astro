@@ -1,32 +1,48 @@
 ---
-/* Every price and term here comes from src/config/offer.ts and shows a Placeholder tag until Tyler approves it. */
+/*
+  Prices shown here: the content packages Tyler approved (V-1, offer.ts contentPackages). Website prices stay hidden
+  until FIRST-SALE-BOARD S01 is decided (offer.ts showSitePrice).
+*/
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/site/PageHero.astro';
 import Section from '../components/site/Section.astro';
 import FaqList from '../components/site/FaqList.astro';
-import OfferStack from '../components/lp/OfferStack.astro';
-import AuditForm from '../components/lp/AuditForm.astro';
+import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import Icon from '../components/ui/Icon.astro';
-import { prices, terms } from '../config/offer';
+import { prices, terms, contentPackages, carousels } from '../config/offer';
 import { breadcrumbSchema, faqSchema } from '../config/schema';
 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing/' }];
 const faq = [
-  { q: 'Do I have to buy all three parts?', a: 'No. Start with the website. Add online booking or after-hours answering when you want them.' },
-  { q: 'Is the free audit really free?', a: 'Yes. Tyler checks your site, your booking and your phone setup and sends you a short list of what to fix. You do not have to hire us.' },
+  { q: 'What does a website cost?', a: 'It depends on how many pages and features you need. Tyler gives you one flat price after a short call, before any work starts.' },
+  { q: 'Is the free audit really free?', a: 'Yes. Tyler checks your site and sends you a short written report with the top three fixes. You do not have to hire us.' },
   { q: 'Can I see the site before I pay the rest?', a: 'You see the finished site and approve it before anyone else can. The payment steps are listed on this page.' },
 ];
 ---
 <SiteLayout
   title="Pricing | Accelera, Twin Cities"
-  description="What Accelera's website, online booking and after-hours answering cost, and how payment works."
+  description="Accelera's content package prices, how website pricing works, and how payment works. The website audit is free. Twin Cities businesses only."
   schema={[breadcrumbSchema(Astro.site!, crumbs), faqSchema(faq)]}
 >
-  <PageHero object="browser" title="Plain prices. No surprises." lead="Three parts, each with one price. Start with the website and add the others when you want them." crumbs={crumbs} />
-
-  <OfferStack premium />
-
+  <PageHero title="Plain prices. No surprises." lead="The audit is free. Content packages have fixed prices. A website gets one flat price after a short call." crumbs={crumbs} />
+  <Section id="packages" title="Content packages" tone="card">
+    <ul class="pkgs" role="list">
+      {contentPackages.map((p) => (
+        <li class="pkg">
+          <h3>{p.name}</h3>
+          <p class="pkg__price" data-price>{p.price}</p>
+          <ul role="list">{p.includes.map((i) => <li>{i}</li>)}</ul>
+        </li>
+      ))}
+      <li class="pkg">
+        <h3>Carousels</h3>
+        <p class="pkg__price">{carousels.value}</p>
+        <ul role="list"><li>Swipeable image posts for Facebook and Instagram</li></ul>
+      </li>
+    </ul>
+    <p><a href="/content-packages/">What each package includes</a></p>
+  </Section>
   <Section id="payment" title="How payment works" layout="split">
     <ul class="terms" role="list">
       <li><Icon name="check" size={18} /> <Term term={prices.payment} /></li>
@@ -35,15 +51,38 @@ const faq = [
       <li><Icon name="check" size={18} /> <Term term={terms.noRetainer} /></li>
     </ul>
   </Section>
-
   <Section id="questions" title="Questions about cost" layout="split" tone="card">
     <FaqList items={faq} name="pricing" />
   </Section>
-
-  <AuditForm />
+  <AuditCta />
 </SiteLayout>
 
 <style>
+  .pkgs {
+    display: grid;
+    gap: var(--s-4);
+    margin: 0 0 var(--s-5);
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 768px) {
+    .pkgs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1200px) {
+    .pkgs {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .pkg ul {
+    margin: var(--s-2) 0 0;
+    padding-left: 1.1em;
+  }
+  .pkg__price {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
   .terms {
     display: grid;
     gap: var(--s-3);
@@ -61,6 +100,5 @@ const faq = [
   }
   .terms :global(svg) {
     margin-top: 4px;
-    color: var(--c-accent-ink);
   }
 </style>

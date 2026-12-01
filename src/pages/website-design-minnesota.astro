@@ -1,15 +1,14 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/site/PageHero.astro';
-import SiteCard from '../components/site/SiteCard.astro';
 import Section from '../components/site/Section.astro';
 import Checklist from '../components/site/Checklist.astro';
 import FaqList from '../components/site/FaqList.astro';
 import LinkCards from '../components/site/LinkCards.astro';
-import AuditForm from '../components/lp/AuditForm.astro';
+import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import { pages } from '../config/site';
-import { terms, prices } from '../config/offer';
+import { terms, prices, showSitePrice } from '../config/offer';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../config/schema';
 
 const path = '/website-design-minnesota/';
@@ -21,7 +20,7 @@ const faq = [
   },
   {
     q: 'Do I need a new site if I already have one?',
-    a: 'Not always. The free audit checks your current site, your booking and your phone setup. If your site already works, we will tell you.',
+    a: 'Not always. The free audit checks your current site: speed on a phone, how it works on a phone, your Google Business Profile and how easy it is to call you. If your site already works, we will tell you.',
   },
   {
     q: 'Who writes the words on the site?',
@@ -43,13 +42,11 @@ const site = Astro.site!;
     faqSchema(faq),
   ]}
 >
-  <PageHero object="browser"
+  <PageHero
     title="Website design for Minnesota plumbers, roofers and auto shops"
-    lead="We build a site that shows up when people search your trade and your town, and makes calling or booking you easy. Twin Cities only."
+    lead="We build a site that shows up when people search your trade and your town, and makes calling you easy. Twin Cities only."
     crumbs={crumbs}
-  >
-    <SiteCard />
-  </PageHero>
+  />
 
   <Section id="why" title="What a trade website has to do" layout="split">
     <div class="prose">
@@ -74,9 +71,9 @@ const site = Astro.site!;
       ]}
     />
     <ul class="note" role="list">
-      <li>Price: <Term term={prices.site} /></li>
+      {showSitePrice && <li>Price: <Term term={prices.site} /></li>}
       <li><Term term={terms.noRetainer} /></li>
-      <li><a href="/pricing/">See pricing and payment terms</a></li>
+      <li><a href="/pricing/">See payment terms</a></li>
     </ul>
   </Section>
 
@@ -84,11 +81,11 @@ const site = Astro.site!;
     <FaqList items={faq} name="web" />
   </Section>
 
-  <Section id="more" title="Add the other two parts when you want them" tone="card">
+  <Section id="more" title="The other two things we do" tone="card">
     <LinkCards items={pages.filter((p) => p.group === 'service' && p.path !== path)} cols={2} />
   </Section>
 
-  <AuditForm />
+  <AuditCta />
 </SiteLayout>
 
 <style>

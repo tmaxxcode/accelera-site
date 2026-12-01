@@ -9,6 +9,14 @@ export default defineConfig({
   output: 'static',
   site: 'https://accelera.studio', // real domain (Name.com, GitHub Pages custom domain)
   trailingSlash: 'always',
+  // Retired pages (2026-11-29: answering service and booking product dropped). Old links land on a live page.
+  redirects: {
+    '/after-hours-answering-service-minnesota/': '/website-design-minnesota/',
+    '/online-booking-minnesota/': '/website-design-minnesota/',
+    '/lp/booking/': '/website-design-minnesota/',
+    '/lp/missed-calls/': '/website-design-minnesota/',
+    '/tools/missed-call-calculator/': '/free-website-audit/',
+  },
   build: {
     inlineStylesheets: 'auto',
   },

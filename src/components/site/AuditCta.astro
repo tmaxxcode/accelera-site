@@ -1,0 +1,30 @@
+---
+/*
+  The site's one action: ask for a free website audit. No form (GitHub Pages has no backend, and a form that
+  sends nothing is not allowed): a mailto button with a ready subject, the address as plain text for phones with
+  no mail app, and tap-to-call.
+*/
+import Term from '../ui/Term.astro';
+import { contact, auditMailto } from '../../config/offer';
+
+interface Props {
+  title?: string;
+  lead?: string;
+}
+const {
+  title = 'Get a free website audit',
+  lead = 'Send us your web address. Tyler checks how fast it loads on a phone, how it works on a phone, your Google Business Profile and how easy it is to call you. You get a short written report with the top three fixes.',
+} = Astro.props;
+---
+<section class="audit" id="audit" aria-labelledby="audit-h">
+  <div class="container audit__in">
+    <h2 id="audit-h">{title}</h2>
+    <p class="audit__lead">{lead}</p>
+    <div class="audit__actions">
+      <a class="btn btn--signal audit__mail" href={auditMailto()} data-track="audit_email" data-track-label="audit">Email for a free audit</a>
+      <a class="btn btn--ghost audit__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="audit">Call <Term term={contact.phoneDisplay} nowrap /></a>
+    </div>
+    <p class="audit__addr">No mail app? Send your web address to <strong class="audit__email" data-audit-email><Term term={contact.email} nowrap /></strong></p>
+    <p class="audit__fine">Free, with no obligation to hire us. Twin Cities businesses only.</p>
+  </div>
+</section>

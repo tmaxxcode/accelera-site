@@ -1,15 +1,11 @@
 ---
-/* /lp/plumbers — plumbing ad set. LONG layout. noindex. Stats: 99 Calls plumbing subset + Invoca. */
-import LongLanding from '../../components/lp/LongLanding.astro';
-import { stats } from '../../config/stats';
+/* /lp/plumbers: ad landing page, noindex. One action: the free website audit. */
+import LandingPage from '../../components/lp/LandingPage.astro';
 ---
-<LongLanding
-  title="Book the 2 a.m. burst pipe | Accelera for Twin Cities plumbers"
-  description="Website, online booking and after-hours call answering for Twin Cities plumbers."
+<LandingPage
+  title="Free Website Audit for Twin Cities Plumbers | Accelera"
+  description="A free website audit for Twin Cities plumbers: speed on a phone, mobile layout, Google profile and how easy it is to call you."
   variant="plumbers"
-  headline="A pipe bursts at 2 a.m. The job still gets booked."
-  sub="We give Twin Cities plumbers a website, online booking and after-hours call answering. One local team sets it all up."
-  proof={[stats.plumbersMissed, stats.voicemail, stats.bookOnCall]}
-  trade="plumbing"
-  jobs={['Leak or burst pipe', 'Clogged drain', 'Water heater', 'Estimate for a project']}
+  headline="A free website audit for Twin Cities plumbers"
+  sub="Send us your web address. Tyler checks how your site works for someone searching for a plumber on a phone, and sends the top three fixes."
 />
