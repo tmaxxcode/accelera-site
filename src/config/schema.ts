@@ -14,7 +14,7 @@ export function orgSchema(site: URL) {
     '@id': new URL('/#org', site).href,
     name: business.name,
     url: site.href,
-    logo: new URL('/brand/accelera-logo.png', site).href,
+    logo: new URL('/icon-512.png', site).href,
     description: business.description,
     founder: { '@type': 'Person', name: business.founder },
     areaServed: serviceArea.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Minnesota` })),

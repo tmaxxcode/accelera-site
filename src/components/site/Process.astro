@@ -1,0 +1,156 @@
+---
+/*
+  How it works, as a pinned sequence: on wide screens the section holds still while the page scrolls,
+  a signal-orange progress line draws across, and each step lights up as the line reaches it.
+  On phones and short screens it is a plain list with the line drawing down beside it.
+  Reduced motion: the line is full and every step is lit.
+*/
+import Term from '../ui/Term.astro';
+import { terms } from '../../config/offer';
+
+interface Props {
+  id?: string;
+  title?: string;
+  kicker?: string;
+}
+const { id = 'how', title = 'How it works. Your part takes about 15 minutes.', kicker } = Astro.props;
+const steps = [
+  { h: 'Free audit', p: 'Send us your web address. Tyler checks your site and sends a short report with the top three fixes.' },
+  { h: 'A 15-minute call', p: 'Tell Tyler your trade, your towns and the jobs you want more of. That is all we need from you.' },
+  { h: 'We build it', p: 'We write the words and build the site.', term: terms.delivery },
+  { h: 'You approve it', p: 'Check it on your phone and ask for changes. Nothing goes live until you say yes. You own your site.' },
+];
+---
+<section id={id} class="proc theme-ink" aria-labelledby={`${id}-h`} data-scrub="pin" style={`--n:${steps.length}`}>
+  <div class="proc__stage">
+    <div class="container">
+      {kicker && <p class="kicker proc__kicker">{kicker}</p>}
+      <h2 id={`${id}-h`} data-split>{title}</h2>
+      <ol class="proc__list" role="list">
+        <span class="proc__track" aria-hidden="true"><span class="proc__fill"></span></span>
+        {
+          steps.map((s, i) => (
+            <li class="proc__step" style={`--k:${i}`}>
+              <span class="proc__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.h}</h3>
+              <p>
+                {s.p} {s.term && <Term term={s.term} suffix="." />}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proc {
+    --p: 0;
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  .proc__stage {
+    padding-block: var(--s-section);
+  }
+  .proc__kicker {
+    margin-bottom: var(--s-4);
+  }
+  h2 {
+    max-width: 18ch;
+    font-size: var(--fs-h2);
+  }
+  .proc__list {
+    position: relative;
+    display: grid;
+    gap: var(--s-6);
+    margin: var(--s-7) 0 0;
+    padding: 0 0 0 2.25rem;
+    list-style: none;
+  }
+  .proc__track {
+    position: absolute;
+    left: 0.3rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: var(--line);
+  }
+  .proc__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--signal);
+    box-shadow: 0 0 14px var(--signal-glow);
+    transform: scaleY(var(--p));
+    transform-origin: top;
+  }
+  .proc__step {
+    /* lit = 0 before the line reaches this step, 1 once it has */
+    --lit: clamp(0, calc((var(--p) * var(--n) - var(--k)) * 3), 1);
+    position: relative;
+    opacity: calc(0.35 + var(--lit) * 0.65);
+  }
+  .proc__step::before {
+    content: '';
+    position: absolute;
+    left: calc(-2.25rem + 0.3rem - 5px);
+    top: 0.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--signal);
+    transform: scale(calc(0.6 + var(--lit) * 0.4));
+  }
+  .proc__n {
+    display: block;
+    color: var(--stone);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+  }
+  h3 {
+    margin-top: var(--s-2);
+    font-size: var(--fs-h3);
+  }
+  .proc__step p {
+    max-width: 34ch;
+    margin-top: var(--s-2);
+    color: var(--stone);
+  }
+
+  @media (min-width: 1024px) and (min-height: 700px) {
+    .proc {
+      height: 240vh;
+    }
+    .proc__stage {
+      position: sticky;
+      top: var(--nav-h);
+      display: flex;
+      align-items: center;
+      min-height: calc(100svh - var(--nav-h));
+      padding-block: var(--s-7);
+    }
+    .proc__list {
+      grid-template-columns: repeat(var(--n), 1fr);
+      gap: var(--s-6);
+      padding: 2.5rem 0 0;
+    }
+    .proc__track {
+      left: 0;
+      right: 0;
+      top: 0.3rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .proc__fill {
+      transform: scaleX(var(--p));
+      transform-origin: left;
+    }
+    .proc__step::before {
+      left: 0;
+      top: calc(-2.5rem + 0.3rem - 5px);
+    }
+  }
+</style>

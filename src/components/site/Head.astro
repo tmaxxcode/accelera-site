@@ -1,0 +1,48 @@
+---
+/*
+  The <head> both layouts share: meta, icons, social cards, fonts and the motion switch.
+  Fonts: one Fontshare <link> per family (ITF Free Font Licence; files are not redistributed in this repo).
+  The inline script runs before first paint: html.motion is set only when the visitor allows motion,
+  and every hidden-before-reveal style in base.css is scoped to it.
+*/
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  robots?: string;
+  ogImage: string;
+  ogUrl?: string;
+}
+const { title, description, canonical, robots, ogImage, ogUrl } = Astro.props;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
+{canonical && <link rel="canonical" href={canonical} />}
+<meta name="theme-color" content="#0B0B0F" />
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+  })();
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Accelera" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{ogUrl && <meta property="og:url" content={ogUrl} />}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="accelera. Websites for Twin Cities home-service businesses." />
+<meta name="twitter:card" content="summary_large_image" />

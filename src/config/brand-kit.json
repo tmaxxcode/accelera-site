@@ -1,0 +1,151 @@
+{
+  "name": "accelera.",
+  "tagline": "Websites · Audits · Content",
+  "colors": {
+    "ink": "#0B0B0F",
+    "offWhite": "#F4F1EA",
+    "signal": "#FF5A1F",
+    "graphite": "#3A3833",
+    "stone": "#B9B4A9",
+    "alert": "#B42318"
+  },
+  "contrastPairs": [
+    { "fg": "ink", "bg": "offWhite", "use": "body and headline text on light pages" },
+    { "fg": "offWhite", "bg": "ink", "use": "body and headline text on dark pages" },
+    { "fg": "ink", "bg": "signal", "use": "label on orange buttons and badges (orange buttons always carry ink text)" },
+    { "fg": "signal", "bg": "ink", "use": "accent text on dark only: one short label or link per view, never body copy" },
+    { "fg": "graphite", "bg": "offWhite", "use": "secondary text, captions, the tagline on light" },
+    { "fg": "stone", "bg": "ink", "use": "secondary text, captions, the tagline on dark" },
+    { "fg": "offWhite", "bg": "graphite", "use": "text on dark-grey cards and footers" },
+    { "fg": "ink", "bg": "stone", "use": "text on stone chips and tags" },
+    { "fg": "alert", "bg": "offWhite", "use": "form error messages and failed audit checks on light" },
+    { "fg": "offWhite", "bg": "alert", "use": "text on error banners" }
+  ],
+  "fonts": {
+    "display": {
+      "family": "Satoshi",
+      "weights": { "wordmark": 900, "headings": 700, "subheads": 500 },
+      "source": "https://www.fontshare.com/fonts/satoshi",
+      "download": "https://api.fontshare.com/v2/fonts/download/satoshi",
+      "cssApi": "https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap",
+      "licence": "ITF Free Font License (FFL) v2.0, Indian Type Foundry. Free commercial use, logos allowed, self-hosting on Accelera's own sites allowed; redistribution of the font files is not. Licence text: License/FFL.txt in the download zip.",
+      "files": ["Satoshi-Medium.woff2", "Satoshi-Bold.woff2", "Satoshi-Black.woff2"],
+      "fallback": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "note": "Not committed to this repo (licence forbids redistribution). Download the zip; web files are in Fonts/WEB/fonts/. The logo itself is outlined paths and loads no font."
+    },
+    "text": {
+      "family": "General Sans",
+      "weights": { "body": 400, "emphasis": 500, "labels": 600 },
+      "source": "https://www.fontshare.com/fonts/general-sans",
+      "download": "https://api.fontshare.com/v2/fonts/download/general-sans",
+      "cssApi": "https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap",
+      "licence": "ITF Free Font License (FFL) v2.0, Indian Type Foundry. Free commercial use, self-hosting on Accelera's own sites allowed; redistribution of the font files is not. Licence text: License/FFL.txt in the download zip.",
+      "files": ["GeneralSans-Regular.woff2", "GeneralSans-Medium.woff2", "GeneralSans-Semibold.woff2"],
+      "fallback": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "note": "Already the tagline face in the logo, so the site, the reels and the logo share one text voice. Not committed to this repo."
+    }
+  },
+  "typeScale": {
+    "caption": "0.8125rem",
+    "small": "0.875rem",
+    "body": "1.0625rem",
+    "lead": "1.25rem",
+    "h4": "1.5rem",
+    "h3": "2rem",
+    "h2": "2.75rem",
+    "h1": "3.75rem",
+    "display": "5.25rem"
+  },
+  "logo": {
+    "primary-horizontal": "logo/primary-horizontal.svg",
+    "primary-horizontal-on-ink": "logo/primary-horizontal-on-ink.svg",
+    "primary-stacked": "logo/primary-stacked.svg",
+    "primary-stacked-on-ink": "logo/primary-stacked-on-ink.svg",
+    "wordmark": "logo/wordmark.svg",
+    "wordmark-on-ink": "logo/wordmark-on-ink.svg",
+    "wordmark-small": "logo/wordmark-small.svg",
+    "wordmark-small-on-ink": "logo/wordmark-small-on-ink.svg",
+    "mark": "logo/mark.svg",
+    "mark-on-ink": "logo/mark-on-ink.svg",
+    "one-color-ink": "logo/one-color-ink.svg",
+    "one-color-offwhite": "logo/one-color-offwhite.svg",
+    "animated-svg": "logo/animated.svg",
+    "animated-html": "logo/animated.html",
+    "animated-mp4": "logo/animated.mp4",
+    "animated-poster": "logo/animated-poster.png",
+    "favicon-svg": "favicon/favicon.svg",
+    "favicon-16": "favicon/favicon-16.png",
+    "favicon-32": "favicon/favicon-32.png",
+    "apple-touch-icon": "favicon/apple-touch-icon-180.png",
+    "icon-512": "favicon/icon-512.png",
+    "social-avatar": "social/avatar.png",
+    "og-template": "social/og-template.html"
+  },
+  "voice": {
+    "do": [
+      "Say what we do in a contractor's words: \"We build your website, check what is slowing it down, and make short videos for your Facebook page.\"",
+      "Use real numbers with a source: \"Your homepage took [X.X] seconds to load on a phone (Google PageSpeed, [date]).\" Never invent the number.",
+      "Name the place and the trade: \"Roofers in Woodbury\", \"plumbers in the north metro\".",
+      "Tell people the next step and what it costs them: \"Send us your web address. The audit is free.\"",
+      "Write short sentences a busy owner can read on a phone between jobs."
+    ],
+    "dont": [
+      "Don't use agency talk: not \"We craft digital experiences that elevate your brand.\"",
+      "Don't make claims without a number or a source: not \"Blazing-fast sites that convert.\"",
+      "Don't write as if the reader could be anywhere: not \"businesses of all sizes, worldwide.\"",
+      "Don't hide the ask or the price behind a vague line: not \"Let's start a conversation about your digital journey.\"",
+      "Don't stack jargon: not \"SEO-optimized, mobile-first, AI-powered solutions.\""
+    ],
+    "bannedWords": [
+      "revolutionize",
+      "unlock",
+      "supercharge",
+      "game-changing",
+      "cutting-edge",
+      "seamless",
+      "elevate",
+      "leverage",
+      "synergy",
+      "next-level",
+      "world-class",
+      "best-in-class",
+      "empower",
+      "skyrocket",
+      "digital journey",
+      "solutions"
+    ]
+  },
+  "motion": {
+    "slice-assemble": {
+      "duration": 0.7,
+      "ease": "expo.out",
+      "cssEase": "cubic-bezier(.16,1,.3,1)",
+      "stagger": 0.045,
+      "from": { "x": -56, "opacity": 0 },
+      "description": "Entrances. Horizontal bands (the logo's slices, or the lines of a headline split into bands) slide in from the left and lock into place, bottom band first, 45 ms apart. Use once per screen: the hero, a reel's first frame."
+    },
+    "signal-streak": {
+      "duration": 0.8,
+      "ease": "power3.inOut",
+      "cssEase": "cubic-bezier(.55,0,.25,1)",
+      "stagger": 0.07,
+      "from": { "xPercent": -100, "opacity": 0 },
+      "description": "Transitions. A thin signal-orange streak (gradient, transparent to #FF5A1F) runs left to right through a hairline gap, then fades. Use between reel scenes or sections. The only orange that travels across the frame (the period only pops in place). At most one streak burst per scene."
+    },
+    "precise-settle": {
+      "duration": 0.45,
+      "ease": "back.out(1.6)",
+      "cssEase": "cubic-bezier(.34,1.56,.64,1)",
+      "from": { "scale": 0 },
+      "description": "Confirmations and the period. Small elements (the orange period, a check mark, a number that just counted up) pop in with a slight overshoot and settle. Scale from the bottom centre. Never on text blocks."
+    },
+    "cut-reveal": {
+      "duration": 0.6,
+      "ease": "power4.out",
+      "cssEase": "cubic-bezier(.165,.84,.44,1)",
+      "stagger": 0.06,
+      "from": { "yPercent": 100 },
+      "description": "Text. Each line of a headline or caption rises into view from behind a horizontal mask (overflow: hidden), as if cut out of the slice. Use for headlines, captions and stats. With prefers-reduced-motion, show the final state with no movement."
+    }
+  }
+}

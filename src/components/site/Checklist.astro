@@ -1,16 +1,15 @@
 ---
-/* A list of plain facts with check marks. Two columns on wide screens when long. */
-import Icon from '../ui/Icon.astro';
+/* A list of plain facts, each ticked with a signal mark that settles in. */
 interface Props {
   items: string[];
 }
 const { items } = Astro.props;
 ---
-<ul class:list={['check', { 'check--cols': items.length > 4 }]} role="list">
+<ul class="check" role="list">
   {
-    items.map((i) => (
-      <li>
-        <Icon name="check" size={18} />
+    items.map((i, n) => (
+      <li data-reveal style={`--d:${n * 0.06}s`}>
+        <span class="check__mark" aria-hidden="true" />
         <span>{i}</span>
       </li>
     ))
@@ -20,27 +19,27 @@ const { items } = Astro.props;
 <style>
   .check {
     display: grid;
-    gap: var(--s-3);
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--line);
   }
-  .check li {
+  li {
     display: grid;
-    grid-template-columns: 18px 1fr;
-    gap: var(--s-3);
-    align-items: start;
-    font-size: 1.0625rem;
-    line-height: 1.5;
+    grid-template-columns: 1.5rem 1fr;
+    gap: var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
   }
-  .check :global(svg) {
-    margin-top: 3px;
-    color: var(--c-accent-ink);
-  }
-  @media (min-width: 768px) {
-    .check--cols {
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--s-6);
-    }
+  .check__mark {
+    position: relative;
+    top: -0.1em;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--signal);
   }
 </style>

@@ -16,24 +16,24 @@ const { term, as: Tag = 'span', nowrap = false, suffix = '' } = Astro.props;
 
 <style>
   .term--pending {
-    margin-inline: 0.2em;
-    outline: 1.5px dashed var(--c-flag);
+    outline: 1.5px dashed currentColor;
     outline-offset: 2px;
     border-radius: 3px;
   }
   .term--nowrap {
     white-space: nowrap;
   }
+  /* Placeholder tag: stone chip, ink text (9.5:1). Visible on purpose until Tyler approves the value. */
   .term__tag {
     display: inline-block;
     margin-left: 0.4em;
     padding: 0.1em 0.4em;
     border-radius: 4px;
-    background: var(--c-flag-tint);
-    color: var(--c-flag);
+    background: var(--stone);
+    color: var(--ink);
     font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     line-height: 1.4;
     text-transform: uppercase;
     vertical-align: 0.15em;

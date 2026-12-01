@@ -1,17 +1,19 @@
 ---
 /*
-  Layout for the public website: indexable, canonical, nav + footer, JSON-LD.
-  Landing pages keep LandingLayout (noindex, no nav).
+  Layout for the public website: indexable, canonical, header + phone menu + footer, JSON-LD.
+  "Get a free website audit" is always on screen: in the header from 640px up, and in a bottom bar on phones.
+  Ad landing pages (/lp/*) use LandingLayout (noindex, no nav).
 */
 import '../styles/tokens.css';
 import '../styles/base.css';
-import '../styles/site-premium.css';
+import Head from '../components/site/Head.astro';
+import Term from '../components/ui/Term.astro';
+import Icon from '../components/ui/Icon.astro';
+import logoSmall from '../../public/brand/wordmark-small-on-ink.svg?raw';
+import logoFull from '../../public/brand/wordmark-on-ink.svg?raw';
 import { assertReleasable, contact } from '../config/offer';
 import { nav, pages, serviceArea } from '../config/site';
 import { orgSchema } from '../config/schema';
-import Term from '../components/ui/Term.astro';
-import Icon from '../components/ui/Icon.astro';
-import StickyCta from '../components/lp/StickyCta.astro';
 
 interface Props {
   title: string;
@@ -23,60 +25,50 @@ interface Props {
 }
 const { title, description, schema = [], noindex = false } = Astro.props;
 assertReleasable(Astro.site);
-const site = Astro.site ?? new URL('https://accelera.example.com');
+const site = Astro.site ?? new URL('https://accelera.studio');
 const canonical = new URL(Astro.url.pathname, site).href;
 const here = Astro.url.pathname;
-const isHome = here === '/';
-const jsonld = [...(isHome ? [orgSchema(site)] : []), ...schema];
+const jsonld = [...(here === '/' ? [orgSchema(site)] : []), ...schema];
 const groups = [
   { label: 'Services', items: pages.filter((p) => p.group === 'service') },
   { label: 'Who we help', items: pages.filter((p) => p.group === 'trade') },
-  { label: 'Company', items: pages.filter((p) => p.group === 'company' || p.group === 'tool') },
+  { label: 'Company', items: pages.filter((p) => p.group === 'company') },
 ];
+const menuLinks = [...pages.filter((p) => p.group === 'service'), ...pages.filter((p) => ['/pricing/', '/how-it-works/', '/about/', '/contact/'].includes(p.path))];
 const active = (path: string) => (path === '/' ? here === '/' : here.startsWith(path));
+const svg = (raw: string) => raw.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const auditPath = '/free-website-audit/';
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#0a1929" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Accelera" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og/accelera-1200x630.png', site).href} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Accelera: websites, free website audits and content packages for Twin Cities home-service businesses." />
-    <meta name="twitter:card" content="summary_large_image" />
+    <Head
+      title={title}
+      description={description}
+      canonical={noindex ? undefined : canonical}
+      robots={noindex ? 'noindex' : undefined}
+      ogImage={new URL('/og/accelera-1200x630.png', site).href}
+      ogUrl={canonical}
+    />
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
     <!-- GA4 / Clarity: not loaded. No IDs yet (MASTER L-2). Events already go to dataLayer via src/scripts/track.ts. -->
   </head>
-  <body>
+  <body class="theme-ink">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header nav">
-      <div class="container site-header__in">
-        <a href="/" class="site-header__home" aria-label="Accelera home">
-          <img src="/brand/accelera-logo.png" alt="Accelera" width="162" height="36" decoding="async" />
-        </a>
+    <header class="hdr" data-header>
+      <div class="container hdr__in">
+        <a href="/" class="hdr__logo" aria-label="Accelera home" set:html={svg(logoSmall)} />
 
-        <nav class="site-nav" aria-label="Main">
+        <nav class="hdr__nav" aria-label="Main">
           <ul role="list">
             {
               nav.map((item) =>
                 item.children ? (
-                  <li class="site-nav__group">
+                  <li class="hdr__group">
                     <a href={item.path} aria-current={item.children.some((c) => active(c.path)) ? 'true' : undefined}>
                       {item.label} <Icon name="chevron" size={14} />
                     </a>
-                    <ul class="site-nav__menu" role="list">
+                    <ul class="hdr__drop" role="list">
                       {item.children.map((c) => (
                         <li>
                           <a href={c.path} aria-current={active(c.path) ? 'page' : undefined}>
@@ -99,55 +91,72 @@ const active = (path: string) => (path === '/' ? here === '/' : here.startsWith(
           </ul>
         </nav>
 
-        <div class="site-header__actions">
-          <a class="site-header__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="header" aria-label="Call Tyler" data-pending={!contact.phoneHref.approved ? 'true' : undefined} title={!contact.phoneHref.approved ? 'Placeholder number' : undefined}>
+        <div class="hdr__act">
+          <a class="hdr__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="header" aria-label="Call Accelera">
             <Icon name="phone" size={18} />
           </a>
-          <a class="site-header__cta" href="#audit" data-track="book_call" data-track-label="header">Free audit</a>
-          <details class="site-menu">
-            <summary aria-label="Menu"><span></span><span></span><span></span></summary>
-            <div class="site-menu__panel">
-              {
-                groups.map((g) => (
-                  <div class="site-menu__group">
-                    <p class="site-menu__label">{g.label}</p>
-                    <ul role="list">
-                      {g.items.map((p) => (
-                        <li>
-                          <a href={p.path} aria-current={active(p.path) ? 'page' : undefined}>
-                            {p.title}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))
-              }
-            </div>
-          </details>
+          <a class="btn btn--signal btn--sm hdr__cta" href={auditPath} data-track="audit_cta" data-track-label="header">Get a free website audit</a>
+          <button class="hdr__menu" type="button" popovertarget="menu" aria-label="Menu">
+            <span></span><span></span>
+          </button>
         </div>
       </div>
     </header>
+
+    <div id="menu" class="menu theme-ink" popover>
+      <div class="menu__top">
+        <span class="menu__logo" set:html={svg(logoSmall)} />
+        <button class="menu__close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu">
+          <span></span><span></span>
+        </button>
+      </div>
+      <nav aria-label="Menu">
+        <ol class="menu__list" role="list">
+          {
+            menuLinks.map((p, i) => (
+              <li style={`--i:${i}`}>
+                <a href={p.path} aria-current={active(p.path) ? 'page' : undefined}>
+                  <span class="menu__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  {p.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="menu__trades">
+          Who we help:{' '}
+          {pages.filter((p) => p.group === 'trade').map((p, i, a) => (
+            <>
+              <a href={p.path}>{p.title}</a>
+              {i < a.length - 1 ? ' · ' : ''}
+            </>
+          ))}
+        </p>
+      </nav>
+      <div class="menu__foot">
+        <a class="btn btn--signal" href={auditPath} data-track="audit_cta" data-track-label="menu">Get a free website audit <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="menu"><Icon name="phone" size={18} /> Call</a>
+      </div>
+    </div>
 
     <main id="main">
       <slot />
     </main>
 
-    <footer class="site-foot">
-      <div class="container site-foot__in">
-        <div class="site-foot__brand">
-          <img src="/brand/accelera-logo.png" alt="Accelera" width="162" height="36" loading="lazy" decoding="async" />
-          <p>Websites, free website audits and content packages for Twin Cities home-service businesses.</p>
-          <p class="site-foot__area">Serving {serviceArea.slice(0, -1).join(', ')} and {serviceArea.at(-1)} counties. Twin Cities only.</p>
-          <p class="site-foot__contact">
+    <footer class="foot theme-ink">
+      <div class="container foot__grid">
+        <div class="foot__brand">
+          <p class="foot__tag">Websites · Audits · Content</p>
+          <p class="foot__area">For home-service businesses in {serviceArea.slice(0, -1).join(', ')} and {serviceArea.at(-1)} counties. Twin Cities only.</p>
+          <p class="foot__contact">
             <a href={contact.phoneHref.value} data-track="call_click" data-track-label="footer"><Term term={contact.phoneDisplay} nowrap /></a>
             <a href={`mailto:${contact.email.value}`}><Term term={contact.email} nowrap /></a>
           </p>
         </div>
         {
           groups.map((g) => (
-            <div class="site-foot__col">
-              <p class="site-foot__label">{g.label}</p>
+            <div class="foot__col">
+              <p class="foot__label">{g.label}</p>
               <ul role="list">
                 {g.items.map((p) => (
                   <li>
@@ -159,350 +168,466 @@ const active = (path: string) => (path === '/' ? here === '/' : here.startsWith(
           ))
         }
       </div>
-      <div class="container site-foot__base">
-        <p>© {new Date().getFullYear()} Accelera. Every number on this site names its source.</p>
+      <div class="container foot__mark" set:html={svg(logoFull)} />
+      <div class="container foot__base">
+        <p>© {new Date().getFullYear()} Accelera, Twin Cities, Minnesota.</p>
+        <p>No invented reviews or numbers. Samples are labeled.</p>
       </div>
     </footer>
 
-    <StickyCta />
+    <div class="bar" data-bar>
+      <a class="bar__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="bar" aria-label="Call Accelera"><Icon name="phone" size={20} /></a>
+      <a class="btn btn--signal bar__cta" href={auditPath} data-track="audit_cta" data-track-label="bar">Get a free website audit</a>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+
     <script>
       import { bindTracking, fillUtmFields } from '../scripts/track';
-      import { startSmoothScroll } from '../scripts/smooth-scroll';
-      startSmoothScroll();
+      import { startCinema } from '../scripts/cinema';
+      startCinema();
       bindTracking();
       fillUtmFields();
-      // Close the phone menu after a same-page jump.
-      document.querySelectorAll('.site-menu a').forEach((a) =>
-        a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
-      );
+      // Close the phone menu after following a link to a spot on the same page.
+      const menu = document.getElementById('menu');
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.hidePopover?.()));
     </script>
   </body>
 </html>
 
 <style>
-  .site-header {
+  body {
+    padding-bottom: var(--bar-h);
+  }
+
+  /* ---------- Header ---------- */
+  .hdr {
     position: sticky;
     top: 0;
-    z-index: 90;
-    background: var(--c-night);
-    color: #fff;
+    z-index: 100;
+    background: color-mix(in srgb, var(--ink) 72%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--t-med), background-color var(--t-med);
   }
-  .site-header__in {
+  .hdr.is-scrolled {
+    border-bottom-color: var(--line-on-ink);
+    background: color-mix(in srgb, var(--ink) 88%, transparent);
+  }
+  .hdr__in {
     display: flex;
     align-items: center;
     gap: var(--s-5);
     height: var(--nav-h);
   }
-  .site-header__home {
+  .hdr__logo {
     display: inline-flex;
     align-items: center;
-    min-height: var(--tap);
     flex: none;
+    min-height: var(--tap);
   }
-  .site-header__home img {
-    width: 132px;
+  .hdr__logo :global(svg),
+  .menu__logo :global(svg) {
+    width: 112px;
     height: auto;
-    filter: invert(1);
   }
-  .site-nav {
+  /* The logo's slices jog apart on hover, like the speed cuts in motion. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hdr__logo :global(svg) {
+      transition: transform var(--t-med) var(--ease-slice);
+    }
+    .hdr__logo:hover :global(svg) {
+      transform: skewX(-8deg) translateX(2px);
+    }
+  }
+
+  .hdr__nav {
     display: none;
     margin-left: auto;
   }
-  .site-nav > ul {
+  .hdr__nav > ul {
     display: flex;
     gap: var(--s-1);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .site-nav > ul > li {
+  .hdr__nav > ul > li {
     position: relative;
   }
-  .site-nav > ul > li > a {
+  .hdr__nav > ul > li > a {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.3rem;
     min-height: var(--tap);
     padding: 0 0.75rem;
-    border-radius: var(--r-sm);
-    color: #d6dcea;
+    color: var(--stone);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
+    transition: color var(--t-fast);
   }
-  .site-nav > ul > li > a:hover,
-  .site-nav > ul > li > a[aria-current] {
-    color: #fff;
+  .hdr__nav > ul > li > a:hover,
+  .hdr__nav > ul > li > a[aria-current] {
+    color: var(--off-white);
   }
-  .site-nav > ul > li > a[aria-current] {
-    box-shadow: inset 0 -2px 0 var(--c-accent);
-    border-radius: 0;
-  }
-  .site-nav__menu {
+  .hdr__nav > ul > li > a[aria-current]::after {
+    content: '';
     position: absolute;
-    top: 100%;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 8px;
+    height: 2px;
+    background: var(--signal);
+  }
+  .hdr__drop {
+    position: absolute;
+    top: calc(100% + 4px);
     left: 0;
     display: grid;
     gap: 2px;
-    width: 320px;
+    width: 340px;
     margin: 0;
     padding: var(--s-2);
     list-style: none;
+    border: 1px solid var(--line-on-ink);
     border-radius: var(--r-md);
-    background: #fff;
-    box-shadow: var(--shadow-2);
+    background: var(--ink-2);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
     opacity: 0;
     visibility: hidden;
-    translate: 0 -4px;
+    transform: translateY(-6px);
     transition:
-      opacity var(--t-fast) var(--ease-out),
-      translate var(--t-fast) var(--ease-out),
-      visibility 0s linear var(--t-fast);
+      opacity var(--t-fast),
+      transform var(--t-med) var(--ease-slice),
+      visibility 0s linear var(--t-med);
   }
-  .site-nav__group:hover .site-nav__menu,
-  .site-nav__group:focus-within .site-nav__menu {
+  .hdr__group:hover .hdr__drop,
+  .hdr__group:focus-within .hdr__drop {
     opacity: 1;
     visibility: visible;
-    translate: 0 0;
+    transform: none;
     transition-delay: 0s;
   }
-  .site-nav__menu a {
+  .hdr__drop a {
     display: grid;
-    gap: 2px;
-    padding: var(--s-3);
+    gap: 0.15rem;
+    padding: var(--s-3) var(--s-4);
     border-radius: var(--r-sm);
-    color: var(--c-ink);
     text-decoration: none;
   }
-  .site-nav__menu a:hover,
-  .site-nav__menu a[aria-current] {
-    background: var(--c-primary-tint);
+  .hdr__drop a:hover,
+  .hdr__drop a[aria-current] {
+    background: var(--ink-3);
   }
-  .site-nav__menu strong {
-    font-size: 0.9375rem;
+  .hdr__drop strong {
+    font-weight: 600;
   }
-  .site-nav__menu span {
+  .hdr__drop span {
+    color: var(--stone);
     font-size: var(--fs-small);
-    font-weight: 500;
-    color: var(--c-ink-2);
-    line-height: 1.4;
+    line-height: 1.45;
   }
-  .site-header__actions {
+
+  .hdr__act {
     display: flex;
     align-items: center;
     gap: var(--s-2);
     margin-left: auto;
   }
-  .site-header__call {
-    display: grid;
+  .hdr__call,
+  .hdr__menu,
+  .menu__close,
+  .bar__call {
+    display: inline-grid;
     place-items: center;
     width: var(--tap);
     height: var(--tap);
-    border-radius: var(--r-md);
-    color: var(--c-accent);
-  }
-  .site-header__call:hover {
-    color: #ffa766;
-  }
-  .site-header__cta {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
-    padding: 0 1rem;
-    border-radius: var(--r-md);
-    background: var(--c-cta);
-    color: var(--c-cta-ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .site-header__cta:hover {
-    background: var(--c-cta-hover);
-    color: var(--c-cta-ink);
-  }
-  .site-menu > summary {
-    display: grid;
-    place-content: center;
-    gap: 4px;
-    width: var(--tap);
-    height: var(--tap);
-    list-style: none;
+    border: 1px solid var(--line-on-ink);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--off-white);
     cursor: pointer;
+    transition: border-color var(--t-fast);
   }
-  .site-menu > summary::-webkit-details-marker {
+  .hdr__call:hover,
+  .hdr__menu:hover,
+  .menu__close:hover {
+    border-color: var(--off-white);
+  }
+  .hdr__cta {
     display: none;
   }
-  .site-menu > summary span {
-    display: block;
-    width: 20px;
-    height: 2px;
-    border-radius: 2px;
-    background: #fff;
-    transition:
-      transform var(--t-med) var(--ease-out),
-      opacity var(--t-med) var(--ease-out);
+  .hdr__menu,
+  .menu__close {
+    position: relative;
   }
-  .site-menu[open] > summary span:nth-child(1) {
-    transform: translateY(6px) rotate(45deg);
+  .hdr__menu span,
+  .menu__close span {
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    height: 1.5px;
+    background: currentColor;
   }
-  .site-menu[open] > summary span:nth-child(2) {
-    opacity: 0;
+  .hdr__menu span:first-child {
+    top: 17px;
   }
-  .site-menu[open] > summary span:nth-child(3) {
-    transform: translateY(-6px) rotate(-45deg);
+  .hdr__menu span:last-child {
+    top: 24px;
+    right: 18px;
   }
-  .site-menu__panel {
-    position: fixed;
-    inset: var(--nav-h) 0 auto 0;
-    max-height: calc(100svh - var(--nav-h));
-    overflow-y: auto;
-    display: grid;
-    gap: var(--s-5);
-    padding: var(--s-5) var(--gutter) var(--s-7);
-    background: var(--c-night);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  .menu__close span {
+    top: 21px;
   }
-  .site-menu__label {
-    margin-bottom: var(--s-2);
-    font-size: var(--fs-small);
-    font-weight: 600;
-    color: #9fb0cc;
+  .menu__close span:first-child {
+    transform: rotate(45deg);
   }
-  .site-menu ul {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .menu__close span:last-child {
+    transform: rotate(-45deg);
   }
-  .site-menu ul a {
-    display: flex;
-    align-items: center;
-    min-height: var(--tap);
-    color: #fff;
-    font-size: 1.125rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .site-menu ul a[aria-current] {
-    color: #ffa766;
-  }
-  @media (max-width: 359px) {
-    .site-header__call {
-      display: none;
-    }
-  }
-  @media (max-width: 479px) {
-    .site-header__in {
-      gap: var(--s-2);
-    }
-    .site-header__home img {
-      width: 112px;
-    }
-    .site-header__actions {
-      gap: 0;
-    }
-    .site-header__cta {
-      padding: 0 0.75rem;
+
+  @media (min-width: 640px) {
+    .hdr__cta {
+      display: inline-flex;
     }
   }
   @media (min-width: 1024px) {
-    .site-nav {
+    .hdr__nav {
       display: block;
     }
-    .site-menu {
+    .hdr__act {
+      margin-left: 0;
+    }
+    .hdr__menu {
       display: none;
     }
-    .site-header__actions {
-      margin-left: var(--s-3);
+    .hdr__logo :global(svg) {
+      width: 124px;
     }
-    .site-header__home img {
-      width: 150px;
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .hdr__call {
+      display: none;
+    }
+    .hdr__nav > ul > li > a {
+      padding: 0 0.55rem;
     }
   }
 
-  .site-foot {
-    padding-block: var(--s-7) var(--s-5);
-    background: var(--c-night);
-    color: #c3cbd9;
-    font-size: var(--fs-small);
+  /* ---------- Phone menu (popover: works without JavaScript, Esc and outside tap close it) ---------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0 var(--gutter) calc(var(--s-6) + env(safe-area-inset-bottom));
+    border: 0;
+    overflow-y: auto;
+    display: none;
+    flex-direction: column;
+    gap: var(--s-5);
   }
-  .site-foot__in {
-    display: grid;
-    gap: var(--s-6);
-  }
-  .site-foot__brand {
-    display: grid;
-    gap: var(--s-3);
-    max-width: 30rem;
-  }
-  .site-foot__brand img {
-    width: 140px;
-    height: auto;
-    filter: invert(1);
-  }
-  .site-foot__contact a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
-  }
-  .site-foot__contact {
+  .menu:popover-open {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
   }
-  .site-foot a {
-    color: #fff;
-    text-decoration: none;
+  .menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+    flex: none;
   }
-  .site-foot a:hover {
-    color: #ffa766;
-  }
-  .site-foot :global(.term--pending) {
-    outline-color: #c4b5fd;
-  }
-  .site-foot__label {
-    margin-bottom: var(--s-2);
-    color: #fff;
-    font-weight: 700;
-  }
-  .site-foot__col ul {
+  .menu__list {
     display: grid;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--line-on-ink);
   }
-  .site-foot__col a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
+  .menu__list li {
+    border-bottom: 1px solid var(--line-on-ink);
   }
-  .site-foot__base {
-    margin-top: var(--s-6);
-    padding-top: var(--s-4);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  .menu__list a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding: 0.7rem 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.2rem + 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-decoration: none;
   }
-  @media (min-width: 768px) {
-    .site-foot__in {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
+  .menu__list a[aria-current] .menu__n {
+    color: var(--signal);
+  }
+  .menu__n {
+    font-family: var(--font-text);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    color: var(--stone);
+  }
+  .menu__trades {
+    margin-top: var(--s-4);
+    color: var(--stone);
+    line-height: 2;
+  }
+  .menu__trades a {
+    color: var(--off-white);
+    padding-block: 0.6rem;
+  }
+  .menu__foot {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: auto;
+  }
+  /* Entrance: the panel slices in, then each line follows 45 ms apart. */
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:popover-open {
+      animation: menu-in 0.55s var(--ease-slice) both;
     }
-    .site-foot__brand {
-      grid-column: 1 / span 12;
+    .menu:popover-open .menu__list li {
+      animation: menu-line 0.7s var(--ease-slice) both;
+      animation-delay: calc(0.12s + var(--i) * 45ms);
     }
-    .site-foot__col {
-      grid-column: span 4;
+  }
+  @keyframes menu-in {
+    from {
+      clip-path: polygon(0 0, 0 0, 0 20%, 0 20%, 0 40%, 0 40%, 0 60%, 0 60%, 0 80%, 0 80%, 0 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 100% 0, 100% 20%, 100% 20%, 100% 40%, 100% 40%, 100% 60%, 100% 60%, 100% 80%, 100% 80%, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes menu-line {
+    from {
+      opacity: 0;
+      transform: translateX(-3rem);
     }
   }
   @media (min-width: 1024px) {
-    .site-foot__brand {
-      grid-column: 1 / span 5;
+    .menu {
+      display: none !important;
     }
-    .site-foot__col {
-      grid-column: span 2;
+  }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    padding-top: var(--s-9);
+    border-top: 1px solid var(--line-on-ink);
+  }
+  .foot__grid {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .foot__tag {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .foot__area {
+    margin-top: var(--s-3);
+    max-width: 30rem;
+    color: var(--stone);
+  }
+  .foot__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-5);
+    margin-top: var(--s-4);
+  }
+  .foot__contact a,
+  .foot__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    text-decoration: none;
+  }
+  .foot__contact a:hover,
+  .foot__col a:hover {
+    text-decoration: underline;
+  }
+  .foot__label {
+    margin-bottom: var(--s-2);
+    color: var(--stone);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+  }
+  .foot__col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .foot__mark {
+    margin-top: var(--s-8);
+  }
+  .foot__mark :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .foot__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+    padding-block: var(--s-5) var(--s-6);
+    color: var(--stone);
+    font-size: var(--fs-small);
+  }
+  @media (min-width: 768px) {
+    .foot__grid {
+      grid-template-columns: 1fr 1fr 1fr;
     }
-    .site-foot__col:nth-child(2) {
-      grid-column: 7 / span 2;
+    .foot__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .foot__grid {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+    .foot__brand {
+      grid-column: auto;
+    }
+  }
+
+  /* ---------- Phone CTA bar ---------- */
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: none;
+    gap: var(--s-2);
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--ink) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line-on-ink);
+  }
+  .bar__cta {
+    flex: 1;
+  }
+  .bar__call {
+    flex: none;
+    width: 52px;
+    height: 52px;
+  }
+  @media (max-width: 639px) {
+    .bar {
+      display: flex;
     }
   }
 </style>

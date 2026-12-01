@@ -1,13 +1,14 @@
 ---
 /*
-  Layout for paid/social landing pages (/lp/*): noindex, no site navigation, one action.
-  The full website (P4) should build its own SiteLayout on the same tokens.css + base.css.
+  Layout for paid/social landing pages (/lp/*): noindex, no site navigation, one action (the free website audit).
+  Same brand files as the site (Head, tokens, base, cinema).
 */
 import '../styles/tokens.css';
 import '../styles/base.css';
-import { assertReleasable, contact } from '../config/offer';
-import Term from '../components/ui/Term.astro';
+import Head from '../components/site/Head.astro';
 import Icon from '../components/ui/Icon.astro';
+import logoSmall from '../../public/brand/wordmark-small-on-ink.svg?raw';
+import { assertReleasable, contact } from '../config/offer';
 
 interface Props {
   title: string;
@@ -16,47 +17,35 @@ interface Props {
 }
 const { title, description, variant } = Astro.props;
 assertReleasable(Astro.site);
+const site = Astro.site ?? new URL('https://accelera.studio');
+const svg = (raw: string) => raw.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0a1929" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <Head title={title} description={description} robots="noindex, nofollow" ogImage={new URL('/og/accelera-1200x630.png', site).href} />
     <!-- GA4 / Microsoft Clarity / Meta pixel: not loaded. No IDs exist yet (waiting on Tyler). See src/scripts/track.ts. -->
   </head>
-  <body data-variant={variant}>
+  <body class="theme-ink" data-variant={variant}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="lp-header nav">
-      <div class="container lp-header__in">
-        <img
-          class="lp-header__logo"
-          src="/brand/accelera-logo.png"
-          alt="Accelera"
-          width="162"
-          height="36"
-          decoding="async"
-        />
-        <a class="lp-header__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="header">
-          <Icon name="phone" size={18} />
-          <span class="lp-header__call-text"><Term term={contact.phoneDisplay} nowrap /></span>
-          <span class="lp-header__call-short">Call</span>
-        </a>
+    <header class="lph" data-header>
+      <div class="container lph__in">
+        <span class="lph__logo" role="img" aria-label="Accelera" set:html={svg(logoSmall)} />
+        <div class="lph__act">
+          <a class="lph__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="header" aria-label="Call Accelera"><Icon name="phone" size={18} /></a>
+          <a class="btn btn--signal btn--sm lph__cta" href="#audit" data-track="audit_cta" data-track-label="header">Get a free website audit</a>
+        </div>
       </div>
     </header>
     <main id="main">
       <slot />
     </main>
     <slot name="after" />
+    <div class="grain" aria-hidden="true"></div>
     <script>
       import { bindTracking, fillUtmFields } from '../scripts/track';
+      import { startCinema } from '../scripts/cinema';
+      startCinema();
       bindTracking();
       fillUtmFields();
     </script>
@@ -64,61 +53,47 @@ assertReleasable(Astro.site);
 </html>
 
 <style>
-  .lp-header {
+  body {
+    padding-bottom: var(--bar-h);
+  }
+  .lph {
     position: sticky;
     top: 0;
-    z-index: 90;
-    background: var(--c-night);
-    color: #fff;
+    z-index: 100;
+    background: color-mix(in srgb, var(--ink) 85%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-on-ink);
   }
-  .lp-header__in {
+  .lph__in {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--s-4);
     height: var(--nav-h);
   }
-  .lp-header__logo {
-    width: 144px;
+  .lph__logo :global(svg) {
+    width: 112px;
     height: auto;
-    filter: invert(1);
   }
-  .lp-header__call {
-    display: inline-flex;
+  .lph__act {
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: var(--tap);
-    padding: 0 0.25rem;
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
+    gap: var(--s-2);
   }
-  .lp-header__call:hover {
-    color: #ffa766;
+  .lph__call {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid var(--line-on-ink);
+    border-radius: 50%;
   }
-  .lp-header__call svg {
-    color: var(--c-accent);
-  }
-  .lp-header__call :global(.term--pending) {
-    outline-color: #c4b5fd;
-  }
-  .lp-header__call-short {
+  .lph__cta {
     display: none;
   }
-  @media (max-width: 479px) {
-    .lp-header__logo {
-      width: 120px;
-    }
-    .lp-header__call-text {
-      display: none;
-    }
-    .lp-header__call-short {
-      display: inline;
-    }
-  }
-  @media (min-width: 1024px) {
-    .lp-header__logo {
-      width: 162px;
+  @media (min-width: 640px) {
+    .lph__cta {
+      display: inline-flex;
     }
   }
 </style>

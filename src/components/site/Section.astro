@@ -1,27 +1,28 @@
 ---
 /*
-  A plain content section: heading (+ optional intro) and the slot.
-  layout="split" puts the heading in columns 1-5 and the content in 6-12 on wide screens.
-  tone: page white, card grey, or night (navy band).
+  A content section with a chapter-style head: optional number and kicker, a cut-reveal h2, an intro, then the slot.
+  layout="split": head in a sticky left column, content on the right, on wide screens.
+  tone: ink (default) or paper (off-white band for rhythm).
 */
 interface Props {
   id?: string;
   title: string;
   intro?: string;
+  kicker?: string;
   layout?: 'stack' | 'split';
-  tone?: 'white' | 'card' | 'night';
-  screen?: boolean;
+  tone?: 'ink' | 'paper';
 }
-const { id, title, intro, layout = 'stack', tone = 'white', screen = false } = Astro.props;
+const { id, title, intro, kicker, layout = 'stack', tone = 'ink' } = Astro.props;
 const hid = `${id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-h`;
 ---
-<section id={id} class:list={['sec', `sec--${tone}`, { screen }]} aria-labelledby={hid}>
-  <div class:list={['container', { split: layout === 'split' }]}>
-    <div class:list={['sec__head', { split__a: layout === 'split' }]}>
-      <h2 id={hid}>{title}</h2>
-      {intro && <p class="sec__intro">{intro}</p>}
+<section id={id} class:list={['sec band', `theme-${tone}`, `sec--${layout}`]} aria-labelledby={hid}>
+  <div class="container sec__grid">
+    <div class="sec__head">
+      {kicker && <p class="kicker sec__kicker">{kicker}</p>}
+      <h2 id={hid} data-split>{title}</h2>
+      {intro && <p class="lead sec__intro" data-reveal>{intro}</p>}
     </div>
-    <div class:list={['sec__body', { split__b: layout === 'split' }]}>
+    <div class="sec__body" data-reveal style="--d:.08s">
       <slot />
     </div>
   </div>
@@ -29,42 +30,31 @@ const hid = `${id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-h`;
 
 <style>
   .sec {
-    padding-block: var(--s-section);
+    border-top: 1px solid var(--line);
   }
-  .sec--card {
-    background: var(--c-card);
-    border-block: 1px solid var(--c-line);
+  .sec__grid {
+    display: grid;
+    gap: var(--s-6);
   }
-  .sec--night {
-    background: var(--c-night);
-    color: #fff;
-  }
-  .sec--night :global(.term--pending) {
-    outline-color: #c4b5fd;
+  .sec__kicker {
+    margin-bottom: var(--s-4);
   }
   h2 {
-    max-width: 22ch;
+    max-width: 20ch;
     font-size: var(--fs-h2);
-    line-height: 1.15;
   }
   .sec__intro {
-    max-width: 36rem;
-    margin-top: var(--s-3);
-    font-size: 1.125rem;
-    color: var(--c-ink-2);
-  }
-  .sec--night .sec__intro {
-    color: #c3cbd9;
-  }
-  .container:not(.split) .sec__body {
-    margin-top: var(--s-6);
-  }
-  .sec__body :global(p + p) {
     margin-top: var(--s-4);
   }
-  .sec__body :global(> p),
-  .sec__body :global(.prose p) {
-    max-width: 65ch;
-    font-size: 1.0625rem;
+  @media (min-width: 1024px) {
+    .sec--split .sec__grid {
+      grid-template-columns: 5fr 7fr;
+      column-gap: var(--s-8);
+      align-items: start;
+    }
+    .sec--split .sec__head {
+      position: sticky;
+      top: calc(var(--nav-h) + var(--s-6));
+    }
   }
 </style>

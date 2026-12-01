@@ -5,23 +5,20 @@ export default {
   ],
   theme: {
     extend: {
+      // Mirrors src/styles/tokens.css: Ink & Signal (2026-11-29). Signal is never text on light backgrounds.
       colors: {
         accelera: {
-          // Mirrors src/styles/tokens.css (navy + orange, 2026-11-15).
-          bg: '#FFFFFF',
-          fg: '#0A1929',
-          primary: '#1A2A47',
-          cta: '#FF6B00',
-          accent: '#FF6B00',
-          'accent-ink': '#B84A00',
-          muted: '#5B6270',
-          card: '#F7F8FA',
-          error: '#DC2626',
-          border: '#E3E6EC',
+          ink: '#0B0B0F',
+          'off-white': '#F4F1EA',
+          signal: '#FF5A1F',
+          graphite: '#3A3833',
+          stone: '#B9B4A9',
+          alert: '#B42318',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Satoshi', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['General Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'display-xl': ['clamp(2.25rem, 5vw, 3.5rem)', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],

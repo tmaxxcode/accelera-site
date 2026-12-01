@@ -1,58 +1,48 @@
 /*
-  Accelera design tokens. Shared by the landing pages (/lp/*) and the full website (P4).
-  Source of truth for values: landing/brand-kit.json (palette updated 2026-11-15 to navy + orange).
+  Accelera design tokens: Ink & Signal (2026-11-29). Source of truth: src/config/brand-kit.json
+  (a copy of 01-COMPANY/brand-kit/brand-kit.json; tests/unit/brand-tokens.test.ts keeps them in step).
+  Fonts: Satoshi (display) and General Sans (text) from Fontshare, loaded by one <link> per family in the
+  layouts. The files are not in this repo: the ITF Free Font Licence allows use and self-hosting, not redistribution.
+  Rules: signal orange is the one accent (about 5% of a layout). Orange buttons carry ink text.
+  Never orange text on light backgrounds (2.8:1).
 */
 
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/inter-latin-wght.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 :root {
-  /* Color: brand. Navy + white + orange (Tyler 2026-11-15; values from his original brand docs).
-     60-30-10: navy and white carry the page, orange marks the main action and a few highlights. */
-  --c-bg: #ffffff;
-  --c-ink: #0a1929; /* navy: text, dark bands */
-  --c-ink-2: #3a4b6b;
-  --c-muted: #5b6270;
-  --c-primary: #1a2a47; /* navy blue: links, focus, selected states, step marks */
-  --c-primary-ink: #0a1929;
-  --c-primary-tint: #e9edf4;
-  --c-cta: #ff6b00; /* orange: primary buttons only (navy text on it, 6.2:1) */
-  --c-cta-hover: #f05f00;
-  --c-cta-ink: #0a1929;
-  --c-accent: #ff6b00; /* orange fills: icons on dark, badges */
-  --c-accent-ink: #b84a00; /* orange text/icons on white, 5.2:1 */
-  --c-accent-tint: #fff1e6;
-  --c-card: #f7f8fa;
-  --c-line: #e3e6ec;
-  --c-error: #dc2626;
-  --c-night: #0a1929; /* header, footer */
-  --c-night-2: #1a2a47;
-  /* "Not real yet" marker family: placeholders, demo and example labels. Deliberately not a brand color. */
-  --c-flag: #6d28d9;
-  --c-flag-tint: #f3eefe;
+  /* Brand colors */
+  --ink: #0B0B0F;
+  --off-white: #F4F1EA;
+  --signal: #FF5A1F;
+  --graphite: #3A3833;
+  --stone: #B9B4A9;
+  --alert: #B42318;
+
+  /* Derived surfaces (tints of the brand neutrals, never new hues) */
+  --ink-2: #121217;
+  --ink-3: #1a1a20;
+  --paper-2: #ebe7de;
+  --line-on-ink: rgba(244, 241, 234, 0.14);
+  --line-on-paper: rgba(11, 11, 15, 0.16);
+  --signal-glow: rgba(255, 90, 31, 0.35);
 
   /* Type */
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --fs-display: clamp(2.25rem, 1.6rem + 2.9vw, 3.5rem);
-  --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
-  --fs-h3: 1.25rem;
-  --fs-sub: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
-  --fs-body: 1rem;
+  --font-display: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-caption: 0.8125rem;
   --fs-small: 0.875rem;
-  --fs-stat: clamp(2rem, 1.6rem + 1.8vw, 3rem);
-  --lh-tight: 1.1;
-  --lh-snug: 1.25;
-  --lh-body: 1.6;
-  --track-display: -0.02em;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --fs-h4: 1.5rem;
+  --fs-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);
+  --fs-h1: clamp(2.5rem, 1.7rem + 3.6vw, 3.75rem);
+  --fs-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.25rem);
+  --fs-mega: clamp(4rem, 2rem + 10vw, 11rem);
+  --lh-body: 1.55;
+  --lh-head: 1.06;
+  --track-head: -0.02em;
+  --track-label: 0.14em;
 
-  /* Space (8px rhythm) */
+  /* Space */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -61,30 +51,68 @@
   --s-6: 2rem;
   --s-7: 3rem;
   --s-8: 4rem;
-  --s-section: clamp(4rem, 3rem + 5vw, 7rem);
-  --container: 1248px; /* content 1200px: 120px page margin at 1440 */
-  --gutter: clamp(1rem, 0.6rem + 2vw, 1.5rem);
+  --s-9: 6rem;
+  --s-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
 
-  /* Shape and depth */
-  --r-sm: 6px;
-  --r-md: 12px;
-  --r-lg: 20px;
+  /* Shape */
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 18px;
   --r-pill: 999px;
-  --shadow-1: 0 1px 3px rgba(26, 26, 46, 0.08);
-  --shadow-2: 0 8px 24px rgba(26, 26, 46, 0.08);
-  --shadow-3: 0 24px 60px -12px rgba(18, 24, 38, 0.35);
-  --shadow-cta: 0 6px 16px -4px rgba(255, 107, 0, 0.45);
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --t-fast: 150ms;
-  --t-med: 250ms;
-  --t-slow: 400ms;
+  /* Motion: one family, fast in and a precise settle (brand-kit.json → motion) */
+  --ease-slice: cubic-bezier(0.16, 1, 0.3, 1); /* slice-assemble, expo.out */
+  --ease-streak: cubic-bezier(0.55, 0, 0.25, 1); /* signal-streak, power3.inOut */
+  --ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1); /* precise-settle, back.out(1.6) */
+  --ease-cut: cubic-bezier(0.165, 0.84, 0.44, 1); /* cut-reveal, power4.out */
+  --t-fast: 160ms;
+  --t-med: 320ms;
+  --t-slow: 700ms;
 
-  /* Hit area */
   --tap: 44px;
+  --nav-h: 68px;
+  --bar-h: 0px; /* the phone CTA bar; set below 640px */
+}
 
-  /* Layout */
-  --nav-h: 64px; /* the static top bar */
+@media (max-width: 1023px) {
+  :root {
+    --nav-h: 60px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --bar-h: 76px;
+  }
+}
+
+/* Themes. The site is ink by default; paper bands give the page rhythm. */
+:root,
+.theme-ink {
+  --bg: var(--ink);
+  --fg: var(--off-white);
+  --fg-2: var(--stone);
+  --line: var(--line-on-ink);
+  --surface: var(--ink-2);
+  --surface-2: var(--ink-3);
+  --focus: var(--off-white);
+}
+
+.theme-paper {
+  --bg: var(--off-white);
+  --fg: var(--ink);
+  --fg-2: var(--graphite);
+  --line: var(--line-on-paper);
+  --surface: var(--paper-2);
+  --surface-2: #e2ddd2;
+  --focus: var(--ink);
+  color-scheme: light;
+}
+
+.theme-ink,
+.theme-paper {
+  background: var(--bg);
+  color: var(--fg);
 }

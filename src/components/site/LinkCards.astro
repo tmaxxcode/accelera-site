@@ -1,12 +1,10 @@
 ---
-/* Linked cards to other pages (services, trades). The whole card is the link. */
+/* Linked cards to other pages. The whole card is the link; numbered like chapter cards; a signal line draws in on hover. */
 import Icon from '../ui/Icon.astro';
 interface Item {
   path: string;
   title: string;
   summary: string;
-  /* Optional sourced figure for this card. */
-  fact?: { value: string; label: string; source: string };
 }
 interface Props {
   items: Item[];
@@ -16,18 +14,14 @@ const { items, cols = 3 } = Astro.props;
 ---
 <ul class:list={['cards', `cards--${cols}`]} role="list">
   {
-    items.map((i) => (
-      <li>
+    items.map((i, n) => (
+      <li data-reveal style={`--d:${n * 0.07}s`}>
         <a class="card" href={i.path}>
+          <span class="card__n num" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
           <strong>{i.title}</strong>
-          {i.fact && (
-            <span class="card__fact">
-              <b class="num">{i.fact.value}</b> {i.fact.label} <small>{i.fact.source}</small>
-            </span>
-          )}
-          <span>{i.summary}</span>
+          <span class="card__sum">{i.summary}</span>
           <span class="card__go">
-            Learn more <Icon name="arrow" size={16} />
+            See more <Icon name="arrow" size={16} />
           </span>
         </a>
       </li>
@@ -38,68 +32,69 @@ const { items, cols = 3 } = Astro.props;
 <style>
   .cards {
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-3);
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--s-2);
+    gap: var(--s-3);
     height: 100%;
     padding: var(--s-5);
-    border: 1px solid var(--c-line);
+    overflow: hidden;
+    border: 1px solid var(--line);
     border-radius: var(--r-lg);
-    background: #fff;
-    color: var(--c-ink);
+    background: var(--surface);
     text-decoration: none;
     transition:
-      border-color 200ms var(--ease-out),
-      box-shadow 200ms var(--ease-out),
-      translate 200ms var(--ease-out);
+      border-color var(--t-med) var(--ease-slice),
+      transform var(--t-med) var(--ease-slice);
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-slice);
   }
   .card:hover {
-    border-color: var(--c-primary);
-    box-shadow: var(--shadow-2);
-    translate: 0 -2px;
-    color: var(--c-ink);
+    border-color: color-mix(in srgb, var(--fg) 40%, transparent);
+    transform: translateY(-2px);
   }
-  .card strong {
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
+  .card:hover::after {
+    transform: scaleX(1);
   }
-  .card span {
-    color: var(--c-ink-2);
+  .card__n {
+    color: var(--fg-2);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .card__sum {
+    color: var(--fg-2);
     line-height: 1.5;
   }
-  .card .card__fact {
-    display: block;
-    padding: var(--s-3) 0;
-    border-block: 1px solid var(--c-line);
-    color: var(--c-ink);
-    font-size: 0.9375rem;
-  }
-  .card__fact b {
-    display: block;
-    font-size: 1.75rem;
-    line-height: 1.1;
-    letter-spacing: var(--track-display);
-    color: var(--c-primary);
-  }
-  .card__fact small {
-    display: block;
-    margin-top: 0.15rem;
-    color: var(--c-muted);
-    font-size: 0.8125rem;
-  }
-  .card .card__go {
+  .card__go {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
     margin-top: auto;
-    padding-top: var(--s-2);
-    color: var(--c-accent-ink);
+    padding-top: var(--s-3);
     font-weight: 600;
   }
   @media (min-width: 768px) {
