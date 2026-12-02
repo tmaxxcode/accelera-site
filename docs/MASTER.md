@@ -17,6 +17,12 @@ Last updated: 2026-11-13 13:40 CT by Agent ops
 ## Waiting on Tyler
 | ID | Thread | Decision or action needed | Options | Status |
 |---|---|---|---|---|
+| AL-SITE-COMPLIANCE | First website sale | Confirm calling and opt-out safeguards before calls | Check applicable rules and suppression list; no automated calls or SMS | OPEN |
+| AL-SITE-PAYMENT | First website sale | Identify existing invoice and payment method for a deposit | Name current method or decide on setup; Tyler handles signup | OPEN |
+| AL-PROSPECT-AGENT | Prospecting | Approve the manual research-only agent design in PROSPECTING-PILOT.md | Approve or edit; no contact tools or scheduler | OPEN |
+| AL-SITE-PILOT | First website sale | Approve the proposed $1,000 pilot scope and terms | Approve or edit S01 in FIRST-SALE-BOARD.md | OPEN |
+| AL-SITE-CALL | First website sale | Pick first call block and outbound number | Confirm S02 in FIRST-SALE-BOARD.md | OPEN |
+| AL-OMNI-1 | Al / Hermes routing | Refresh Hermes's stale OmniRoute gateway token; do not send the token in chat. | Run `hermes auth add custom:omniroute`, use `http://127.0.0.1:20128/v1`, and paste a fresh active OmniRoute API key when prompted. | OPEN |
 | 5c6a0b43 | E Email + phone / A Research | Is the after-hours phone service actually deliverable (partner account, cost per client, who answers, script, go-live time)? | Telnyx/Twilio + LiveKit or Pipecat; build prototype first | OPEN |
 | e07e3ec7 | A Research | Second source verification for all 8 new prospects (independent directory or Google listing cross-check) | Apify Maps actors, plumberdirectories.com, manual check | OPEN |
 | — | P1 SEO | Domain to buy | Tyler purchases | OPEN |
@@ -222,3 +228,115 @@ Last updated: 2026-11-13 13:40 CT by Agent ops
 - 2026-11-19 CT | Local tooling | Codex | DONE | Restored the installed Intel macOS Claude Code binary in place of the npm placeholder. Both claude --version and fcc-claude --version returned 2.1.328.
 - 2026-11-19 CT | V Video | Codex | DONE | Built the Reel Studio workflow, rendered and checked 20 fictional portfolio reels across four niches, prepared 40 scored Minnesota prospects and eight outreach drafts, and copied approved exports into the selected private Google Drive sync folder. | ~/Desktop/accelera/01-COMPANY/4-video-offer/reel-studio
 - 2026-11-20 CT | V Video | Codex | WAITING ON TYLER | Produced four new narrated approval reels with separate clay, cutaway, arcade and noir treatments. Added scene-level Motion Video Director prompts and verified full decode and audio levels. Local Fish Speech blocked by host support and disk space. | ~/Desktop/accelera/01-COMPANY/4-video-offer/reel-studio/approval-v2
+- 2026-11-28 20:30 CT | Claude Code (setup session) | FOUNDER DIRECTION (Tyler, in chat 2026-11-28): sales prep is reopened. Main goal now: find Twin Cities home-service businesses on Google Maps that have reviews but no website, verify them, build the sales process and outreach agents (drafts only; Tyler sends everything). Website work continues via the new Hermes lead engineer. Set up Hermes Agent (OmniRoute models): chief of staff "Al" (~/.hermes/SOUL.md, skills ~/.hermes/skills/accelera-chief-of-staff incl. accelera-maps-lead-pipeline) and profile `lead-engineer` (~/.hermes/profiles/lead-engineer, skills accelera-web). Lead work folder: 01-COMPANY/8-lead-pipeline/.
+2026-11-28 — DISK CLEANUP (AL): freed ~4 GB (7.0 → 11 GiB free). Removed rebuildable caches only: ~/.npm/_npx, ~/.npm/_cacache, ~/.cache/codex-runtimes, ~/.hermes/cache/{pnpm,uv}, ~/Library/Caches/{Codex,electron,Google}, Chrome Service Worker CacheStorage (Chrome quit), ~/.cache/{hyperframes,chroma}, ~/.codex/cache, ~/.claude/graphify-out, __pycache__ in accelera/Lyrnx, duplicate ~/rea-main + ~/Downloads/rea-main, and two stale .venv in Offload-staging backlog (1.3G). Untouched: accelera, Lyrnx, LyricVideos, active rclone upload in progress. Still available if Tyler approves: ~/Offload-staging 3.3G, ~/LyricVideos/out 1.4G, Lyrnx .venvs 2.3G, ~/node_modules 426M, old .claude/projects transcripts 722M.
+- 2026-11-29 CT — Al: Audited Hermes/OmniRoute routing. OmniRoute is running on port 20128 with active provider connections, but Hermes custom:omniroute credential fails 401. Added AL-OMNI-1 for Tyler to refresh the gateway token; no secrets displayed or copied.
+- 2026-11-29 CT | Sales | Al | DONE | Audited the operating brief and created the first-sale board. Waiting on Tyler: AL-SITE-PILOT (approve proposed $1,000 scope/terms) and AL-SITE-CALL (pick call block and number). No outreach or pricing published. | 01-COMPANY/8-lead-pipeline/FIRST-SALE-BOARD.md
+- 2026-11-29 CT | Prospecting | Al | DONE | Wrote ICP v1, pilot prospecting plan and research-only agent design; checked four archived candidates, none ready. Agent design awaiting AL-PROSPECT-AGENT. | 01-COMPANY/8-lead-pipeline/PROSPECTING-PILOT.md
+- 2026-11-29 CT | Toolkit | Al | PARTIAL | Configured RTK, cloned reference/vendor sources, created api-finder and toolkit-router; Hermes inspect/plugin commands timed out so third-party installation and fresh-session verification remain blocked.
+- 2026-11-29 CT | Toolkit | Al | PARTIAL | Installed scanned Agent-Reach skill and mantis-review; updated toolkit-router; skills audit allowed all hub skills and plugins list shows retrieval enabled. Cold-email fresh-session reply named relevant skills; injection not independently observed. Agent-Reach channel setup and remaining Mantis skills not verified. | ~/.hermes/skills/
+- 2026-11-29 CT | Toolkit | Al | DONE | Tyler approved Agent-Reach default setup; setup reported 5/5 defaults prepared, not individually network-tested. Login/cookie use still requires separate approval. | ~/.agent-reach/installation-report.md
+- 2026-11-29 CT | Founder direction | Al | IN PROGRESS | Tyler set first-sale target within three days and parked 30/60/90 planning. Created three-day sprint; routed prospect verification to icp-research and private demo feasibility to lead-engineer. No outreach, deal or payment claimed. | 01-COMPANY/8-lead-pipeline/THREE-DAY-SPRINT.md
+- 2026-11-29 CT | First-sale sprint | Al | IN PROGRESS | Created draft call/discovery/close kit and empty tracker; tasked icp-research with new verified lead batch and lead-engineer with private fictional demo. No outreach, approved pricing or payment claimed. | 01-COMPANY/8-lead-pipeline/CALL-AND-CLOSE-KIT.md
+- 2026-11-29 10:08 CT | S07 Private fictional starter | Lead Engineer / Hermes | DONE | Built local-only fictional plumbing starter at ~/Desktop/accelera/02-WEBSITE/private-demos/cedar-line-plumbing/ (static index.html + README handoff). No live routes, repo source, deploy, account or purchase changed. Chrome QA: no horizontal overflow at 390/768/1024/1440; one H1, 0 forms, 0 submit controls, only local anchors + reserved tel:+15550100 links, no external resources, no console errors; keyboard focus and reduced motion pass. Screenshots + JSON evidence in qa/. Build/QA time: ~55 minutes. Blockers for real use: client-approved facts/assets, client-owned domain/hosting and written ownership/hosting terms, real phone/form flow plus device/browser test and written publish approval. | 02-WEBSITE/private-demos/cedar-line-plumbing/
+
+## Al Capital — dated current facts and approval desk (append-only update 2026-11-30)
+- 2026-11-29/30 founder direction: Target first website sale in three days, superseding the 2016-11-15 no-calls priority and parking 30/60/90 planning. Website builds, free website audits, and content packages (motion-graphics reels and carousels); after-hours answering dropped; booking is a website-build feature only.
+- 2026-11-30 founder direction: Free website audit is the site’s main CTA; Tyler reviews and sends all audits; template 01-COMPANY/brand-kit/AUDIT-REPORT-TEMPLATE.md.
+- 2026-11-16 approved V-1: Launch Kit $995, Starter $397/mo, Growth $797/mo, Site + Launch Kit $2,247; carousels available on request, pricing undecided. Standalone website price still requires S01 decision.
+- 2026-11-30 founder direction: Accelera brand Ink & Signal, #0B0B0F / #F4F1EA / #FF5A1F; speed-cut accelera. wordmark, Execution A Precision; kit 01-COMPANY/brand-kit/. Accelera palette is not a client-site palette: website briefs must not specify colors for client sites or demos; engineer uses website-inspiration palette-per-client method.
+- 2026-11-30 status per Tyler: logo research, logo, brand kit, website-inspiration library and lead-engineer upgrade done. Cedar Line v2 reportedly passed Claude Code review; exact Lighthouse figures and review details UNVERIFIED pending primary QA artifact. Website redo in progress on redesign/brand-2026 (branch independently checked); stop at Task 10 for homepage pick; no deployment claimed.
+- 2026-11-30 status per Tyler, UNVERIFIED: memory-related key-loading issue fixed after idle Claude Code sessions archived; Groq routes broken in OmniRoute, all profiles reportedly fall back to cx/gpt-6-luna. No credentials or profile settings changed in this session.
+
+| ID | Waiting on Tyler — smallest action | Status |
+|---|---|---|
+| AL-7 | Provide a real business phone; fictional number must not launch. | OPEN |
+| AL-8 | Confirm the business inbox; hello@accelera.com conflicts with accelera.studio domain context. | OPEN |
+| AL-9 | Decide starter website price and terms (S01); offer.ts approval flag conflicts with the board; do not publish price until resolved. | OPEN |
+| AL-10 | Pick a homepage direction after engineer presents Task 10 board. | OPEN |
+| AL-11 | Decide whether to enable Agent-Reach Reddit, X or LinkedIn login channels; may copy browser login data. | OPEN |
+| AL-12 | Reconnect Groq in OmniRoute personally, or decide to drop it; cause unverified. | OPEN |
+| AL-13 | Decide whether to delete lead-engineer landing-page-design skill; reported affiliate insertion, already blocked per Tyler; no deletion performed. | OPEN |
+| AL-14 | Decide whether to archive finished Claude Code sessions and whether to disable ComfyUI plugin; no changes made. | OPEN |
+
+## Al Capital log — 2026-11-30
+- Recorded founder offer, audit, brand and client-palette decisions and reported status; flagged unverified technical claims and pricing conflict; assigned research and site work. Older phone-service items and old brand/priority are superseded, not deleted. No outreach, deployment, credentials or payment action.
+
+## AUTHORITATIVE CURRENT FACTS — 2026-11-30 catch-up (append-only)
+- SUPERSEDED: 2026-11-15 website-first/no-calls priority. 2026-11-29 Tyler: first paid website sale within three days; 30/60/90 planning parked; Tyler calls.
+- SUPERSEDED: after-hours answering and stand-alone booking offer. 2026-11-29 Tyler: website builds, free audits, and content packages (motion-graphics reels and carousels); booking is only a site feature; no face on camera.
+- 2026-11-29: primary site CTA “Get a free website audit”; call secondary; Tyler reviews and sends reports. For a prospect without a site, offer an honest online-presence review, not a nonexistent-site audit.
+- 2026-11-16 V-1: Launch Kit $995, Starter $397/mo, Growth $797/mo, site + Launch Kit $2,247; carousels available on request, price undecided. Standalone website price not approved (S01). SUPERSEDED: any claim $1,497 or an old guarantee/deposit is approved; source code status does not constitute approval. Actual offer configuration may still need correction by engineer.
+- 2026-11-29: audience is Twin Cities home-service and auto-repair businesses, including plumbing, roofing, HVAC and contracting.
+- SUPERSEDED: navy/orange brand. 2026-11-29: Ink & Signal: #0B0B0F, #F4F1EA, #FF5A1F sparingly; speed-cut “accelera.” A · Precision; Satoshi and General Sans; 01-COMPANY/brand-kit/.
+- 2026-11-29: Accelera colors only for Accelera, never client sites; client briefs specify no colors and follow website-inspiration palette-per-client method.
+- 2026-11-30: DECISION-RIGHTS.md controls; agents decide by default, journal rationale and undo, and route protected money, prices/terms, real contacts, publishing, logins, deletion, legal/claims and charter changes to Tyler. Al answers Superpowers planning questions within charter.
+- 2026-11-30: Al selects demo/sample direction; homepage board goes to Tyler first; if no answer 24 hours after actual presentation, Al chooses and tells him. No board presentation time is recorded; timer not started. No selection grants publishing approval.
+
+## AUTHORITATIVE WAITING ON TYLER — 2026-11-30 (7 items)
+This is the complete active approval desk. Earlier OPEN rows above are HISTORICAL / SUPERSEDED OR PARKED, not approvals granted; protected launch, legal, payment, contact and credential gates still apply when actually needed. No archived record has been erased.
+| ID | Ask, recommendation and smallest next action | Status |
+|---|---|---|
+| AL-15 | Business phone: use a free Google Voice number if eligible; Tyler signs in and supplies the real number. | OPEN |
+| AL-16 | Business inbox: Tyler sets up and confirms a working accelera.studio address; avoid publishing the unconfirmed placeholder. | OPEN |
+| AL-17 | Website price/terms (S01): keep public price hidden; Tyler approves or changes the starter scope and price. | OPEN |
+| AL-18 | Outreach mailbox: prefer free option only after Tyler checks provider terms; Tyler chooses Zoho Free or authorizes Workspace cost and setup. | OPEN |
+| AL-19 | Homepage: review the direction board once presented; if no response within 24 hours Al chooses and reports. | CONDITIONAL — board not presented |
+| AL-20 | Agent-Reach login channels: leave disabled; Tyler approves specific Reddit/X/LinkedIn login or declines. | OPEN |
+| AL-21 | Groq: leave unused while broken; Tyler reconnects personally or confirms drop. | OPEN |
+
+## 2026-11-30 catch-up — one line per decision
+- 2026-11-29 | Tyler | First sale within three days; 30/60/90 parked; earlier no-calls priority superseded.
+- 2026-11-29 | Tyler | Website builds, free audits and content packages; answering dropped; booking is only a website feature.
+- 2026-11-29 | Tyler | Audit CTA first; Tyler reviews and sends reports.
+- 2026-11-16 | Tyler | V-1 content prices approved; carousel pricing remains open.
+- 2026-11-30 | Tyler | Website price remains unapproved; prior $1,497 approval claim superseded.
+- 2026-11-29 | Tyler | Twin Cities home-service focus; content motion graphics without founder on camera.
+- 2026-11-29 | Tyler | Ink & Signal palette and speed-cut wordmark replace old brand; Satoshi and General Sans.
+- 2026-11-29 | Tyler | Distinct per-client palettes; never apply Accelera palette to client sites.
+- 2026-11-30 | Tyler | Default-decision charter and Al routing for agent planning questions.
+- 2026-11-30 | Tyler | Al chooses sample directions; homepage choice goes to Tyler first with 24-hour fallback.
+- 2026-11-30 | Al | Consolidated prior approval records into seven current entries; retained protected gates, historical entries and source artifacts. | DECISION-JOURNAL.md
+- 2026-11-30 | Al | Routed website and research with worktree collision protection; refreshed call draft and list status; no outreach, account setup, publishing or purchase. | 01-COMPANY/8-lead-pipeline/
+- 2026-11-30 15:00 CST | Accelera site redo | Lead Engineer / Hermes | BLOCKED | Recovered prior lead-engineer Task 10 three-direction board; source session identified as author of uncommitted Task 7 changes. Current branch redesign/brand-2026; unit tests 9/9 pass, Task 7 build previously failed and remains uncommitted; tasks 8–9 incomplete. Shared worktree left untouched pending owner handoff; Tyler homepage choice waits until board is presented, with 24-hour fallback. | 02-WEBSITE/plans/2026-11-30-homepage-direction-board.md
+
+- 2026-11-30 15:25 CST | Website redo Task 7 | Lead Engineer | DONE | Offer config updated; normal Astro build 23 pages and unit 9/9 pass; PUBLIC_RELEASE=true build intentionally blocked contact.phoneDisplay. Committed b306bf5 on redesign/brand-2026; no push/deploy. Legacy product copy is being removed in Task 8; not launch-ready.
+
+- 2026-11-30 15:27 CST | Website redo Task 8 | Lead Engineer | IN PROGRESS | Added no-answering/redirect/sitemap tests; verified red: all three fail against built output, including stale copy across 23 pages, missing redirects, and retired URLs in sitemap. Next: reconcile the generated pages and URLs without changing unrelated work.
+
+## CURRENT FACTS — cinematic decision, 2026-11-30 15:34 CST
+- 2026-11-29 Tyler: website builds, free website audits and motion-graphics content packages; after-hours answering dropped; booking only a website feature. Audit is main CTA; Tyler reviews and sends each audit. SUPERSEDED: all earlier answering-service offers.
+- 2026-11-29 Tyler: Ink & Signal (#0B0B0F / #F4F1EA / #FF5A1F), Satoshi + General Sans and speed-cut accelera. A · Precision. SUPERSEDED: navy/orange brand; Accelera colors never specified for client-site briefs.
+- 2026-11-16 Tyler approved V-1 content prices; website price and terms remain unapproved (S01). SUPERSEDED: any claim that $1,497 website price is approved.
+- 2026-11-30 Tyler: approach B, “3D film opening + motion-graphics chapters,” no drone; 02-WEBSITE/specs/2026-11-30-cinematic-homepage-design.md. SUPERSEDED: the prior The Cut / Twin Cities in Motion / Signal Studio board and AL-19 homepage choice.
+- 2026-11-30 Tyler: cinematic motion is the default for each site, with performance, accessibility and reduced-motion safeguards. Al selects demo/client-sample boards; Superpowers questions go to Al, except DECISION-RIGHTS protected matters.
+- Folder cleanup reported in accelera-sync.md 2026-11-30; do not infer deletion approval for other files. Current engineering: branch redesign/brand-2026 at b306bf5; Task 7 completion reported with passing build, Task 8 in progress; live worktree has uncommitted changes. No build run by Al and no deployment claimed.
+
+## AUTHORITATIVE WAITING ON TYLER — 2026-11-30 (six)
+All earlier waiting tables are historical/parked; this does not waive protected legal, spending, pricing, contacting, login, deletion or launch approvals when needed.
+| ID | Recommendation and smallest next action | Status |
+|---|---|---|
+| AL-22 | Real business phone: Tyler signs up for free Google Voice if eligible and picks 612/651 if available; share number, not credentials. | OPEN |
+| AL-23 | Business inbox: Tyler checks Zoho Mail Free eligibility and terms, sets up on accelera.studio and confirms address; DNS/mail configuration remains unverified this session. | OPEN |
+| AL-24 | Outreach mailbox: Tyler considers Google Workspace for team.accelera.studio; reported $7/mo is UNVERIFIED and needs price/terms confirmation and spending approval. | OPEN |
+| AL-25 | Website price/terms S01: Tyler approves or edits; keep public site price hidden meanwhile. | OPEN |
+| AL-26 | Agent-Reach Reddit/X/LinkedIn logins: leave off until Tyler selects channels. | OPEN |
+| AL-27 | Groq: Tyler reconnects personally or drops it; no credentials in chat. | OPEN |
+
+## Decision log — 2026-11-30 catch-up
+- 2026-11-29 | Tyler | Website builds, free audits, content packages; no answering; booking only a feature.
+- 2026-11-29 | Tyler | Audit is primary CTA; Tyler reviews/sends audits.
+- 2026-11-16 | Tyler | Approved V-1 content prices; carousel price undecided; website price still open.
+- 2026-11-29 | Tyler | Ink & Signal and speed-cut wordmark replace old navy/orange brand; client palettes remain distinct.
+- 2026-11-30 | Tyler | Decision rights default to agent decisions and route protected matters to Tyler.
+- 2026-11-30 | Tyler | Homepage approach B approved; old three-direction board SUPERSEDED, no drone film. | 02-WEBSITE/specs/2026-11-30-cinematic-homepage-design.md
+- 2026-11-30 | Tyler | Cinematic motion is default for every site, with performance and reduced-motion gates.
+- 2026-11-30 | Al | Consolidated current approval desk to six; old rows remain append-only history and protected gates persist. | DECISION-JOURNAL.md
+- 2026-11-30 | Al | ICP research continued; site engineer notified of latest direction without assigning parallel changes to active worktree; call list remains blocked on verification. | 01-COMPANY/8-lead-pipeline/
+
+## 2026-11-30 15:40 CST — website ownership and launch gates
+- Tyler delegated website oversight and design decisions to Al. Site is NOT launch-approved: task-specific request is conditional; Tyler's explicit approval is still required for going live under the governing rules.
+- Branch checked: redesign/brand-2026 at b306bf5, Task 7 committed; Task 8 in progress with uncommitted changes. Task 9/homepage/Tasks 11–12 and independent review not verified complete. No new build run by Al.
+- Launch gate AL-22: Tyler obtains a real business number (Google Voice if eligible) and gives Al the number, not credentials; fictional number must never launch.
+- Launch gate AL-23: Tyler creates a working accelera.studio inbox via his own DNS/provider login and confirms the address; verify actual send/receive before launch. No credentials in chat. Provider cost requires prior approval.
+- Required before any launch recommendation: independent Claude Code review against both specs and performance, LCP, reduced motion, no-WebGL, keyboard, dropped-service and truth gates; fix and retest findings; confirm contact details; obtain Tyler's explicit launch approval. No merge or deployment authorized at present.

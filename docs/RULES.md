@@ -2,11 +2,11 @@
 
 ## HARD RULES
 
-1. **Nothing reaches a real human without Tyler's approval.** Tyler sends every message and takes every call. No agent emails, DMs, calls, or posts to prospects, clients, press, or any external party. Drafts only.
+1. **Nothing reaches a real human without Al Capital's approval** (updated 2026-11-30 by Tyler: Al approves everything except spending money). Every outreach follows the legal guardrails in 00-START-HERE/DECISION-RIGHTS.md §3 (CAN-SPAM, opt-outs honored, no AI-voice cold calls, text only with consent). Al logs every approval.
 
 2. **There is no CRM** (Tyler deleted it 2026-11-18, with the accelera MCP). MASTER.md and `~/accelera-sync.md` are the record. Old prospects and research are a read-only export in `~/Desktop/accelera/01-COMPANY/6-sales-parked/`. Research still needs sources with URLs and dates.
 
-3. **Ask before spending money.** Tyler does all sign-ups and sign-ins. Never type or store passwords, API keys, or credentials. No paid tools, credits, domains, or services without explicit approval.
+3. **Ask Tyler before spending money (the one thing only Tyler approves).** Tyler does all sign-ups and sign-ins. Never type or store passwords, API keys, or credentials. No paid tools, credits, domains, or services without explicit approval.
 
 4. **Every stat needs a primary source URL, date, and sample size.** Never use "62% unanswered" or "$126K/year" — these are widely repeated vendor numbers with weak sourcing. No invented reviews, clients, logos, or figures. Label assumptions explicitly as `UNVERIFIED:` or `ASSUMPTION:`.
 
@@ -24,7 +24,7 @@
 
 2. **After every finished task:** Append one log line with a shell append (`cat >> ~/Desktop/accelera/site/docs/MASTER.md <<'EOF' … EOF`) so concurrent writers never overwrite each other. Update your own row's `Last update` / `Next step` with an exact-match edit of that row only. Add new files or URLs to the Artifacts index.
 
-3. **Need Tyler?** Add a row under `Waiting on Tyler` with an ID (e.g. `L-3`), set your status to `WAITING ON TYLER`, and stop on that item.
+3. **Need approval?** Al approves everything except money. Money (or a login only Tyler can do): add a row under `Waiting on Tyler` with an ID (e.g. `L-3`), set your status to `WAITING ON TYLER`, and stop on that item.
 
 4. **Facts changed** (domain bought, number assigned, prices approved)? Update `Current facts` and log it.
 
