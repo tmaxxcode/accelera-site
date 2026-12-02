@@ -309,6 +309,8 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    /* Ink screen over the hero visuals (not the copy, which paints above): the title plays clean, then the scene fades up. */
+    animation: seq-ink 2.5s linear both;
   }
   .seq[data-state='done'] {
     display: none;
@@ -372,6 +374,10 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
   @media (max-width: 767px) {
     .seq { --lb: 5vh; }
     .seq__mark { top: 8%; }
+  }
+  @keyframes seq-ink {
+    0%, 72% { background-color: rgba(11, 11, 15, 0.94); }
+    100% { background-color: transparent; }
   }
   @keyframes seq-lb {
     0%, 70% { height: var(--lb, 12vh); }

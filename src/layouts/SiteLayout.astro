@@ -205,9 +205,10 @@ const auditPath = '/free-website-audit/';
     position: sticky;
     top: 0;
     z-index: 100;
-    background: color-mix(in srgb, var(--ink) 72%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
+    /* 94%: at 72% the paper sections showed through as a muddy grey band */
+    background: color-mix(in srgb, var(--ink) 94%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
     transition: border-color var(--t-med), background-color var(--t-med);
   }
