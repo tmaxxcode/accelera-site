@@ -5,18 +5,19 @@
 */
 import Icon from '../ui/Icon.astro';
 import SampleVideo from '../site/SampleVideo.astro';
-import { carousels } from '../../config/offer';
+import { carousels, contentPackages, contentBundleDiscount } from '../../config/offer';
+const counts = contentPackages.map((p) => p.reels);
 ---
 <section id="content" class="ch band theme-ink" data-chapter="content" aria-labelledby="content-h">
   <div class="container co">
     <div class="co__copy">
       <p class="kicker">03 · Content</p>
       <h2 id="content-h" data-split>Short videos for your <em class="key">Facebook</em> page.</h2>
-      <p class="lead" data-reveal>Intro and outro clips with your logo, a name card for your own job-site videos, and short promos for your trade. Monthly packages, or a one-time Launch Kit.</p>
+      <p class="lead" data-reveal>{counts.slice(0, -1).join(', ')} or {counts.at(-1)} reels a month: videos that bring in inquiries, mixed with ones people want to watch and share, from 3D cutaway explainers to booking walkthroughs. Add a website build and get {contentBundleDiscount}% off your reel plan.</p>
       <a class="ch__more" href="/content-packages/">See content packages and prices <Icon name="arrow" size={18} /></a>
     </div>
     <div class="co__phones" data-scrub>
-      <div class="co__ph co__ph--a"><SampleVideo src="/samples/launch-kit-sample.mp4" poster="/samples/launch-kit-sample.jpg" caption="Launch Kit: intro, name card, outro" /></div>
+      <div class="co__ph co__ph--a"><SampleVideo src="/samples/branded-clip-sample.mp4" poster="/samples/branded-clip-sample.jpg" caption="Branded phone-clip edit" /></div>
       <div class="co__ph co__ph--b"><SampleVideo src="/samples/service-area-sample.mp4" poster="/samples/service-area-sample.jpg" caption="Promo: the area you serve" ratio="1/1" /></div>
       <figure class="co__ph co__ph--c car">
         <div class="car__phone" aria-label="Sample carousel: three slides about frozen pipes" role="img">

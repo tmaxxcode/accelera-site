@@ -163,7 +163,7 @@ async (page, only) => {
     ok((await p.locator('[data-audit-checks] li').count()) >= 5, 'audit: what the audit covers is missing');
     await p.goto(BASE + '/content-packages/', { waitUntil: 'networkidle' });
     const text = await p.locator('main').innerText();
-    for (const price of ['$995 one time', '$397 a month', '$797 a month', '$2,247 one time']) ok(text.includes(price), `content: price ${price} missing`);
+    for (const price of ['$249 a month', '$797 a month', '$999 a month', '$199.20 a month', '$637.60 a month', '$799.20 a month']) ok(text.includes(price), `content: price ${price} missing`);
     ok(/Carousels[\s\S]{0,200}Available on request/.test(text), 'content: carousels must say Available on request');
     const vids = await p.$$eval('main video', (vs) => vs.map((v) => !!v.closest('figure')?.querySelector('.tag') && /sample/i.test(v.closest('figure').querySelector('.tag').textContent)));
     ok(vids.length >= 2 && vids.every(Boolean), `content: every sample video needs a visible Sample tag (${vids})`);

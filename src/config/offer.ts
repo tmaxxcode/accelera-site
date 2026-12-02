@@ -31,16 +31,42 @@ export const prices = {
 export const showSitePrice = false;
 export const audit = { value: 'Free website audit', approved: true };
 export const carousels = { value: 'Available on request', approved: true };
-/* Content packages: V-1, approved by Tyler 2026-11-16 (01-COMPANY/4-video-offer/PACKAGES.md). */
-export const contentPackages = [
-  { id: 'launch-kit', name: 'Launch Kit', price: '$995 one time', includes: ['Your intro and end card', 'A name card for your own phone clips', 'Three ads', 'Each in tall, square and Google profile sizes'], approved: true },
-  { id: 'starter', name: 'Starter', price: '$397 a month', includes: ['Four new videos a month'], approved: true },
-  { id: 'growth', name: 'Growth', price: '$797 a month', includes: ['Eight new videos a month', 'Two of your phone clips edited'], approved: true },
-  { id: 'site-plus-launch-kit', name: 'Site + Launch Kit', price: '$2,247 one time', includes: ['Your new website', 'The Launch Kit'], approved: true },
+/*
+  Monthly reel plans approved by Tyler on 2026-12-02. The website-bundle rate is computed here
+  (contentBundleDiscount % off the reel plan only, never the website) so every page shows the same numbers.
+*/
+export const contentBundleDiscount = 20;
+/* The 13 reel formats. Growth gets one of each; Pro gets all 13 plus campaign reels and owner-footage edits. */
+export const reelFormats = [
+  '3D cutaway explainer',
+  'Exploded-view teardown',
+  'First-person journey',
+  'Microscopic CGI',
+  'Animated myth test',
+  'Miniature reenactment',
+  'CGI product reveal',
+  'Cinematic brand trailer',
+  'Project case study',
+  'Customer review spotlight',
+  'Booking walkthrough',
+  'Seasonal campaign ad',
+  'Local business spotlight',
 ] as const;
+/* What comes with every reel, and with every package. */
+export const reelDeliverables = ['A vertical export', 'A cover image', 'Ready-to-post copy'] as const;
+export const packageExtras = ['A suggested posting order'] as const;
+export const contentPackages = [
+  { id: 'starter', name: 'Monthly Starter', reels: 5, monthlyPrice: 249, includes: ['Five reels selected around your goals and the material you have'], approved: true },
+  { id: 'growth', name: 'Monthly Growth', reels: 13, monthlyPrice: 797, includes: ['One reel in each of our 13 formats'], approved: true },
+  { id: 'pro', name: 'Monthly Pro', reels: 20, monthlyPrice: 999, includes: ['All 13 Growth formats', 'Five more campaign reels', 'Two edits of your own footage or approved business assets'], approved: true },
+].map((plan) => ({
+  ...plan,
+  price: `$${plan.monthlyPrice} a month`,
+  websitePrice: `$${(plan.monthlyPrice * (100 - contentBundleDiscount) / 100).toFixed(2)} a month`,
+}));
 export const contentTerms = [
   { value: 'Three-month minimum on monthly plans', approved: true },
-  { value: 'Two rounds of changes per video', approved: true },
+  { value: 'Two rounds of revisions per reel', approved: true },
 ] satisfies Term[];
 
 export const terms = {

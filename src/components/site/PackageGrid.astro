@@ -1,21 +1,30 @@
 ---
-/* The content packages with Tyler's approved V-1 prices, plus carousels ("Available on request", no price). */
-import { contentPackages, carousels } from '../../config/offer';
+/*
+  The three monthly reel plans, from offer.ts: reel count first (the easiest thing to compare on a phone), the
+  standard price, the website-bundle price, and what is in the plan. Used on /content-packages/ and /pricing/.
+*/
+import { contentPackages, contentBundleDiscount, carousels, reelDeliverables, packageExtras } from '../../config/offer';
 ---
 <ul class="pk" role="list">
   {contentPackages.map((p, i) => (
     <li class:list={['pk__item', { 'pk__item--lead': p.id === 'growth' }]} data-reveal style={`--d:${i * 0.06}s`}>
       <h3>{p.name}</h3>
+      <p class="pk__reels"><span class="num" data-reels>{p.reels}</span> reels a month</p>
       <p class="pk__price num" data-price>{p.price}</p>
-      <ul role="list">{p.includes.map((x) => <li>{x}</li>)}</ul>
+      <p class="pk__bundle-price"><span class="num">{p.websitePrice}</span> with a website build</p>
+      <ul role="list">
+        {p.includes.map((x) => <li>{x}</li>)}
+        {p.id !== 'starter' && <li class="pk__link"><a href="/content-packages/#formats">See the 13 formats</a></li>}
+      </ul>
     </li>
   ))}
-  <li class="pk__item pk__item--soft" data-reveal style="--d:.3s">
-    <h3>Carousels</h3>
-    <p class="pk__price pk__price--soft">{carousels.value}</p>
-    <ul role="list"><li>Swipeable image posts for Facebook and Instagram</li></ul>
-  </li>
 </ul>
+<p class="pk__note">
+  Every reel comes with {reelDeliverables.map((d) => d.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}.
+  Every package comes with {packageExtras[0].toLowerCase()}.
+</p>
+<p class="pk__note">Buy a website build with a monthly plan and get {contentBundleDiscount}% off the reel plan. The discount applies to the reel plan only.</p>
+<p class="pk__note"><strong>Carousels</strong> · {carousels.value}</p>
 
 <style>
   .pk {
@@ -29,7 +38,7 @@ import { contentPackages, carousels } from '../../config/offer';
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--s-3);
+    gap: var(--s-2);
     padding: var(--s-5);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
@@ -47,6 +56,17 @@ import { contentPackages, carousels } from '../../config/offer';
   h3 {
     font-size: var(--fs-h4);
   }
+  .pk__reels {
+    color: var(--fg-2);
+    font-weight: 600;
+  }
+  .pk__reels .num {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--fg);
+  }
   .pk__price {
     font-family: var(--font-display);
     font-size: var(--fs-h3);
@@ -54,27 +74,33 @@ import { contentPackages, carousels } from '../../config/offer';
     letter-spacing: -0.02em;
     line-height: 1.1;
   }
-  .pk__price--soft {
-    font-size: var(--fs-h4);
+  .pk__bundle-price,
+  .pk__note {
     color: var(--fg-2);
+  }
+  .pk__note {
+    margin-top: var(--s-4);
+    max-width: 64ch;
   }
   .pk__item ul {
     display: grid;
     gap: var(--s-2);
-    margin: 0;
+    margin: var(--s-2) 0 0;
     padding: var(--s-4) 0 0;
     list-style: none;
     border-top: 1px solid var(--line);
     color: var(--fg-2);
   }
-  @media (min-width: 768px) {
-    .pk {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .pk__link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--fg);
+    font-weight: 600;
   }
-  @media (min-width: 1200px) {
+  @media (min-width: 900px) {
     .pk {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>

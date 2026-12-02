@@ -28,7 +28,7 @@ export const pages: PageEntry[] = [
   {
     path: '/content-packages/',
     title: 'Content packages',
-    summary: 'Short videos for your Facebook page and Google profile, monthly or as a one-time Launch Kit.',
+    summary: 'Monthly reel plans for your business, with 5, 13, or 20 videos per month.',
     group: 'service',
   },
   { path: '/plumbers/', title: 'Plumbers', summary: 'Websites for Twin Cities plumbers: drains, water heaters, leaks and the towns you cover.', group: 'trade' },

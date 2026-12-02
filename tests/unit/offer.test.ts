@@ -10,13 +10,25 @@ test('retired products are absent from prices and offer source', () => {
 });
 
 test('approved content package prices and offers match founder direction', () => {
-  assert.deepEqual(offer.contentPackages.map(p => [p.id, p.price, p.approved]), [
-    ['launch-kit', '$995 one time', true], ['starter', '$397 a month', true],
-    ['growth', '$797 a month', true], ['site-plus-launch-kit', '$2,247 one time', true],
+  assert.equal(offer.contentBundleDiscount, 20);
+  assert.deepEqual(offer.contentPackages.map(p => [p.id, p.reels, p.price, p.websitePrice, p.approved]), [
+    ['starter', 5, '$249 a month', '$199.20 a month', true],
+    ['growth', 13, '$797 a month', '$637.60 a month', true],
+    ['pro', 20, '$999 a month', '$799.20 a month', true],
   ]);
   assert.deepEqual(offer.carousels, { value: 'Available on request', approved: true });
   assert.deepEqual(offer.audit, { value: 'Free website audit', approved: true });
   assert.equal(offer.showSitePrice, false);
+});
+
+test('reel plans: 13 formats, per-reel deliverables and terms, no retired package or internal reference', () => {
+  assert.equal(offer.reelFormats.length, 13);
+  assert.equal(offer.reelFormats[0], '3D cutaway explainer');
+  assert.equal(new Set(offer.reelFormats).size, 13);
+  assert.deepEqual([...offer.reelDeliverables], ['A vertical export', 'A cover image', 'Ready-to-post copy']);
+  assert.deepEqual(offer.contentTerms.map((t) => t.value), ['Three-month minimum on monthly plans', 'Two rounds of revisions per reel']);
+  const src = readFileSync(new URL('../../src/config/offer.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /launch.?kit|\$995|\$397|\$2,247|zack/i);
 });
 
 test('fictional numbers block release despite an approved flag', () => {
