@@ -110,7 +110,8 @@ async (page, only) => {
         }),
       );
       ok(heads.length >= 6 && heads.every((h) => h.ok), `reduced motion: hidden chapter headings ${JSON.stringify(heads.filter((h) => !h.ok))}`);
-      const running = await p.evaluate(() => (window.gsap ? window.gsap.globalTimeline.getChildren(true, true, false).filter((t) => t.isActive()).length : 0) + document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations !== Infinity).length);
+      // Two frames first: the heading scroll above sets the header's is-scrolled state, whose 0.01 ms transition is still pending in the same frame.
+      const running = await p.evaluate(async () => (await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))), window.gsap ? window.gsap.globalTimeline.getChildren(true, true, false).filter((t) => t.isActive()).length : 0) + document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations !== Infinity).length);
       ok(running === 0, `reduced motion: ${running} animations still running after 1 s`);
       ok(errors.length === 0, `reduced motion: console errors: ${errors.join(' | ')}`);
       await p.close();
