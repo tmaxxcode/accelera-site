@@ -143,6 +143,14 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
     object-fit: cover;
     object-position: 70% 40%;
   }
+  @media (max-width: 767px) {
+    /* portrait: the still frame sits above the copy, like the live scene */
+    .hh__still {
+      bottom: auto;
+      height: 46%;
+      object-position: 78% 45%;
+    }
+  }
   .hh__vignette {
     z-index: -1;
     background:

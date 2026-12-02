@@ -23,12 +23,13 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
   <PageHero
+    kicker="Privacy"
     title="Privacy, in plain words"
     lead="What we collect, why we collect it, and how to have it deleted."
     crumbs={crumbs}
   />
 
-  <Section id="collect" title="What we collect" layout="split">
+  <Section id="collect" kicker="01" title="What we collect" layout="split">
     <div class="prose">
       {!draft.approved && <p><Term term={draft} suffix="." /></p>}
       <p>
@@ -43,7 +44,7 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
     </div>
   </Section>
 
-  <Section id="use" title="How we use it" layout="split" tone="card">
+  <Section id="use" kicker="02" title="How we use it" layout="split" tone="paper">
     <div class="prose">
       <p>Tyler uses your details to do your audit and to contact you about it. That is all.</p>
       <p>We do not sell your information, and we do not share it for anyone else's marketing.</p>
@@ -54,7 +55,7 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
     </div>
   </Section>
 
-  <Section id="choices" title="Your choices" layout="split">
+  <Section id="choices" kicker="03" title="Your choices" layout="split">
     <div class="prose">
       <p>
         Want your details deleted or want to see what we have? Email <a href={`mailto:${contact.email.value}`}><Term term={contact.email} nowrap /></a>

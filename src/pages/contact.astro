@@ -17,9 +17,9 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/
   description="Call Tyler, send an email, or ask for a free website audit. Accelera works with home-service businesses in the Twin Cities metro only."
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
-  <PageHero title="Talk to Tyler" lead="Call, send an email, or ask for the free audit below. Tyler reads and answers every one himself." crumbs={crumbs} />
+  <PageHero kicker="Contact" title="Talk to Tyler" lead="Call, send an email, or ask for the free audit below. Tyler reads and answers every one himself." crumbs={crumbs} />
 
-  <Section id="reach" title="Ways to reach us" layout="split">
+  <Section id="reach" kicker="Reach us" title="Ways to reach us" layout="split">
     <ul class="reach" role="list">
       <li>
         <Icon name="phone" size={20} />
@@ -42,18 +42,30 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/
 <style>
   .reach {
     display: grid;
-    gap: var(--s-3);
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 1.125rem;
+    border-top: 1px solid var(--line);
   }
   .reach li {
     display: grid;
-    grid-template-columns: 24px 1fr;
-    gap: var(--s-3);
+    grid-template-columns: 28px 1fr;
+    gap: var(--s-4);
     align-items: center;
-    min-height: var(--tap);
+    min-height: 72px;
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .reach li:last-child {
+    font-family: var(--font-text);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--fg-2);
   }
   .reach :global(svg) {
     color: var(--signal);
@@ -63,6 +75,9 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/
     align-items: center;
     flex-wrap: wrap;
     min-height: var(--tap);
-    font-weight: 600;
+    text-decoration: none;
+  }
+  .reach a:hover {
+    text-decoration: underline;
   }
 </style>

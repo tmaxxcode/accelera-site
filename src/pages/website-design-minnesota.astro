@@ -43,12 +43,13 @@ const site = Astro.site!;
   ]}
 >
   <PageHero
+    kicker="01 · Websites"
     title="Website design for Minnesota plumbers, roofers and auto shops"
     lead="We build a site that shows up when people search your trade and your town, and makes calling you easy. Twin Cities only."
     crumbs={crumbs}
   />
 
-  <Section id="why" title="What a trade website has to do" layout="split">
+  <Section id="why" kicker="The job" title="What a trade website has to do" layout="split">
     <div class="prose">
       <p>When a pipe bursts or a roof leaks, people search for help close by. They call one of the first few names they see.</p>
       <p>
@@ -59,7 +60,7 @@ const site = Astro.site!;
     </div>
   </Section>
 
-  <Section id="includes" title="What your site includes" tone="card">
+  <Section id="includes" kicker="What you get" title="What your site includes" tone="paper">
     <Checklist
       items={[
         'A page for each kind of job you want more of',
@@ -77,11 +78,11 @@ const site = Astro.site!;
     </ul>
   </Section>
 
-  <Section id="questions" title="Questions owners ask" layout="split">
+  <Section id="questions" kicker="Questions" title="Questions owners ask" layout="split">
     <FaqList items={faq} name="web" />
   </Section>
 
-  <Section id="more" title="The other two things we do" tone="card">
+  <Section id="more" kicker="Also" title="The other two things we do" tone="paper">
     <LinkCards items={pages.filter((p) => p.group === 'service' && p.path !== path)} cols={2} />
   </Section>
 

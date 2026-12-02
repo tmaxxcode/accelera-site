@@ -25,11 +25,11 @@ const owners = [
   description="Straight answers about Accelera's websites, free website audits and content packages for Twin Cities trades."
   schema={[breadcrumbSchema(Astro.site!, crumbs), faqSchema([...general, ...owners])]}
 >
-  <PageHero title="Straight answers" lead="The questions owners ask us most, answered in plain words." crumbs={crumbs} />
-  <Section id="general" title="The basics" layout="split">
+  <PageHero kicker="FAQ" title="Straight answers" lead="The questions owners ask us most, answered in plain words." crumbs={crumbs} />
+  <Section id="general" kicker="01" title="The basics" layout="split">
     <FaqList items={general} name="general" />
   </Section>
-  <Section id="owners" title="What owners push back on" layout="split" tone="card">
+  <Section id="owners" kicker="02" title="What owners push back on" layout="split" tone="paper">
     <FaqList items={owners} name="owners" />
   </Section>
   <AuditCta />

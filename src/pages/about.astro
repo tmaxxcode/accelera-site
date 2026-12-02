@@ -8,21 +8,23 @@ import AuditCta from '../components/site/AuditCta.astro';
 import { serviceArea } from '../config/site';
 import { breadcrumbSchema } from '../config/schema';
 
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
+const crumbs = [{ name: 'Home', path: '/' }];
 ---
+
 <SiteLayout
   title="About Accelera | Twin Cities Websites for Trades"
   description="Accelera is Tyler Maxwell's Twin Cities business. Websites, free audits and short videos for local trades, and nothing outside the metro."
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
   <PageHero
+    kicker="About"
     title="One local person who answers for the work"
     lead="Accelera is Tyler Maxwell. He talks to every owner himself, and he only works in the Twin Cities."
     crumbs={crumbs}
   />
 
-  <Section id="why" title="Why Accelera exists" layout="split">
-    <div class="prose">
+  <Section id="why" kicker="01 · Why" title="Why Accelera exists" layout="split">
+    <div class="prose ink-band">
       <p>
         Tyler's dad is an electrician, so Tyler grew up around the trades. Good tradespeople lose work to businesses that
         are simply easier to find and easier to call.
@@ -34,7 +36,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]
     </div>
   </Section>
 
-  <Section id="how" title="How Tyler works" layout="split" tone="card">
+  <Section id="how" kicker="02 · How" title="How Tyler works" layout="split" tone="paper">
     <Checklist
       items={[
         'He takes every call and sends every message himself',
@@ -45,7 +47,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]
     />
   </Section>
 
-  <Section id="area" title="Where we work" layout="split">
+  <Section id="area" kicker="03 · Where" title="Where we work" layout="split">
     <p>{serviceArea.slice(0, -1).join(', ')} and {serviceArea.at(-1)} counties in Minnesota. That is the whole list.</p>
   </Section>
 

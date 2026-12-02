@@ -23,9 +23,9 @@ interface Props {
 const { title, description, variant, headline, sub, short = false } = Astro.props;
 ---
 <LandingLayout title={title} description={description} variant={variant}>
-  <PageHero title={headline} lead={sub} />
+  <PageHero kicker="Free website audit · Twin Cities" title={headline} lead={sub} cta={{ label: 'Get a free website audit', href: '#audit' }} />
   {!short && (
-    <Section id="checks" title="What the free audit checks" layout="split">
+    <Section id="checks" kicker="What we check" title="What the free audit checks" layout="split">
       <Checklist items={auditChecks.map((c) => `${c.name}: ${c.detail}`)} />
     </Section>
   )}

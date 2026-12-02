@@ -7,6 +7,37 @@
   Never orange text on light backgrounds (2.8:1).
 */
 
+/*
+  Size-matched fallbacks (Arial, Roboto on Android). The brand fonts load without blocking the first paint, so the
+  headline paints first in the fallback. These faces are measured to be a hair wider than Satoshi and General Sans
+  (Satoshi Bold 2332 px vs Arial Bold 2419 px for the home headline at 100 px), so the swap never enlarges the
+  headline: no second LCP, almost no shift.
+*/
+@font-face {
+  font-family: "Satoshi Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 97%;
+}
+@font-face {
+  font-family: "Satoshi Fallback";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 599;
+  size-adjust: 97%;
+}
+@font-face {
+  font-family: "General Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 599;
+  size-adjust: 100.5%;
+}
+@font-face {
+  font-family: "General Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 100.5%;
+}
+
 :root {
   /* Brand colors */
   --ink: #0B0B0F;
@@ -25,8 +56,8 @@
   --signal-glow: rgba(255, 90, 31, 0.35);
 
   /* Type */
-  --font-display: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-text: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Satoshi", "Satoshi Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "General Sans", "General Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --fs-caption: 0.8125rem;
   --fs-small: 0.875rem;
   --fs-body: 1.0625rem;

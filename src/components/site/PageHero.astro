@@ -41,7 +41,7 @@ const { title, lead, kicker, crumbs = [], cta = { label: 'Get a free website aud
     }
     {kicker && <p class="kicker ph__kicker">{kicker}</p>}
     <h1 id="page-h">{title}</h1>
-    <p class="lead ph__lead" data-reveal="slice" style="--d:.1s">{lead}</p>
+    <p class="lead ph__lead">{lead}</p>
     <div class="ph__ctas" data-reveal="slice" style="--d:.18s">
       <a class="btn btn--signal" href={cta.href} data-track="audit_cta" data-track-label="page-hero">{cta.label} <Icon name="arrow" size={18} /></a>
       {call && <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="page-hero"><Icon name="phone" size={18} /> Call</a>}
@@ -177,6 +177,10 @@ const { title, lead, kicker, crumbs = [], cta = { label: 'Get a free website aud
     margin-top: var(--s-6);
   }
   @media (max-width: 639px) {
+    .ph {
+      min-height: 0;
+      padding-top: var(--s-7);
+    }
     .ph__ctas .btn--signal {
       flex: 1 1 100%;
     }
