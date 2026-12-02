@@ -2,85 +2,59 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**Live:** https://accelera.studio. Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`), so never push to `main` without Tyler's explicit go-ahead.
+
 ## Commands
 
 | Task | Command |
 |------|---------|
-| Start dev server (background) | `astro dev --background` |
-| Stop dev server | `astro dev stop` |
-| Check dev server status | `astro dev status` |
-| View dev server logs | `astro dev logs` |
+| Start dev server (background) | `astro dev --background` (stop: `astro dev stop`, logs: `astro dev logs`) |
 | Build site | `npm run build` |
-| Preview build | `npm run preview` |
-| Run Astro CLI | `npx astro` |
-| Run Playwright tests | `npx playwright test` |
-| Run typecheck | `npx tsc --noEmit` |
+| Preview build | `npx astro preview --host 127.0.0.1 --port 4322` |
+| Unit tests | `npm run test:unit` |
+| Browser flows (every page at 390/768/1024/1440) | `FLOWS_BASE=http://127.0.0.1:4322 npm run test:flows [-- home,offer,nav,pages]` |
+| Screenshots of every page at 4 widths | `node tools/screenshots.mjs <base> <out-dir>` |
+| Release-guard build | `PUBLIC_RELEASE=true npm run build` (fails while any offer item is unapproved) |
+| Typecheck | `npx tsc --noEmit` |
+
+Flows run Playwright on the installed Google Chrome (no browser download). `tests/lp-flows.js` is a separate landing-page check run through the Playwright MCP.
 
 ## Architecture Overview
 
-This is an **Astro 7** site with React 18 and Tailwind CSS 3. The codebase is split into two main sections:
+**Astro** site with React (the 3D hero) and Tailwind. Brand tokens live in `src/styles/tokens.css`; offer, prices and contact details in `src/config/offer.ts`.
 
-### Landing Pages (P2) — `src/pages/lp/` and `landing/`
-- **7 trade ad-pages:** `/lp/trades` (long), `/lp/trades-quick` (short), `/lp/plumbers`, `/lp/roofers`, `/lp/auto-repair`, `/lp/missed-calls`, `/lp/booking`
-- **Shared design tokens:** `src/styles/tokens.css`, `landing/brand-kit.json`
-- **Shared component:** `src/components/lp/LongLanding.astro`
-- **Trade pages:** Each has its own headline, example call, calculator starting trade, and booking-demo jobs
-- **Design system:** Navy/orange Accelera colors — navy #0A1929 / #1A2A47 + white + vibrant orange #FF6B00
-- **Form handling:** Built but sends nothing; config at `src/config/offer.ts` (PUBLIC_RELEASE guard)
-- **Lighthouse targets:** Mobile 99 perf / 100 a11y / 100 SEO
+### Website — `src/pages/`, `src/layouts/`, `src/components/`
+- **Pages:** home (cinematic: title sequence, R3F 3D hero, four chapters), website-design-minnesota, free-website-audit, content-packages, plumbers, roofers, auto-repair, contractors, pricing, how-it-works, about, faq, contact, privacy, 404.
+- **Three services:** websites, free website audits, content packages. The answering service and booking product were retired; their old URLs redirect to `/website-design-minnesota/`.
+- **Home components:** `src/components/home/` (HomeHero, HeroScene.tsx, ChWebsites, ChAudits, ChContent, ChCities, ChapterWipe).
+- **Site components:** `src/components/site/` (PageHero, Section, TradePage, Process, AuditCta, FaqList, …). `SiteLayout.astro` has the sticky header, phone call bar and footer.
+- **Fallbacks:** reduced motion skips the title sequence and shows every chapter still; no WebGL shows `/hero/layers-still.webp`.
 
-### Website v1 (P4) — `src/pages/`, `src/layouts/`, `src/components/site/`, `src/config/`
-- **14 core pages:** home, 3 Minnesota service pages, 4 trade pages, pricing, how-it-works, about, FAQ, contact, missed-call calculator + 404
-- **Layout:** `SiteLayout.astro` — sticky navy nav, no-JS phone menu, full footer, canonical, JSON-LD
-- **Schema:** ProfessionalService (no address/phone/price until approved), Service, FAQPage, BreadcrumbList
-- **Site components:** PageHero, Section, LinkCards, FaqList, Checklist, TradePage, TradeRows, BookingCard, SiteCard
-- **14 Playwright test assertions** (536/556 pass across all pages at 390/768/1024/1440)
-- **Lighthouse targets:** Mobile perf 99-100, a11y 100, best-practices 100, SEO 100, LCP 1.5-1.8 s, CLS ≤ 0.03
+### Landing pages — `src/pages/lp/`
+`/lp/trades`, `/lp/trades-quick`, `/lp/plumbers`, `/lp/roofers`, `/lp/auto-repair` (noindex, not in sitemap), built on `src/components/lp/LandingPage.astro`.
 
-### Key Directories
-- `src/pages/` — Astro pages (both LP and website)
-- `src/layouts/SiteLayout.astro` — main site layout
-- `src/components/site/` — reusable site components
-- `src/components/lp/` — landing page components
-- `src/config/` — offer.ts (prices/terms), site.ts (page list, schema), schema.ts
-- `landing/` — brand-kit.json, accelera-logo.png, DESIGN-DIRECTION.md
-- `research/` — SEO research outputs (STATS.md, GAP-ANALYSIS.md, etc.)
-- `tests/` — site-flows.js, lp-flows.js
+### Key directories
+- `src/config/` — offer.ts (prices, terms, contact; `approved` flags drive the release guard), site.ts, schema.ts
+- `tests/` — `unit/*.test.ts`, `site-flows.js` + `run-flows.mjs`, `lp-flows.js`
+- `tools/` — `screenshots.mjs`
+- `docs/` — MASTER.md (status board), RULES.md, PLAN.md, `reports/` (Lighthouse/QA)
+- `.impeccable/` (git-excluded) — design review captures
 
-## Hard Rules (from AL.md / RULES.md)
+## Hard rules
 
-1. **PUBLIC_RELEASE guard:** `src/config/offer.ts` must have all `approved: true` values, or `npm run build` fails with a Placeholder tag
-2. **Brand colors:** Navy/orange Accelera palette — do not substitute without founder approval
-3. **No city×trade pages** until audit data exists (RULES §5)
-4. **Form endpoints:** Netlify Forms or Formspree free tier (Tyler signs up) or CRM later
-5. **GA4 + Clarity IDs:** Tyler creates the accounts (L-2)
-6. **Privacy page:** Plain-language, describes only what the site does today (no cookies, no trackers, form fields, ad tags in one tab sessionStorage) — draft at `/privacy/`
-7. **3D hero:** Tyler approved "3D as the hero" for home page only (commit 138f766). Landing pages keep the approved hero without 3D.
-8. **No doorway pages** — no cookie-cutter city or city×trade pages
+1. **Contact details:** the phone (612) 555-0100 is fictional and the email is unapproved (shows a PLACEHOLDER tag). Real ones come from Tyler (gates AL-22/AL-23). The release-guard build fails until they are replaced.
+2. **Brand:** Ink #0B0B0F, Paper #F4F1EA, Signal #FF5A1F; Satoshi display / General Sans text. Never orange text on light backgrounds. Guide: `~/Desktop/accelera/01-COMPANY/brand-kit/BRAND.md`. Client demo builds must not reuse these hexes (`02-WEBSITE/tools/check-palette.mjs`).
+3. **No doorway pages:** no cookie-cutter city or city×trade pages.
+4. **No invented proof:** no fake reviews, clients, logos or figures; samples are labelled SAMPLE. Every stat needs a primary source.
+5. **3D is home-page only.** Other pages and landing pages use the static hero.
+6. **Privacy page** describes only what the site actually does today.
 
-## Current Founder Priorities (from AL.md)
+## Quality bar (Task 12, 2026-12-01)
+Flows 494/494, unit 11/11, Lighthouse mobile: home 99/100, audit 94/100, content 100/100 (performance/accessibility). Keep it there: run unit + flows before any push to `main`.
 
-- **Main priority:** Getting the Accelera website built
-- **Order:** Finish landing page first (thread L, P2), then the full website (B/C, P4)
-- **All calls removed** from to-do lists (founder task 5d3ba693 withdrawn)
-- **Sales prep** parked until Tyler says otherwise
-
-## Important Externally Referenced Files
-
-- `~/Desktop/accelera/01-COMPANY/5-chief-of-staff-al-capital/AL.md` — Al's operating manual (duties, run procedure, routing, kits)
-- `~/Desktop/accelera/site/docs/MASTER.md` — Status board, current facts, Waiting on Tyler table
-- `~/Desktop/accelera/site/docs/PLAN.md` — Approved 30/60/90-day plan to first revenue
-- `~/Desktop/accelera/01-COMPANY/5-chief-of-staff-al-capital/briefs/YYYY-MM-DD.md` — Daily briefs
-- `~/Desktop/accelera/00-START-HERE/OVERVIEW.md` — Consolidated start-here overview
-- `~/Desktop/accelera/03-TOOLS/skills-library/SKILLS-INDEX.md` — 583 skills from 8 sources
-- `~/Desktop/accelera/site/docs/PLAN.md` — Consolidated plan
-- `~/Desktop/accelera/site/docs/RULES.md` — Hard rules + update protocol
-
-## Quick References
-
-- **Brand kit:** `landing/brand-kit.json` (navy/orange palette)
-- **Design direction:** `landing/DESIGN-DIRECTION.md` (full spec, decision log)
-- **SEO stats:** `research/STATS.md` (Invoca 99 Calls, BrightLocal, Unbounce data)
-- **Gap analysis:** `research/GAP-ANALYSIS.md` (7 critical gaps, 12 action items)
-- **Product record:** `PRODUCT.md` (impeccable product record)
-- **Offer config:** `src/config/offer.ts` (every price/term/contact detail)
+## Important external files
+- `~/Desktop/accelera/site/docs/MASTER.md` — status board, current facts, Waiting on Tyler (also linked as `00-START-HERE/MASTER.md`)
+- `~/accelera-sync.md` — cross-session log (append-only)
+- `~/Desktop/accelera/site/docs/RULES.md` — hard rules and update protocol
+- `~/Desktop/accelera/02-WEBSITE/specs/` — cinematic homepage and brand/website engine specs
+- `~/Desktop/accelera/01-COMPANY/8-lead-pipeline/FIRST-SALE-BOARD.md` — first-sale plan
