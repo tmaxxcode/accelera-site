@@ -31,12 +31,17 @@ export const prices = {
 export const showSitePrice = false;
 export const audit = { value: 'Free website audit', approved: true };
 export const carousels = { value: 'Available on request', approved: true };
+/* Content packages: V-1, approved by Tyler 2026-11-16 (01-COMPANY/4-video-offer/PACKAGES.md). */
 export const contentPackages = [
-  { id: 'launch-kit', name: 'Launch Kit', price: '$995 one time', includes: ['Intro and outro', 'Lower third', 'Three promotional videos'], approved: true },
-  { id: 'starter', name: 'Starter', price: '$397 a month', includes: ['Four short videos'], approved: true },
-  { id: 'growth', name: 'Growth', price: '$797 a month', includes: ['Eight short videos', 'Two owner-clip edits'], approved: true },
-  { id: 'site-plus-launch-kit', name: 'Site + Launch Kit', price: '$2,247 one time', includes: ['Website', 'Launch Kit'], approved: true },
+  { id: 'launch-kit', name: 'Launch Kit', price: '$995 one time', includes: ['Your intro and end card', 'A name card for your own phone clips', 'Three ads', 'Each in tall, square and Google profile sizes'], approved: true },
+  { id: 'starter', name: 'Starter', price: '$397 a month', includes: ['Four new videos a month'], approved: true },
+  { id: 'growth', name: 'Growth', price: '$797 a month', includes: ['Eight new videos a month', 'Two of your phone clips edited'], approved: true },
+  { id: 'site-plus-launch-kit', name: 'Site + Launch Kit', price: '$2,247 one time', includes: ['Your new website', 'The Launch Kit'], approved: true },
 ] as const;
+export const contentTerms = [
+  { value: 'Three-month minimum on monthly plans', approved: true },
+  { value: 'Two rounds of changes per video', approved: true },
+] satisfies Term[];
 
 export const terms = {
   delivery: { value: 'Live in two weeks', approved: true, note: 'Two-week delivery confirmed.' },

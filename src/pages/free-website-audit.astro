@@ -1,0 +1,148 @@
+---
+/*
+  The free audit: the site's main offer. What it covers comes from 01-COMPANY/brand-kit/AUDIT-REPORT-TEMPLATE.md.
+  The request is a mailto with the address shown as text (phones with no mail app) and tap-to-call. No form.
+*/
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/site/PageHero.astro';
+import Section from '../components/site/Section.astro';
+import FaqList from '../components/site/FaqList.astro';
+import AuditCta from '../components/site/AuditCta.astro';
+import { auditChecks } from '../config/offer';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../config/schema';
+
+const path = '/free-website-audit/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Free website audit', path }];
+const report = [
+  { h: 'The short version', p: 'Two or three sentences: what a customer sees when they look you up on a phone today, and the one change that would help most.' },
+  { h: 'Speed', p: 'Your mobile PageSpeed score and how long the main content takes to show, from Google PageSpeed Insights, tested three times.' },
+  { h: 'Mobile', p: 'Checked on a real phone: readable text, buttons easy to tap, no sideways scrolling, a phone number that taps to call.' },
+  { h: 'Google Business Profile', p: 'Whether you show up for your name and city, and whether your hours, phone, website link and photos are right.' },
+  { h: 'How customers reach you', p: 'How many taps it takes to call, ask for a quote or book, and what happens when they do.' },
+  { h: 'Top three fixes', p: 'Ranked by how much each would help customers reach you, then by how easy it is. Each one points to what we found.' },
+];
+const faq = [
+  { q: 'Is it really free?', a: 'Yes. You get the report whether or not you ever hire us.' },
+  { q: 'What do you need from me?', a: 'Your web address and your business name. If you have no website yet, send your business name and town, and we check your Google profile and how people reach you.' },
+  { q: 'Who does the audit?', a: 'Tyler Maxwell, who runs Accelera. He reviews every report himself before it goes out.' },
+  { q: 'Will you try to sell me something?', a: 'The report ends with a next step you can take on your own. If you want help with it, ask. If not, that is fine.' },
+];
+const site = Astro.site!;
+---
+<SiteLayout
+  title="Free Website Audit for Twin Cities Businesses | Accelera"
+  description="A free website audit for Twin Cities home-service businesses: speed on a phone, mobile use, Google Business Profile and how customers reach you, in a short report."
+  schema={[
+    serviceSchema(site, 'Free website audit', 'A short written report on a business website: speed on a phone, mobile use, Google Business Profile, contact path and the top three fixes.', path),
+    breadcrumbSchema(site, crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="Free website audit"
+    title="Your website, checked the way a customer sees it."
+    lead="Send us your web address. Tyler checks it on a phone, looks at your Google Business Profile, and sends a short written report with the top three fixes. Free."
+    crumbs={crumbs}
+    cta={{ label: 'Get a free website audit', href: '#audit' }}
+  />
+
+  <Section id="covers" kicker="What it covers" title="Five checks. One short report." layout="split">
+    <ol class="checks" role="list" data-audit-checks>
+      {auditChecks.map((c, i) => (
+        <li data-reveal style={`--d:${i * 0.05}s`}>
+          <span class="checks__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span><strong>{c.name}</strong> {c.detail}.</span>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="report" kicker="What you get" title="What is in the report" tone="paper">
+    <ol class="report" role="list">
+      {report.map((r, i) => (
+        <li data-reveal style={`--d:${i * 0.05}s`}>
+          <span class="report__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{r.h}</h3>
+          <p>{r.p}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="report__note">Every number in the report names its source and the date it was checked.</p>
+  </Section>
+
+  <Section id="questions" kicker="Questions" title="Before you ask" layout="split">
+    <FaqList items={faq} name="audit" />
+  </Section>
+
+  <AuditCta />
+</SiteLayout>
+
+<style>
+  .checks {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .checks li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: var(--fg-2);
+  }
+  .checks strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .checks__n,
+  .report__n {
+    color: var(--signal);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    padding-top: 0.35em;
+  }
+  .report {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .report li {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-5);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .report .report__n {
+    color: var(--fg-2);
+  }
+  .report h3 {
+    font-size: var(--fs-h4);
+  }
+  .report p {
+    color: var(--fg-2);
+  }
+  .report__note {
+    margin-top: var(--s-5);
+    color: var(--fg-2);
+  }
+  @media (min-width: 768px) {
+    .report {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .report {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

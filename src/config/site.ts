@@ -19,6 +19,18 @@ export const pages: PageEntry[] = [
     summary: 'A website built around your trade and your towns, fast on a phone, with your number one tap away.',
     group: 'service',
   },
+  {
+    path: '/free-website-audit/',
+    title: 'Free website audit',
+    summary: 'Send your web address. Get a short written report with the top three fixes. Free.',
+    group: 'service',
+  },
+  {
+    path: '/content-packages/',
+    title: 'Content packages',
+    summary: 'Short videos for your Facebook page and Google profile, monthly or as a one-time Launch Kit.',
+    group: 'service',
+  },
   { path: '/plumbers/', title: 'Plumbers', summary: 'Websites for Twin Cities plumbers: drains, water heaters, leaks and the towns you cover.', group: 'trade' },
   { path: '/roofers/', title: 'Roofers', summary: 'Websites for Twin Cities roofers: storm damage, inspections, ice dams and new roofs.', group: 'trade' },
   { path: '/auto-repair/', title: 'Auto repair', summary: 'Websites for Twin Cities auto repair shops: the repairs you do and how to book them.', group: 'trade' },

@@ -1,0 +1,139 @@
+---
+/*
+  Content packages: Tyler's approved V-1 prices and terms (offer.ts). Sample videos are for a made-up business
+  (Kettle Creek Plumbing & Heat) and each carries a visible "Sample" tag.
+*/
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/site/PageHero.astro';
+import Section from '../components/site/Section.astro';
+import FaqList from '../components/site/FaqList.astro';
+import PackageGrid from '../components/site/PackageGrid.astro';
+import SampleVideo from '../components/site/SampleVideo.astro';
+import AuditCta from '../components/site/AuditCta.astro';
+import { contentTerms } from '../config/offer';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../config/schema';
+
+const path = '/content-packages/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Content packages', path }];
+const make = [
+  { h: 'Seasonal ads', p: 'Frozen pipes, no heat, ice dams. Short ads timed to your busy season.' },
+  { h: 'Service area spots', p: 'The cities you cover, in your own colors.' },
+  { h: 'Your phone clips, branded', p: 'Send a clip from the job. We add your name card, your logo and your end card.' },
+  { h: 'Tip videos', p: 'Short how-tos for homeowners, with the source shown on screen.' },
+];
+const faq = [
+  { q: 'Will this get me more calls?', a: 'We cannot promise that, and nobody honest can. The videos make your business easy to remember and point people to your phone number.' },
+  { q: 'Do I have to be on camera?', a: 'No. If you want to be, a clip from your phone is enough.' },
+  { q: 'Who posts the videos?', a: 'You do, or your office does. We send finished files, ready to post.' },
+  { q: 'What do carousels cost?', a: 'Carousels are available on request. Ask, and Tyler will price them for what you need.' },
+];
+const site = Astro.site!;
+---
+<SiteLayout
+  title="Content Packages: Short Videos for Trades | Accelera"
+  description="Short videos for Twin Cities home-service businesses: a one-time Launch Kit or monthly packages. Prices listed. Ends on your phone number."
+  schema={[
+    serviceSchema(site, 'Content packages', 'Short promotional videos for home-service businesses: a one-time Launch Kit or monthly video packages.', path),
+    breadcrumbSchema(site, crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="Content packages"
+    title="Short videos that end on your phone number."
+    lead="We turn your logo, your services and your busy season into short videos for Facebook, Instagram, YouTube Shorts and your Google profile. No film crew, no day off the truck."
+    crumbs={crumbs}
+    cta={{ label: 'See the prices', href: '#packages' }}
+  />
+
+  <section class="samples band" aria-labelledby="samples-h">
+    <div class="container">
+      <p class="kicker">Samples</p>
+      <h2 id="samples-h" data-split>Made for a fictional plumbing business.</h2>
+      <div class="samples__row">
+        <SampleVideo src="/samples/launch-kit-sample.mp4" poster="/samples/launch-kit-sample.jpg" caption="Launch Kit: intro, name card for a phone clip, end card" />
+        <SampleVideo src="/samples/service-area-sample.mp4" poster="/samples/service-area-sample.jpg" caption="Service area spot" ratio="1/1" />
+      </div>
+    </div>
+  </section>
+
+  <Section id="packages" kicker="Prices" title="Pick a package" tone="paper">
+    <PackageGrid />
+    <ul class="terms" role="list">
+      {contentTerms.map((t) => <li>{t.value}</li>)}
+    </ul>
+  </Section>
+
+  <Section id="make" kicker="What we make" title="Four kinds of video" layout="split">
+    <ul class="make" role="list">
+      {make.map((m, i) => (
+        <li data-reveal style={`--d:${i * 0.05}s`}>
+          <h3>{m.h}</h3>
+          <p>{m.p}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="questions" kicker="Questions" title="Before you ask" layout="split" tone="paper">
+    <FaqList items={faq} name="content" />
+  </Section>
+
+  <AuditCta title="Start with a free website audit" lead="Most owners start by checking their website. Send us your web address and we send a short report with the top three fixes. Ask about videos in the same email." />
+</SiteLayout>
+
+<style>
+  .samples {
+    border-top: 1px solid var(--line);
+  }
+  .samples h2 {
+    margin-top: var(--s-4);
+    max-width: 18ch;
+    font-size: var(--fs-h2);
+  }
+  .samples__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5);
+    align-items: start;
+    max-width: 640px;
+    margin-top: var(--s-7);
+  }
+  .terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin: var(--s-5) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--fg-2);
+  }
+  .terms li::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.6rem;
+    border-radius: 50%;
+    background: var(--ink);
+    vertical-align: 0.12em;
+  }
+  .make {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .make li {
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--line);
+  }
+  .make h3 {
+    font-size: var(--fs-h4);
+  }
+  .make p {
+    margin-top: var(--s-2);
+    color: var(--fg-2);
+  }
+</style>

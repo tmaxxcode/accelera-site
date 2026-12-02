@@ -1,0 +1,80 @@
+---
+/* The content packages with Tyler's approved V-1 prices, plus carousels ("Available on request", no price). */
+import { contentPackages, carousels } from '../../config/offer';
+---
+<ul class="pk" role="list">
+  {contentPackages.map((p, i) => (
+    <li class:list={['pk__item', { 'pk__item--lead': p.id === 'growth' }]} data-reveal style={`--d:${i * 0.06}s`}>
+      <h3>{p.name}</h3>
+      <p class="pk__price num" data-price>{p.price}</p>
+      <ul role="list">{p.includes.map((x) => <li>{x}</li>)}</ul>
+    </li>
+  ))}
+  <li class="pk__item pk__item--soft" data-reveal style="--d:.3s">
+    <h3>Carousels</h3>
+    <p class="pk__price pk__price--soft">{carousels.value}</p>
+    <ul role="list"><li>Swipeable image posts for Facebook and Instagram</li></ul>
+  </li>
+</ul>
+
+<style>
+  .pk {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pk__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-5);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .pk__item--lead::before {
+    content: '';
+    position: absolute;
+    left: var(--s-5);
+    right: var(--s-5);
+    top: -1px;
+    height: 2px;
+    background: var(--signal);
+  }
+  h3 {
+    font-size: var(--fs-h4);
+  }
+  .pk__price {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .pk__price--soft {
+    font-size: var(--fs-h4);
+    color: var(--fg-2);
+  }
+  .pk__item ul {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+    padding: var(--s-4) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    color: var(--fg-2);
+  }
+  @media (min-width: 768px) {
+    .pk {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1200px) {
+    .pk {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+</style>

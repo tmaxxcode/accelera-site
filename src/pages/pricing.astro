@@ -10,7 +10,8 @@ import FaqList from '../components/site/FaqList.astro';
 import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import Icon from '../components/ui/Icon.astro';
-import { prices, terms, contentPackages, carousels } from '../config/offer';
+import { prices, terms } from '../config/offer';
+import PackageGrid from '../components/site/PackageGrid.astro';
 import { breadcrumbSchema, faqSchema } from '../config/schema';
 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing/' }];
@@ -25,25 +26,18 @@ const faq = [
   description="Accelera's content package prices, how website pricing works, and how payment works. The website audit is free. Twin Cities businesses only."
   schema={[breadcrumbSchema(Astro.site!, crumbs), faqSchema(faq)]}
 >
-  <PageHero title="Plain prices. No surprises." lead="The audit is free. Content packages have fixed prices. A website gets one flat price after a short call." crumbs={crumbs} />
-  <Section id="packages" title="Content packages" tone="card">
-    <ul class="pkgs" role="list">
-      {contentPackages.map((p) => (
-        <li class="pkg">
-          <h3>{p.name}</h3>
-          <p class="pkg__price" data-price>{p.price}</p>
-          <ul role="list">{p.includes.map((i) => <li>{i}</li>)}</ul>
-        </li>
-      ))}
-      <li class="pkg">
-        <h3>Carousels</h3>
-        <p class="pkg__price">{carousels.value}</p>
-        <ul role="list"><li>Swipeable image posts for Facebook and Instagram</li></ul>
-      </li>
-    </ul>
-    <p><a href="/content-packages/">What each package includes</a></p>
+  <PageHero kicker="Pricing" title="Plain prices. No surprises." lead="The audit is free. Content packages have fixed prices. A website gets one flat price after a short call." crumbs={crumbs} />
+  <Section id="packages" kicker="Content packages" title="Fixed prices for videos" tone="paper">
+    <PackageGrid />
+    <p class="more"><a href="/content-packages/">What each package includes, with samples</a></p>
   </Section>
-  <Section id="payment" title="How payment works" layout="split">
+  <Section id="websites" kicker="Websites" title="One flat price, after a short call" layout="split">
+    <div class="prose">
+      <p>A website's price depends on how many pages and features you need. Tyler gives you one flat price after a 15-minute call, before any work starts. No monthly retainer for search rankings.</p>
+      <p>The audit is free, and you can start there.</p>
+    </div>
+  </Section>
+  <Section id="payment" kicker="Payment" title="How payment works" layout="split">
     <ul class="terms" role="list">
       <li><Icon name="check" size={18} /> <Term term={prices.payment} /></li>
       <li><Icon name="check" size={18} /> <span>{terms.approveFirst.value}</span></li>
@@ -51,37 +45,19 @@ const faq = [
       <li><Icon name="check" size={18} /> <Term term={terms.noRetainer} /></li>
     </ul>
   </Section>
-  <Section id="questions" title="Questions about cost" layout="split" tone="card">
+  <Section id="questions" kicker="Questions" title="Questions about cost" layout="split" tone="paper">
     <FaqList items={faq} name="pricing" />
   </Section>
   <AuditCta />
 </SiteLayout>
 
 <style>
-  .pkgs {
-    display: grid;
-    gap: var(--s-4);
-    margin: 0 0 var(--s-5);
-    padding: 0;
-    list-style: none;
-  }
-  @media (min-width: 768px) {
-    .pkgs {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1200px) {
-    .pkgs {
-      grid-template-columns: repeat(5, 1fr);
-    }
-  }
-  .pkg ul {
-    margin: var(--s-2) 0 0;
-    padding-left: 1.1em;
-  }
-  .pkg__price {
-    font-size: 1.5rem;
-    font-weight: 700;
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    margin-top: var(--s-4);
+    font-weight: 600;
   }
   .terms {
     display: grid;
