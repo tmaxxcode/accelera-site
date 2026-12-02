@@ -1,0 +1,159 @@
+---
+/*
+  Chapter 01, Websites: kinetic type (cut-reveal words, a blur-in on the key words) while a sample website assembles
+  itself piece by piece as the page scrolls. The sample is a fictional business in its own palette (never Accelera's).
+*/
+import Icon from '../ui/Icon.astro';
+import Term from '../ui/Term.astro';
+import { terms } from '../../config/offer';
+
+const pieces = [
+  { cls: 'm-nav', s: 0, dx: '-40%', dy: '0' },
+  { cls: 'm-h', s: 0.06, dx: '-30%', dy: '0' },
+  { cls: 'm-p', s: 0.1, dx: '-30%', dy: '0' },
+  { cls: 'm-cta', s: 0.14, dx: '0', dy: '60%' },
+  { cls: 'm-call', s: 0.17, dx: '0', dy: '60%' },
+  { cls: 'm-img', s: 0.08, dx: '40%', dy: '0' },
+  { cls: 'm-c1', s: 0.2, dx: '0', dy: '50%' },
+  { cls: 'm-c2', s: 0.23, dx: '0', dy: '50%' },
+  { cls: 'm-c3', s: 0.26, dx: '0', dy: '50%' },
+];
+---
+<section id="websites" class="ch band theme-ink" data-chapter="websites" aria-labelledby="websites-h">
+  <div class="container ch__grid">
+    <div class="ch__copy">
+      <p class="kicker">01 · Websites</p>
+      <h2 id="websites-h" data-split>Your trade. Your towns. <em class="key">One tap</em> to call.</h2>
+      <p class="lead" data-reveal>We build a website around the work you want more of and the places you do it. It loads fast on a phone and puts your number one tap away.</p>
+      <ul class="ch__facts" role="list">
+        <li data-reveal style="--d:.05s"><Term term={terms.delivery} /></li>
+        <li data-reveal style="--d:.1s">{terms.approveFirst.value}</li>
+        <li data-reveal style="--d:.15s"><Term term={terms.ownership} /></li>
+        <li data-reveal style="--d:.2s"><Term term={terms.noRetainer} /></li>
+      </ul>
+      <a class="ch__more" href="/website-design-minnesota/">How we build websites <Icon name="arrow" size={18} /></a>
+    </div>
+
+    <figure class="mock" data-scrub aria-label="Sample website for a fictional plumbing business, assembling piece by piece">
+      <div class="mock__frame">
+        <div class="mock__bar"><i></i><i></i><i></i><span>kettlecreek-sample.site</span></div>
+        <div class="mock__page">
+          {pieces.map((p) => <div class:list={['mp', p.cls]} style={`--s:${p.s};--dx:${p.dx};--dy:${p.dy}`} />)}
+        </div>
+      </div>
+      <figcaption><span class="tag">Sample</span> A fictional business, in its own colors.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .ch__grid {
+    display: grid;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .ch__copy h2 {
+    margin-top: var(--s-4);
+    max-width: 13ch;
+    font-size: var(--fs-h1);
+  }
+  .ch__copy .lead {
+    margin-top: var(--s-5);
+  }
+  .ch__facts {
+    display: grid;
+    gap: 0;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .ch__facts li {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .ch__facts li::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.75rem;
+    border-radius: 50%;
+    background: var(--signal);
+    vertical-align: 0.1em;
+  }
+  .ch__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    margin-top: var(--s-5);
+    font-weight: 600;
+  }
+  @media (min-width: 1024px) {
+    .ch__grid {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+
+  /* ---------- The sample site (its own palette: navy, mustard, white) ---------- */
+  .mock {
+    --p: 0;
+    margin: 0;
+  }
+  .mock__frame {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #1b1f27;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  }
+  .mock__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mock__bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .mock__bar span {
+    margin-left: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+  }
+  .mock__page {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    background: #f7f5f0;
+  }
+  .mp {
+    --t: clamp(0, calc((var(--p) - var(--s)) * 4), 1);
+    position: absolute;
+    border-radius: 4px;
+    opacity: var(--t);
+    transform: translate(calc((1 - var(--t)) * var(--dx)), calc((1 - var(--t)) * var(--dy)));
+  }
+  .m-nav { left: 0; right: 0; top: 0; height: 11%; border-radius: 0; background: #12304a; }
+  .m-h { left: 6%; top: 19%; width: 46%; height: 15%; background: linear-gradient(#12304a 0 42%, transparent 42% 58%, #12304a 58%); }
+  .m-p { left: 6%; top: 39%; width: 40%; height: 10%; background: repeating-linear-gradient(#9aa3ad 0 3px, transparent 3px 9px); opacity: calc(var(--t) * 0.8); }
+  .m-cta { left: 6%; top: 54%; width: 20%; height: 8%; border-radius: 999px; background: #e8b931; }
+  .m-call { left: 28%; top: 54%; width: 16%; height: 8%; border-radius: 999px; border: 2px solid #12304a; }
+  .m-img { right: 6%; top: 18%; width: 38%; height: 44%; background: linear-gradient(160deg, #2d5f80, #12304a); }
+  .m-c1, .m-c2, .m-c3 { top: 70%; width: 27%; height: 22%; background: #ffffff; box-shadow: 0 2px 8px rgba(18, 48, 74, 0.15); }
+  .m-c1 { left: 6%; }
+  .m-c2 { left: 36.5%; }
+  .m-c3 { left: 67%; }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin-top: var(--s-3);
+    color: var(--fg-2);
+    font-size: var(--fs-small);
+  }
+</style>

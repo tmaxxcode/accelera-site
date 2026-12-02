@@ -1,0 +1,151 @@
+---
+/*
+  Chapter 03, Content: sample reels and a carousel playing inside phone frames, all tagged "Sample".
+  The phones drift at different speeds as the page scrolls (depth). Carousels have no price yet: "Available on request".
+*/
+import Icon from '../ui/Icon.astro';
+import SampleVideo from '../site/SampleVideo.astro';
+import { carousels } from '../../config/offer';
+---
+<section id="content" class="ch band theme-ink" data-chapter="content" aria-labelledby="content-h">
+  <div class="container co">
+    <div class="co__copy">
+      <p class="kicker">03 · Content</p>
+      <h2 id="content-h" data-split>Short videos for your <em class="key">Facebook</em> page.</h2>
+      <p class="lead" data-reveal>Intro and outro clips with your logo, a name card for your own job-site videos, and short promos for your trade. Monthly packages, or a one-time Launch Kit.</p>
+      <a class="ch__more" href="/content-packages/">See content packages and prices <Icon name="arrow" size={18} /></a>
+    </div>
+    <div class="co__phones" data-scrub>
+      <div class="co__ph co__ph--a"><SampleVideo src="/samples/launch-kit-sample.mp4" poster="/samples/launch-kit-sample.jpg" caption="Launch Kit: intro, name card, outro" /></div>
+      <div class="co__ph co__ph--b"><SampleVideo src="/samples/service-area-sample.mp4" poster="/samples/service-area-sample.jpg" caption="Promo: the area you serve" ratio="1/1" /></div>
+      <figure class="co__ph co__ph--c car">
+        <div class="car__phone" aria-label="Sample carousel: three slides about frozen pipes" role="img">
+          <span class="tag car__tag">Sample</span>
+          <div class="car__track" aria-hidden="true">
+            <div class="car__slide"><b>3 signs</b><span>your pipes may freeze tonight</span></div>
+            <div class="car__slide"><b>1.</b><span>The room by the outside wall is cold</span></div>
+            <div class="car__slide"><b>Call us</b><span>before it bursts, not after</span></div>
+          </div>
+          <div class="car__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <figcaption>Carousels: {carousels.value.toLowerCase()}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .co {
+    display: grid;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .co__copy h2 {
+    margin-top: var(--s-4);
+    max-width: 12ch;
+    font-size: var(--fs-h1);
+  }
+  .co__copy .lead {
+    margin-top: var(--s-5);
+  }
+  .ch__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    margin-top: var(--s-5);
+    font-weight: 600;
+  }
+  .co__phones {
+    --p: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-4);
+    align-items: start;
+  }
+  .co__ph--a { transform: translateY(calc((0.5 - var(--p)) * 60px)); }
+  .co__ph--b { margin-top: 18%; transform: translateY(calc((0.5 - var(--p)) * -40px)); }
+  .co__ph--c { margin-top: 6%; transform: translateY(calc((0.5 - var(--p)) * 30px)); }
+  @media (max-width: 639px) {
+    .co__phones {
+      grid-template-columns: 1fr 1fr;
+    }
+    .co__ph--c {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .co {
+      grid-template-columns: 4fr 7fr;
+    }
+  }
+
+  /* Sample carousel (its own palette: navy and mustard, like the Kettle Creek samples) */
+  .car {
+    margin: 0;
+  }
+  .car__phone {
+    position: relative;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: #050507;
+    overflow: hidden;
+  }
+  .car__track {
+    display: flex;
+    width: 300%;
+    aspect-ratio: 12 / 5;
+  }
+  .car__slide {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 12%;
+    border-radius: 21px;
+    background: #12304a;
+    color: #fff;
+    font-family: var(--font-display);
+    line-height: 1.1;
+  }
+  .car__slide:nth-child(2) { background: #e8b931; color: #12304a; }
+  .car__slide b { font-size: clamp(1.25rem, 2.2vw, 2rem); }
+  .car__slide span { font-size: clamp(0.8rem, 1vw, 0.95rem); font-weight: 500; }
+  .car__tag {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    left: 20px;
+  }
+  .car__dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 10px;
+  }
+  .car__dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--graphite);
+  }
+  .car figcaption {
+    margin-top: var(--s-3);
+    color: var(--fg-2);
+    font-size: var(--fs-small);
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .car__track {
+      animation: car 9s var(--ease-slice) infinite;
+    }
+  }
+  @keyframes car {
+    0%, 28% { transform: translateX(0); }
+    33%, 61% { transform: translateX(-33.333%); }
+    66%, 94% { transform: translateX(-66.666%); }
+    100% { transform: translateX(0); }
+  }
+</style>

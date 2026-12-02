@@ -1,0 +1,71 @@
+---
+/*
+  A sample reel in a phone frame, always tagged "Sample". Muted, no sound. Nothing downloads until it is on screen:
+  then it plays (and pauses when it leaves). Reduced motion: no autoplay; the poster shows with play controls.
+*/
+interface Props {
+  src: string;
+  poster: string;
+  caption: string;
+  ratio?: '9/16' | '1/1';
+}
+const { src, poster, caption, ratio = '9/16' } = Astro.props;
+---
+<figure class="sv" style={`--ratio:${ratio}`}>
+  <div class="sv__phone">
+    <video class="sv__v" src={src} poster={poster} preload="none" muted loop playsinline width="432" height={ratio === '1/1' ? 432 : 768} aria-label={`${caption} (sample video, no sound)`} data-sample-video></video>
+    <span class="tag sv__tag">Sample</span>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  const motion = document.documentElement.classList.contains('motion');
+  const vids = document.querySelectorAll<HTMLVideoElement>('[data-sample-video]');
+  if (!motion) vids.forEach((v) => (v.controls = true));
+  else {
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => (v.controls = true));
+          else v.pause();
+        }),
+      { threshold: 0.35 },
+    );
+    vids.forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .sv {
+    margin: 0;
+  }
+  .sv__phone {
+    position: relative;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: #050507;
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+  .sv__v {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    border-radius: 21px;
+    background: #111;
+  }
+  .sv__tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+  }
+  figcaption {
+    margin-top: var(--s-3);
+    color: var(--fg-2);
+    font-size: var(--fs-small);
+    text-align: center;
+  }
+</style>

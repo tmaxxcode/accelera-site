@@ -88,7 +88,8 @@ const steps = [
     /* lit = 0 before the line reaches this step, 1 once it has */
     --lit: clamp(0, calc((var(--p) * var(--n) - var(--k)) * 3), 1);
     position: relative;
-    opacity: calc(0.35 + var(--lit) * 0.65);
+    /* not reached yet: secondary text color (still AA), reached: full color */
+    color: color-mix(in srgb, var(--fg) calc(var(--lit) * 100%), var(--fg-2));
   }
   .proc__step::before {
     content: '';
@@ -116,7 +117,7 @@ const steps = [
   .proc__step p {
     max-width: 34ch;
     margin-top: var(--s-2);
-    color: var(--stone);
+    color: var(--fg-2);
   }
 
   @media (min-width: 1024px) and (min-height: 700px) {

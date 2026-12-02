@@ -1,0 +1,389 @@
+---
+/*
+  Home hero: title sequence + real-time 3D (approved cinematic spec, 2026-11-30).
+  1. Title sequence (first visit only, about 2.4 s, skippable): letterbox bars, the logo's six slices fly in and lock
+     into "accelera.", the period settles, a signal streak runs through. It plays above the headline and never covers
+     it: the h1 and the audit button are plain HTML from the first paint (the h1 is the LCP element).
+  2. 3D: HeroScene.tsx, mounted by hero-boot.ts after first paint. The pointer tilts it; scrolling pushes the camera
+     through the layers while the stage holds still (the section is taller than the screen, the stage is sticky).
+  Reduced motion: no title sequence, no 3D, a still frame. No WebGL: the same still frame.
+*/
+import Icon from '../ui/Icon.astro';
+import { contact } from '../../config/offer';
+import wordmark from '../../../public/brand/wordmark-on-ink.svg?raw';
+
+interface Props {
+  chapters: { id: string; n: string; title: string }[];
+}
+const { chapters } = Astro.props;
+// The wordmark's six slices are six <path>s: each gets its own index so it can fly in on its own.
+const bands = [...wordmark.matchAll(/<path d="([^"]+)"\/>/g)].map((m) => m[1]);
+const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[1] ?? '';
+// Slices are listed bottom-first in the file, so index order is the brand recipe: bottom band first, 45 ms apart.
+---
+<section id="hero" class="hh" aria-labelledby="hero-h" data-scrub="pin" data-home-hero>
+  <div class="hh__stage">
+    <div class="hh__canvas" data-hero-canvas aria-hidden="true"></div>
+    <div class="hh__poster" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img class="hh__still" data-hero-still src="/hero/layers-still.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" hidden />
+    <div class="hh__vignette" aria-hidden="true"></div>
+
+    <div class="seq" data-title-seq data-state="playing" aria-hidden="true">
+      <div class="seq__lb seq__lb--t"></div>
+      <div class="seq__lb seq__lb--b"></div>
+      <svg class="seq__mark" viewBox="0 0 883.4 201.4" focusable="false">
+        <g transform="translate(16.6 24)" fill="#F4F1EA">
+          {bands.map((d, i) => <path class="seq__band" style={`--b:${i}`} d={d} />)}
+          <path class="seq__period" fill="#FF5A1F" d={period} />
+        </g>
+      </svg>
+      <div class="seq__streak"></div>
+    </div>
+    <script is:inline>
+      (function () {
+        var s = document.querySelector('[data-title-seq]');
+        var seen = false;
+        try {
+          seen = !!localStorage.getItem('acc_intro');
+          if (!seen) localStorage.setItem('acc_intro', '1');
+        } catch (e) {}
+        if (seen || !document.documentElement.classList.contains('motion')) s.setAttribute('data-state', 'done');
+      })();
+    </script>
+    <button class="seq__skip" type="button" data-skip-intro>Skip intro</button>
+
+    <div class="container hh__copy">
+      <p class="kicker">Twin Cities · Websites · Audits · Content</p>
+      <h1 id="hero-h">Websites for Twin Cities home-service businesses.</h1>
+      <p class="lead hh__lead">We build your website, check what is slowing it down, and make short videos for your Facebook page.</p>
+      <div class="hh__ctas">
+        <a class="btn btn--signal" href="/free-website-audit/" data-hero-cta data-track="audit_cta" data-track-label="hero">Get a free website audit <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="hero"><Icon name="phone" size={18} /> Call</a>
+      </div>
+      <nav class="hh__chapters" data-chapter-nav aria-label="Chapters on this page">
+        <ol role="list">
+          {chapters.map((c) => (
+            <li>
+              <a href={`#${c.id}`}><span class="num">{c.n}</span> {c.title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+    <div class="hh__cue" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<script>
+  import { bootHero } from '../../scripts/hero-boot';
+  const hero = document.querySelector<HTMLElement>('[data-home-hero]');
+  const seq = document.querySelector<HTMLElement>('[data-title-seq]');
+  const skip = document.querySelector<HTMLButtonElement>('[data-skip-intro]');
+  if (seq && skip) {
+    const end = () => {
+      seq.dataset.state = 'done';
+      removeEventListener('keydown', onKey);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && end();
+    if (seq.dataset.state === 'playing') {
+      skip.addEventListener('click', end);
+      addEventListener('keydown', onKey);
+      setTimeout(end, 2500);
+    }
+  }
+  if (hero) bootHero(hero);
+</script>
+
+<style>
+  /* ---------- Section and stage ---------- */
+  .hh {
+    --p: 0;
+    position: relative;
+  }
+  .hh__stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(100svh - var(--nav-h) - var(--bar-h));
+    overflow: hidden;
+    isolation: isolate;
+  }
+  :global(.motion) .hh {
+    height: 210svh;
+  }
+  :global(.motion) .hh__stage {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100svh - var(--nav-h) - var(--bar-h));
+  }
+
+  /* ---------- Visual layers ---------- */
+  .hh__canvas,
+  .hh__still,
+  .hh__poster,
+  .hh__vignette {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .hh__canvas {
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-cut);
+  }
+  .hh__canvas[data-ready] {
+    opacity: 1;
+  }
+  .hh__canvas :global(canvas) {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .hh__still {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 40%;
+  }
+  .hh__vignette {
+    z-index: -1;
+    background:
+      linear-gradient(to top, var(--ink) 4%, rgba(11, 11, 15, 0.72) 34%, transparent 62%),
+      linear-gradient(to right, rgba(11, 11, 15, 0.55), transparent 55%);
+    pointer-events: none;
+  }
+  /* Before the 3D is ready (and on phones until the first touch): the same three layers, drawn in CSS. */
+  .hh__poster {
+    perspective: 900px;
+    transition: opacity 1.2s var(--ease-cut);
+  }
+  .hh__canvas[data-ready] ~ .hh__poster,
+  .hh[data-still] .hh__poster {
+    opacity: 0;
+  }
+  .hh__poster i {
+    position: absolute;
+    width: 46%;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    border: 1px solid rgba(244, 241, 234, 0.35);
+    background:
+      linear-gradient(rgba(244, 241, 234, 0.05), rgba(244, 241, 234, 0.01)),
+      repeating-linear-gradient(0deg, transparent 0 22px, rgba(244, 241, 234, 0.05) 22px 23px);
+    box-shadow:
+      0 0 40px -10px rgba(244, 241, 234, 0.25),
+      inset 0 0 30px rgba(244, 241, 234, 0.05);
+    transform: rotateY(-18deg);
+  }
+  .hh__poster i:nth-child(1) { right: 16%; top: 10%; }
+  .hh__poster i:nth-child(2) { right: 8%; top: 20%; width: 38%; opacity: 0.7; }
+  .hh__poster i:nth-child(3) {
+    right: 1%;
+    top: 30%;
+    width: 30%;
+    opacity: 0.55;
+    border-color: rgba(255, 90, 31, 0.55);
+    box-shadow: 0 0 50px -12px var(--signal-glow);
+  }
+  @media (max-width: 767px) {
+    .hh__poster i { width: 70%; }
+    .hh__poster i:nth-child(1) { right: 22%; top: 6%; }
+    .hh__poster i:nth-child(2) { right: 10%; top: 12%; width: 56%; }
+    .hh__poster i:nth-child(3) { right: -2%; top: 18%; width: 42%; }
+  }
+
+  /* ---------- Copy (moves away as the camera pushes in) ---------- */
+  .hh__copy {
+    position: relative;
+    padding-block: var(--s-7) var(--s-6);
+  }
+  :global(.motion) .hh__copy {
+    opacity: clamp(0, calc(1 - var(--p) * 2.4), 1);
+    transform: translateY(calc(var(--p) * -80px));
+  }
+  .hh h1 {
+    max-width: 15ch;
+    margin-top: var(--s-4);
+    font-size: var(--fs-display);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .hh__lead {
+    margin-top: var(--s-5);
+    max-width: 34rem;
+  }
+  .hh__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+  .hh__chapters {
+    margin-top: var(--s-6);
+  }
+  .hh__chapters ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hh__chapters a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    color: var(--stone);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--t-fast);
+  }
+  .hh__chapters a:hover {
+    color: var(--off-white);
+  }
+  .hh__chapters .num {
+    color: var(--signal);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+  @media (max-width: 639px) {
+    .hh__ctas .btn--signal {
+      flex: 1 1 100%;
+    }
+    .hh__ctas .btn--ghost {
+      display: none;
+    }
+    .hh__chapters {
+      display: none;
+    }
+    .hh__copy {
+      padding-block: var(--s-6) var(--s-5);
+    }
+  }
+  @media (min-width: 1024px) {
+    .hh__copy {
+      padding-bottom: var(--s-8);
+    }
+  }
+
+  .hh__cue {
+    position: absolute;
+    right: var(--gutter);
+    bottom: var(--s-6);
+    width: 1px;
+    height: 56px;
+    overflow: hidden;
+    background: var(--line-on-ink);
+  }
+  .hh__cue span {
+    position: absolute;
+    inset: 0;
+    background: var(--signal);
+    transform: translateY(-100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hh__cue span {
+      animation: cue 2.2s var(--ease-streak) infinite;
+    }
+  }
+  @keyframes cue {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(100%); }
+  }
+  @media (max-width: 639px) {
+    .hh__cue { display: none; }
+  }
+
+  /* ---------- Title sequence ---------- */
+  .seq {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .seq[data-state='done'] {
+    display: none;
+  }
+  .seq__lb {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: #000;
+    animation: seq-lb 2.4s var(--ease-slice) both;
+  }
+  .seq__lb--t { top: 0; }
+  .seq__lb--b { bottom: 0; }
+  .seq__mark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 5%;
+    width: min(100% - 2 * var(--gutter), 860px, 95vh);
+    margin-inline: auto;
+    overflow: visible;
+    animation: seq-mark 2.4s var(--ease-cut) both;
+  }
+  .seq__band {
+    animation: seq-band 0.7s var(--ease-slice) both;
+    animation-delay: calc(0.15s + var(--b) * 45ms);
+  }
+  .seq__period {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: seq-period 0.45s var(--ease-settle) 0.75s both;
+  }
+  .seq__streak {
+    position: absolute;
+    left: 0;
+    top: calc(5% + min(5vw, 50px));
+    width: 45%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--signal));
+    box-shadow: 0 0 24px var(--signal-glow);
+    animation: seq-streak 0.9s var(--ease-streak) 0.95s both;
+  }
+  .seq__skip {
+    position: absolute;
+    top: var(--s-4);
+    right: var(--gutter);
+    z-index: 2;
+    min-height: var(--tap);
+    padding: 0 1rem;
+    border: 1px solid var(--line-on-ink);
+    border-radius: var(--r-pill);
+    background: rgba(11, 11, 15, 0.6);
+    color: var(--stone);
+    font-size: var(--fs-small);
+    cursor: pointer;
+  }
+  .seq[data-state='done'] ~ .seq__skip {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .seq { --lb: 5vh; }
+    .seq__mark { top: 8%; }
+  }
+  @keyframes seq-lb {
+    0%, 70% { height: var(--lb, 12vh); }
+    100% { height: 0; }
+  }
+  @keyframes seq-band {
+    from { transform: translateX(-90px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes seq-period {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+  @keyframes seq-streak {
+    from { transform: translateX(-100%); opacity: 0; }
+    30% { opacity: 1; }
+    to { transform: translateX(260%); opacity: 0; }
+  }
+  @keyframes seq-mark {
+    0%, 68% { opacity: 1; transform: none; filter: none; }
+    100% { opacity: 0; transform: translateY(-24px) scale(0.98); filter: blur(6px); }
+  }
+</style>

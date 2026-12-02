@@ -1,24 +1,38 @@
 ---
+/*
+  Home: the trailer (approved cinematic spec, 2026-11-30). Title sequence and 3D hero, then four chapters joined by
+  logo-slice wipes, the pinned how-it-works, and the finale with the free audit.
+*/
 import SiteLayout from '../layouts/SiteLayout.astro';
-import PageHero from '../components/site/PageHero.astro';
-import Section from '../components/site/Section.astro';
-import LinkCards from '../components/site/LinkCards.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import ChapterWipe from '../components/home/ChapterWipe.astro';
+import ChWebsites from '../components/home/ChWebsites.astro';
+import ChAudits from '../components/home/ChAudits.astro';
+import ChContent from '../components/home/ChContent.astro';
+import ChCities from '../components/home/ChCities.astro';
+import Process from '../components/site/Process.astro';
 import AuditCta from '../components/site/AuditCta.astro';
-import { pages } from '../config/site';
+
+const chapters = [
+  { id: 'websites', n: '01', title: 'Websites' },
+  { id: 'audits', n: '02', title: 'Free audits' },
+  { id: 'content', n: '03', title: 'Content' },
+  { id: 'cities', n: '04', title: 'Twin Cities' },
+];
 ---
 <SiteLayout
   title="Websites for Twin Cities Home-Service Businesses | Accelera"
   description="Accelera builds websites, runs free website audits and makes short videos for plumbers, roofers, auto shops and contractors in the Twin Cities metro."
 >
-  <PageHero
-    title="Websites for Twin Cities home-service businesses"
-    lead="We build your website, check what is slowing it down, and make short videos for your Facebook page. Start with a free website audit."
-  />
-  <Section id="services" title="What we do" tone="card">
-    <LinkCards items={pages.filter((p) => p.group === 'service')} />
-  </Section>
-  <Section id="trades" title="Who we help" layout="split">
-    <LinkCards items={pages.filter((p) => p.group === 'trade')} cols={2} />
-  </Section>
-  <AuditCta />
+  <HomeHero chapters={chapters} />
+  <ChapterWipe n="01" title="Websites" />
+  <ChWebsites />
+  <ChapterWipe n="02" title="Free audits" tone="paper" />
+  <ChAudits />
+  <ChapterWipe n="03" title="Content" />
+  <ChContent />
+  <ChapterWipe n="04" title="Twin Cities" />
+  <ChCities />
+  <Process kicker="How it works" />
+  <AuditCta reprise />
 </SiteLayout>

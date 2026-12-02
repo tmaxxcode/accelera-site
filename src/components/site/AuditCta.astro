@@ -1,30 +1,118 @@
 ---
 /*
-  The site's one action: ask for a free website audit. No form (GitHub Pages has no backend, and a form that
-  sends nothing is not allowed): a mailto button with a ready subject, the address as plain text for phones with
-  no mail app, and tap-to-call.
+  The finale on every page, and the site's one action: ask for a free website audit. No form (GitHub Pages has no
+  backend, and a form that sends nothing is not allowed): a mailto button with a ready subject, the address as plain
+  text right under it for phones with no mail app, and tap-to-call.
+  reprise: the homepage's ending, where the logo and its signal streak come back once more.
 */
+import Icon from '../ui/Icon.astro';
 import Term from '../ui/Term.astro';
 import { contact, auditMailto } from '../../config/offer';
+import wordmark from '../../../public/brand/wordmark-on-ink.svg?raw';
 
 interface Props {
   title?: string;
   lead?: string;
+  reprise?: boolean;
 }
 const {
   title = 'Get a free website audit',
   lead = 'Send us your web address. Tyler checks how fast it loads on a phone, how it works on a phone, your Google Business Profile and how easy it is to call you. You get a short written report with the top three fixes.',
+  reprise = false,
 } = Astro.props;
+const mark = wordmark.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 ---
-<section class="audit" id="audit" aria-labelledby="audit-h">
+<section class="audit theme-ink" id="audit" aria-labelledby="audit-h">
+  {
+    reprise && (
+      <div class="audit__reprise container" data-reveal aria-hidden="true">
+        <div class="audit__mark" set:html={mark} />
+        <span class="audit__streak" />
+      </div>
+    )
+  }
   <div class="container audit__in">
-    <h2 id="audit-h">{title}</h2>
-    <p class="audit__lead">{lead}</p>
+    <p class="kicker">Free, with no obligation</p>
+    <h2 id="audit-h" data-split>{title}</h2>
+    <p class="lead audit__lead">{lead}</p>
     <div class="audit__actions">
-      <a class="btn btn--signal audit__mail" href={auditMailto()} data-track="audit_email" data-track-label="audit">Email for a free audit</a>
-      <a class="btn btn--ghost audit__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="audit">Call <Term term={contact.phoneDisplay} nowrap /></a>
+      <a class="btn btn--signal audit__mail" href={auditMailto()} data-track="audit_email" data-track-label="audit">Email us for a free audit <Icon name="arrow" size={18} /></a>
+      <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="audit"><Icon name="phone" size={18} /> Call <Term term={contact.phoneDisplay} nowrap /></a>
     </div>
-    <p class="audit__addr">No mail app? Send your web address to <strong class="audit__email" data-audit-email><Term term={contact.email} nowrap /></strong></p>
-    <p class="audit__fine">Free, with no obligation to hire us. Twin Cities businesses only.</p>
+    <p class="audit__addr">No mail app? Send your web address to <strong data-audit-email><Term term={contact.email} nowrap /></strong></p>
+    <p class="audit__fine">Twin Cities businesses only. Tyler reads and answers every request himself.</p>
   </div>
 </section>
+
+<style>
+  .audit {
+    position: relative;
+    padding-block: var(--s-section);
+    overflow: hidden;
+    border-top: 1px solid var(--line-on-ink);
+    background:
+      radial-gradient(60% 80% at 100% 100%, rgba(255, 90, 31, 0.16), transparent 70%),
+      var(--ink);
+  }
+  .audit__reprise {
+    position: relative;
+    margin-bottom: var(--s-8);
+  }
+  .audit__mark :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .audit__streak {
+    position: absolute;
+    left: 0;
+    top: 52%;
+    width: 40%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--signal));
+    box-shadow: 0 0 24px var(--signal-glow);
+    opacity: 0;
+  }
+  :global(.motion) .audit__reprise.is-in .audit__streak {
+    animation: reprise 1.3s var(--ease-streak) 0.2s both;
+  }
+  @keyframes reprise {
+    from { transform: translateX(-100%); opacity: 0; }
+    25% { opacity: 1; }
+    to { transform: translateX(250%); opacity: 0; }
+  }
+  h2 {
+    max-width: 14ch;
+    margin-top: var(--s-4);
+    font-size: var(--fs-display);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .audit__lead {
+    margin-top: var(--s-5);
+  }
+  .audit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+  .audit__addr {
+    margin-top: var(--s-4);
+    color: var(--stone);
+  }
+  .audit__addr strong {
+    color: var(--off-white);
+    font-weight: 600;
+    user-select: all;
+  }
+  .audit__fine {
+    margin-top: var(--s-2);
+    color: var(--stone);
+    font-size: var(--fs-small);
+  }
+  @media (max-width: 639px) {
+    .audit__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

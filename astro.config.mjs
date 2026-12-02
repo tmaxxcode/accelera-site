@@ -18,7 +18,7 @@ export default defineConfig({
     '/tools/missed-call-calculator/': '/free-website-audit/',
   },
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
   // Analytics (populated after GA4/Clarity creation)
   // VITE_ANALYTICS_GCLOUD: process.env.VITE_ANALYTICS_GCLOUD,
