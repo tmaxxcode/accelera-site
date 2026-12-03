@@ -8,7 +8,7 @@ import LinkCards from '../components/site/LinkCards.astro';
 import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import { pages } from '../config/site';
-import { terms, prices, showSitePrice } from '../config/offer';
+import { terms, prices, showSitePrice, speedToLead } from '../config/offer';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../config/schema';
 
 const path = '/website-design-minnesota/';
@@ -76,6 +76,15 @@ const site = Astro.site!;
       <li><Term term={terms.noRetainer} /></li>
       <li><a href="/pricing/">See payment terms</a></li>
     </ul>
+  </Section>
+
+  <Section id={speedToLead.sectionId} title={speedToLead.name} intro="Get website inquiries to the right person. Available for new sites and rebuilds." layout="split">
+    <div class="prose">
+      <p>When someone requests service, your website confirms receipt and sends the inquiry to the person on your team who handles callbacks. The customer sees when to expect a reply.</p>
+      <p>Want to confirm by text? We can set up an optional SMS from your business number for customers who opt in. Their replies go to your team.</p>
+      <p>On a rebuild, we check where your forms send requests today, reuse your existing setup where it fits, and test the new route before we switch it over.</p>
+      <a class="btn btn--signal" href={speedToLead.inquiryHref}>Ask about {speedToLead.name}</a>
+    </div>
   </Section>
 
   <Section id="questions" kicker="Questions" title="Questions owners ask" layout="split">

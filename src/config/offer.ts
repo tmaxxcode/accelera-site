@@ -31,6 +31,13 @@ export const prices = {
 export const showSitePrice = false;
 export const audit = { value: 'Free website audit', approved: true };
 export const carousels = { value: 'Available on request', approved: true };
+const speedToLeadSectionId = 'speed-to-lead';
+export const speedToLead = {
+  name: 'Speed-to-Lead',
+  sectionId: speedToLeadSectionId,
+  href: `/website-design-minnesota/#${speedToLeadSectionId}`,
+  inquiryHref: `mailto:${contact.email.value}?subject=${encodeURIComponent('Speed-to-Lead inquiry')}&body=${encodeURIComponent('Business name:\nCurrent website (if any):\nWhere website requests go today:\n')}`,
+} as const;
 /*
   Monthly reel plans approved by Tyler on 2026-12-02. The website-bundle rate is computed here
   (contentBundleDiscount % off the reel plan only, never the website) so every page shows the same numbers.

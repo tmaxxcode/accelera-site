@@ -5,7 +5,7 @@
 */
 import Icon from '../ui/Icon.astro';
 import Term from '../ui/Term.astro';
-import { terms } from '../../config/offer';
+import { terms, speedToLead } from '../../config/offer';
 
 const pieces = [
   { cls: 'm-nav', s: 0, dx: '-40%', dy: '0' },
@@ -30,6 +30,7 @@ const pieces = [
         <li data-reveal style="--d:.1s">{terms.approveFirst.value}</li>
         <li data-reveal style="--d:.15s"><Term term={terms.ownership} /></li>
         <li data-reveal style="--d:.2s"><Term term={terms.noRetainer} /></li>
+        <li data-reveal style="--d:.25s"><a href={speedToLead.href}>{speedToLead.name}</a> for new sites and rebuilds</li>
       </ul>
       <a class="ch__more" href="/website-design-minnesota/">How we build websites <Icon name="arrow" size={18} /></a>
     </div>
