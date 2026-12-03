@@ -4,8 +4,7 @@
   1. Title sequence (first visit only, about 2.4 s, skippable): letterbox bars, the logo's six slices fly in and lock
      into "accelera.", the period settles, a signal streak runs through. It plays above the headline and never covers
      it: the h1 and the audit button are plain HTML from the first paint (the h1 is the LCP element).
-  2. 3D: HeroScene.tsx, mounted by hero-boot.ts after first paint. The pointer tilts it; scrolling pushes the camera
-     through the layers while the stage holds still (the section is taller than the screen, the stage is sticky).
+  2. 3D: HeroScene.tsx, mounted by hero-boot.ts after first paint. The pointer tilts it; scrolling brings the layers forward one at a time while the stage holds still (the section is taller than the screen, the stage is sticky).
   Reduced motion: no title sequence, no 3D, a still frame. No WebGL: the same still frame.
 */
 import Icon from '../ui/Icon.astro';
@@ -117,6 +116,14 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
     height: calc(100svh - var(--nav-h) - var(--bar-h));
   }
 
+  :global(.motion) .hh[data-still] {
+    height: auto;
+  }
+  :global(.motion) .hh[data-still] .hh__stage {
+    position: relative;
+    top: auto;
+  }
+
   /* ---------- Visual layers ---------- */
   .hh__canvas,
   .hh__still,
@@ -158,6 +165,9 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
       linear-gradient(to right, rgba(11, 11, 15, 0.55), transparent 55%);
     pointer-events: none;
   }
+  :global(.motion) .hh__canvas[data-ready] ~ .hh__vignette {
+    opacity: clamp(0, calc(1 - var(--p) * 3.6), 1);
+  }
   /* Before the 3D is ready (and on phones until the first touch): the same three layers, drawn in CSS. */
   .hh__poster {
     perspective: 900px;
@@ -198,14 +208,14 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
     .hh__poster i:nth-child(3) { right: -2%; top: 18%; width: 42%; }
   }
 
-  /* ---------- Copy (moves away as the camera pushes in) ---------- */
+  /* ---------- Copy (moves away as the first page appears) ---------- */
   .hh__copy {
     position: relative;
     padding-block: var(--s-7) var(--s-6);
   }
-  :global(.motion) .hh__copy {
-    opacity: clamp(0, calc(1 - var(--p) * 2.4), 1);
-    transform: translateY(calc(var(--p) * -80px));
+  :global(.motion) .hh:has(.hh__canvas[data-ready]) .hh__copy:not(:focus-within) {
+    opacity: clamp(0, calc(1 - var(--p) * 4), 1);
+    transform: translateY(calc(min(var(--p), 0.25) * -160px));
   }
   .hh h1 {
     max-width: 15ch;

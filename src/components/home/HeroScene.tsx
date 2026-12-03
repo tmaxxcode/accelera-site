@@ -2,12 +2,11 @@
   Home hero 3D scene (React Three Fiber + custom GLSL). Three glowing "website layers" float in depth:
   structure (wireframe), content (text bars, image, a signal button) and motion (signal streaks, the period).
   A shader lights each layer: a soft rim glow that brightens with the viewing angle (fresnel) and drifts with noise.
-  The pointer tilts the group on desktop; on touch it sways gently instead. Scrolling the hero pushes the camera
-  forward through the layers. No text is drawn in the canvas: every word on the hero is HTML.
+  The pointer tilts the group on desktop; on touch it sways gently instead. Scrolling brings each layer forward in sequence, keeping the next layer in view. No text is drawn in the canvas: every word on the hero is HTML.
 */
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AdditiveBlending, Color, type Group, type ShaderMaterial, BufferGeometry, Float32BufferAttribute } from 'three';
+import { Color, type Group, type Mesh, type ShaderMaterial, BufferGeometry, Float32BufferAttribute, MathUtils } from 'three';
 
 export interface HeroSceneProps {
   progress: () => number;
@@ -34,6 +33,7 @@ const frag = /* glsl */ `
   uniform float uTime;
   uniform float uKind;
   uniform float uFade;
+  uniform float uFocus;
   uniform vec2 uSize;
   uniform vec3 uOff;
   uniform vec3 uSig;
@@ -102,6 +102,12 @@ const frag = /* glsl */ `
       vec2 q = (u - vec2(0.86, 0.2)) * vec2(uSize.x / uSize.y, 1.0);
       sig += 1.0 - smoothstep(0.034, 0.04, length(q));
     }
+    // Shared browser chrome makes the three stages read as parts of the same website.
+    ui += box(u, vec2(0.5, 0.94), vec2(0.46, 0.023)) * 0.15 * uFocus;
+    for (int i = 0; i < 3; i++) {
+      vec2 dotOffset = (u - vec2(0.065 + float(i) * 0.023, 0.94)) * vec2(uSize.x / uSize.y, 1.0);
+      ui += (1.0 - smoothstep(0.005, 0.008, length(dotOffset))) * uFocus;
+    }
     ui *= inside;
     sig *= inside;
 
@@ -110,7 +116,9 @@ const frag = /* glsl */ `
     col += uSig * sig * 1.1;
     float rim = exp(-abs(d) * 26.0) * (0.3 + fres * 1.8) * (0.75 + 0.35 * n);
     col += mix(uOff, uSig, 0.25 + 0.25 * sin(uTime * 0.5 + uKind * 2.0)) * rim;
-    gl_FragColor = vec4(col * uFade, 1.0);
+    float surface = inside * mix(0.38, 0.96, uFocus);
+    float alpha = max(surface, clamp(max(max(col.r, col.g), col.b), 0.0, 1.0));
+    gl_FragColor = vec4(col / max(alpha, 0.001), alpha * uFade);
   }
 `;
 
@@ -124,23 +132,72 @@ const LAYERS = [
 const W = 3.2;
 const H = 2.0;
 
-function Layer({ kind, pos, rot, progressZ }: { kind: number; pos: readonly [number, number, number]; rot: number; progressZ: { current: number } }) {
+const STOPS = [0.26, 0.55, 0.86];
+const CAMERA_Z = 6.5;
+const FOV = 38;
+
+function Layer({ kind, pos, rot, journey, pointer, touch }: (typeof LAYERS)[number] &
+  Pick<HeroSceneProps, 'pointer' | 'touch'> & { journey: { current: number } }) {
+  const mesh = useRef<Mesh>(null);
   const mat = useRef<ShaderMaterial>(null);
   const uniforms = useMemo(
-    () => ({ uTime: { value: 0 }, uKind: { value: kind }, uFade: { value: 1 }, uSize: { value: [W, H] }, uOff: { value: OFF }, uSig: { value: SIG } }),
+    () => ({
+      uTime: { value: 0 }, uKind: { value: kind }, uFade: { value: 1 },
+      uFocus: { value: 0 }, uSize: { value: [W, H] }, uOff: { value: OFF }, uSig: { value: SIG },
+    }),
     [kind],
   );
-  useFrame((state) => {
-    if (!mat.current) return;
-    mat.current.uniforms.uTime.value = state.clock.elapsedTime;
-    // fade a layer out as the camera reaches it, so the push goes through it
-    const gap = progressZ.current - pos[2];
-    mat.current.uniforms.uFade.value = Math.min(1, Math.max(0, (gap - 0.25) / 1.2));
+
+  useFrame(({ clock, size }) => {
+    const page = mesh.current;
+    const material = mat.current;
+    if (!page || !material) return;
+
+    const p = journey.current;
+    const aspect = size.width / Math.max(1, size.height);
+    const portrait = aspect < 0.9;
+    const viewHeight = 2 * (CAMERA_Z - 1) * Math.tan(MathUtils.degToRad(FOV / 2));
+    const viewWidth = viewHeight * aspect;
+    const fullScale = Math.min(viewWidth * (portrait ? 0.91 : 0.73) / W, viewHeight * 0.77 / H);
+    const restScale = portrait ? Math.min(0.5, fullScale * 0.7) : 1;
+    const restX = (portrait ? 0.2 : Math.min(1.9, viewWidth * 0.27)) + pos[0] * restScale;
+    const restY = (portrait ? Math.min(1.45, viewHeight * 0.34) : 0.15) + pos[1] * restScale;
+    const previous = kind === 0 ? 0 : STOPS[kind - 1];
+    const next = STOPS[kind + 1];
+    const preview = MathUtils.smoothstep(p, 0, previous || STOPS[0]);
+    const approach = MathUtils.smoothstep(p, previous, STOPS[kind]);
+    const leave = next === undefined ? 0 : MathUtils.smoothstep(p, STOPS[kind] + 0.035, next);
+    const idle = 1 - MathUtils.smoothstep(p, 0, STOPS[0]);
+    const t = clock.elapsedTime;
+    const peekX = kind === 0 ? restX : viewWidth * 0.46;
+    const peekY = kind === 0 ? restY : -viewHeight * 0.08;
+    const x = MathUtils.lerp(MathUtils.lerp(restX, peekX, preview), 0, approach);
+    const y = MathUtils.lerp(MathUtils.lerp(restY, peekY, preview), viewHeight * 0.025, approach);
+    const z = MathUtils.lerp(MathUtils.lerp(pos[2], -1.3, preview), 1, approach);
+    const scale = MathUtils.lerp(MathUtils.lerp(restScale, fullScale * 0.78, preview), fullScale, approach);
+
+    page.position.set(
+      MathUtils.lerp(x, -viewWidth * 0.7, leave),
+      y + leave * viewHeight * 0.44 + Math.sin(t * 0.6) * 0.05 * idle,
+      z + leave * 0.45,
+    );
+    page.scale.setScalar(scale);
+    page.rotation.set(
+      (touch ? Math.sin(t * 0.27) * 0.05 : -pointer.y * 0.12) * idle + leave * 0.1,
+      MathUtils.lerp(rot + preview * 0.15, 0, approach)
+        + (touch ? Math.sin(t * 0.35) * 0.1 : pointer.x * 0.2) * idle - leave * 0.42,
+      leave * 0.1,
+    );
+    material.uniforms.uTime.value = t;
+    material.uniforms.uFocus.value = approach;
+    material.uniforms.uFade.value = 1 - MathUtils.smoothstep(leave, 0.45, 1);
+    page.visible = leave < 1;
   });
+
   return (
-    <mesh position={pos as unknown as [number, number, number]} rotation={[0, rot, 0]}>
+    <mesh ref={mesh}>
       <planeGeometry args={[W, H, 1, 1]} />
-      <shaderMaterial ref={mat} vertexShader={vert} fragmentShader={frag} uniforms={uniforms} transparent depthWrite={false} blending={AdditiveBlending} />
+      <shaderMaterial ref={mat} vertexShader={vert} fragmentShader={frag} uniforms={uniforms} transparent depthWrite={false} />
     </mesh>
   );
 }
@@ -174,33 +231,13 @@ function Dust() {
 }
 
 function Rig({ progress, pointer, touch }: Pick<HeroSceneProps, 'progress' | 'pointer' | 'touch'>) {
-  const group = useRef<Group>(null);
-  const camZ = useRef(6.5);
-  const { camera, size } = useThree();
-  const portrait = size.width / size.height < 0.9;
-  useFrame((state) => {
-    const p = progress();
-    const t = state.clock.elapsedTime;
-    // the push: from 6.5 in front of the layers to past the last one
-    const targetZ = 6.5 - p * 11.5;
-    camZ.current += (targetZ - camZ.current) * 0.12;
-    camera.position.z = camZ.current;
-    camera.rotation.z = p * 0.08;
-    if (group.current) {
-      const tx = touch ? Math.sin(t * 0.35) * 0.1 : pointer.x * 0.32;
-      const ty = touch ? Math.sin(t * 0.27) * 0.05 : -pointer.y * 0.2;
-      group.current.rotation.y += (tx - group.current.rotation.y) * 0.06;
-      group.current.rotation.x += (ty - group.current.rotation.x) * 0.06;
-      group.current.position.y = (portrait ? 1.45 : 0.15) + Math.sin(t * 0.6) * 0.05;
-    }
+  const journey = useRef(progress());
+  useFrame((_, dt) => {
+    journey.current = MathUtils.damp(journey.current, progress(), 18, dt);
   });
-  return (
-    <group ref={group} scale={portrait ? 0.5 : 1} position={[portrait ? 0.2 : 1.9, portrait ? 1.45 : 0.15, 0]}>
-      {LAYERS.map((l) => (
-        <Layer key={l.kind} {...l} progressZ={camZ} />
-      ))}
-    </group>
-  );
+  return LAYERS.map((layer) => (
+    <Layer key={layer.kind} {...layer} journey={journey} pointer={pointer} touch={touch} />
+  ));
 }
 
 export default function HeroScene({ progress, pointer, touch, onReady, subscribeActive }: HeroSceneProps) {
@@ -211,7 +248,7 @@ export default function HeroScene({ progress, pointer, touch, onReady, subscribe
       aria-hidden="true"
       dpr={[1, 1.5]}
       frameloop={active ? 'always' : 'never'}
-      camera={{ position: [0, 0, 6.5], fov: 38, near: 0.1, far: 60 }}
+      camera={{ position: [0, 0, CAMERA_Z], fov: FOV, near: 0.1, far: 60 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       onCreated={() => requestAnimationFrame(() => requestAnimationFrame(onReady))}
     >
