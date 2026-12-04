@@ -1,7 +1,7 @@
 // Run entrance effects only as a section approaches the viewport. Static HTML stays readable.
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const elements = [...document.querySelectorAll<HTMLElement>(
-  'main .section-head, main .cards li, main .visit-steps li, main .visit-guide article, main .demo-panel, main .questions',
+  'main .feature-copy, main .feature-layout img, main .section-head, main .cards li, main .visit-steps li, main .visit-guide article, main .demo-panel, main .questions',
 )];
 const observer = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {

@@ -9,22 +9,19 @@ const services = [
 ];
 ---
 <ExampleLayout name="Kettle Creek Plumbing" kind="plumbing" description="A fictional plumbing website with a service-area checker and a sample urgent call path.">
-  <section class="hero wrap" aria-labelledby="headline">
-    <div class="hero-copy">
-      <p class="eyebrow">Plumbing service · Twin Cities example</p>
-      <h1 id="headline">A leak can’t wait.</h1>
-      <p class="lead">Find help for leaks, drains, and water heaters. Check the service area and see what to expect when you call.</p>
-      <div class="actions">
-        <a class="button" href="#urgent">See the urgent call path</a>
-        <a class="button outline" href="#coverage">Check service coverage</a>
-      </div>
-    </div>
-    <HeroScene kind="plumbing" image="/examples/plumbing.webp" alt="Illustrative image of a plumber working on the pipes under a kitchen sink" label="KETTLE CREEK" scenes={[
-      { label: 'Urgent help', title: 'Preview the urgent call step', description: 'See where a homeowner would find a dispatch number and current availability.', href: '#urgent' },
-      { label: 'Services', title: 'Explore plumbing services', description: 'Find the right type of help for leaks, drains, fixtures, or water heaters.', href: '#services' },
-      { label: 'Coverage', title: 'Open the coverage checker', description: 'Choose a sample town to see whether it is inside the fictional service area.', href: '#coverage' },
-    ]} />
-  </section>
+  <HeroScene
+    kind="plumbing"
+    kicker="Twin Cities plumbing · Service example"
+    headline="A leak can’t wait."
+    lead="Find help for leaks, drains, and water heaters. Check your town before you pick up the phone."
+    image="/examples/plumbing.webp"
+    alt="A plumber working under a kitchen sink"
+    scenes={[
+      { label: 'Urgent help', title: 'Know what to do next', description: 'See where the dispatch number and current availability would appear.', href: '#urgent' },
+      { label: 'The repair', title: 'See what a visit covers', description: 'Explore plumbing services and what the plumber checks on a visit.', href: '#services' },
+      { label: 'Your town', title: 'Check the service area', description: 'Choose a sample town to see whether Kettle Creek covers it.', href: '#coverage' },
+    ]}
+  />
 
   <section id="urgent" class="section">
     <div class="wrap interaction-layout">
@@ -35,6 +32,18 @@ const services = [
           <summary>Preview the call step</summary>
           <p>On a real site, tapping the business number opens your phone dialer. This example has no number and won’t place a call.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-band" aria-label="Plumbing visit at home">
+    <div class="wrap feature-layout">
+      <img src="/examples/plumbing.webp" alt="Illustrative photograph of plumbing work below a kitchen sink" width="1050" height="700" loading="lazy" />
+      <div class="feature-copy">
+        <p class="eyebrow">Inside the service call</p>
+        <h2>Find the source. Then review the repair.</h2>
+        <p>Tell the plumber where the issue is and what you’ve noticed. Once they’ve inspected it, they can explain the options and what each involves.</p>
+        <a href="#services">Explore the services ↘</a>
       </div>
     </div>
   </section>

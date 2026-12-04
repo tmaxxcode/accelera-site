@@ -9,22 +9,19 @@ const services = [
 ];
 ---
 <ExampleLayout name="Driveway Mobile Mechanic" kind="mechanic" description="A fictional mobile mechanic website with a sample repair estimate flow.">
-  <section class="hero wrap" aria-labelledby="headline">
-    <div class="hero-copy">
-      <p class="eyebrow">Mobile mechanic · Twin Cities example</p>
-      <h1 id="headline">Car trouble? Stay put.</h1>
-      <p class="lead">See which repairs can happen in your driveway, check the service area, and ask for an estimate.</p>
-      <div class="actions">
-        <a class="button" href="#estimate">Try a sample estimate</a>
-        <a class="button outline" href="#services">See on-site services</a>
-      </div>
-    </div>
-    <HeroScene kind="mechanic" image="/examples/mobile-mechanic.webp" alt="Illustrative image of a mechanic working under a car hood in a driveway" label="DRIVEWAY SERVICE" scenes={[
-      { label: 'Diagnostics', title: 'Start with a diagnostic visit', description: 'A diagnostic visit helps narrow down what is keeping the car from starting.', href: '#services' },
-      { label: 'On-site work', title: 'See which jobs can happen on-site', description: 'See what can be handled in a suitable driveway and when a shop is the better fit.', href: '#on-site' },
-      { label: 'Estimate', title: 'Open the sample request', description: 'Pick a service, an example vehicle, and a ZIP code to see the request preview.', href: '#estimate' },
-    ]} />
-  </section>
+  <HeroScene
+    kind="mechanic"
+    kicker="Mobile auto repair · Twin Cities"
+    headline="Car trouble? Stay put."
+    lead="Diagnostics and select repairs where your car is parked. Check what can be done on-site and preview an estimate."
+    image="/examples/mobile-mechanic.webp"
+    alt="A mechanic diagnosing a car in a driveway"
+    scenes={[
+      { label: 'The visit', title: 'We come to the car', description: 'See which jobs can be handled on-site and when a shop makes more sense.', href: '#on-site' },
+      { label: 'The diagnosis', title: 'Start with what you noticed', description: 'Explore no-start diagnostics, battery checks, brake inspections, and routine service.', href: '#services' },
+      { label: 'The estimate', title: 'Preview your estimate request', description: 'Pick a service, a sample vehicle, and a ZIP code.', href: '#estimate' },
+    ]}
+  />
 
   <section id="services" class="section">
     <div class="wrap">
@@ -35,6 +32,18 @@ const services = [
       <ul class="cards" role="list">
         {services.map(({title, detail}) => <li class="card"><h3>{title}</h3><p>{detail}</p></li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="feature-band" aria-label="Mobile mechanic at work">
+    <div class="wrap feature-layout">
+      <img src="/examples/mobile-mechanic.webp" alt="Illustrative photograph of a mechanic diagnosing a car outdoors" width="1050" height="700" loading="lazy" />
+      <div class="feature-copy">
+        <p class="eyebrow">The mobile visit</p>
+        <h2>Your driveway is the first stop.</h2>
+        <p>When a car won’t start, the first question is whether it needs a shop. Start with a diagnostic visit where the car is parked.</p>
+        <a href="#on-site">See what can be done on-site ↘</a>
+      </div>
     </div>
   </section>
 
