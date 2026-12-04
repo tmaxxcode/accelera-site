@@ -34,7 +34,7 @@ const faq = [
 const site = Astro.site!;
 ---
 <SiteLayout
-  title="Website Design for Minnesota Trades | Accelera"
+  title="Web Design for Twin Cities Contractors & Trades | Accelera"
   description="Website design for Twin Cities plumbers, roofers, auto shops and contractors. Built to be found for your trade and towns, with your number one tap away."
   schema={[
     serviceSchema(site, 'Website design for trades', 'Websites for plumbers, roofers, auto repair shops and contractors in the Twin Cities metro.', path),
@@ -44,8 +44,8 @@ const site = Astro.site!;
 >
   <PageHero
     kicker="01 · Websites"
-    title="Website design for Minnesota plumbers, roofers and auto shops"
-    lead="We build a site that shows up when people search your trade and your town, and makes calling you easy. Twin Cities only."
+    title="Website design for Twin Cities contractors and trades"
+    lead="We build mobile-friendly websites for plumbers, roofers, auto shops and contractors across Minneapolis, St. Paul and the Twin Cities suburbs."
     crumbs={crumbs}
   />
 
@@ -76,6 +76,7 @@ const site = Astro.site!;
       <li><Term term={terms.noRetainer} /></li>
       <li><a href="/pricing/">See payment terms</a></li>
     </ul>
+    <p><a href="/plumbers/#plumbing-website-example">See an example plumbing website</a></p>
   </Section>
 
   <Section id={speedToLead.sectionId} title={speedToLead.name} intro="Get website inquiries to the right person. Available for new sites and rebuilds." layout="split">

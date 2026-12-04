@@ -34,6 +34,7 @@ const faq = [...p.faq, { q: 'What does it cost?', a: 'The audit is free. Website
   <Section id="services" kicker="02 · What we do" title="What we do for you" tone="paper">
     <LinkCards items={pages.filter((x) => x.group === 'service')} />
   </Section>
+  <slot name="example" />
   <Section id="questions" kicker="03 · Questions" title="Questions owners ask" layout="split">
     <FaqList items={faq} name={p.path.replaceAll('/', '')} />
   </Section>

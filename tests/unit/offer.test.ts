@@ -35,5 +35,13 @@ test('fictional numbers block release despite an approved flag', () => {
   assert.equal(offer.isFictionalPhone('(612) 555-0100'), true);
   assert.equal(offer.isFictionalPhone('(612) 555-0199'), true);
   assert.equal(offer.isFictionalPhone('(612) 555-0200'), false);
-  assert.ok(offer.unapproved().includes('contact.phoneDisplay'));
+  const phone = offer.contact.phoneDisplay;
+  assert.ok(!offer.unapproved().includes('contact.phoneDisplay'));
+  const realNumber = phone.value;
+  try {
+    phone.value = '(612) 555-0100';
+    assert.ok(offer.unapproved().includes('contact.phoneDisplay'));
+  } finally {
+    phone.value = realNumber;
+  }
 });

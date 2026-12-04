@@ -10,7 +10,7 @@ import { contact } from './offer';
 export function orgSchema(site: URL) {
   const org: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
     '@id': new URL('/#org', site).href,
     name: business.name,
     url: site.href,

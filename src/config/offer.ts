@@ -14,9 +14,8 @@ export interface Term {
 }
 
 export const contact = {
-  // Placeholder: 555-01xx numbers are reserved for fiction and cannot ring anyone.
-  phoneDisplay: { value: '(612) 555-0100', approved: true, note: 'Business number purchased (P3).' },
-  phoneHref: { value: 'tel:+16125550100', approved: true },
+  phoneDisplay: { value: '(763) 501-0211', approved: true, note: 'Business number purchased (P3).' },
+  phoneHref: { value: 'tel:+17635010211', approved: true },
   // Real inbox (2026-12-02): Name.com forwards hello@accelera.studio to Tyler's mailbox; replies go out through Brevo.
   email: { value: 'hello@accelera.studio', approved: true, note: 'Forwarding tested 2026-12-02; sending through Brevo set up, first send pending.' },
   privacyUrl: { value: '/privacy/', approved: true, note: 'Privacy page approved per L-3.' },
