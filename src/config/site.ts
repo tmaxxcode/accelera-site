@@ -31,6 +31,7 @@ export const pages: PageEntry[] = [
     summary: 'Monthly reel plans for your business, with 5, 13, or 20 videos per month.',
     group: 'service',
   },
+  { path: '/who-we-help/', title: 'Who we help', summary: 'Website examples and trade guides for Twin Cities service businesses.', group: 'main' },
   { path: '/plumbers/', title: 'Plumbers', summary: 'Websites for Twin Cities plumbers: drains, water heaters, leaks and the towns you cover.', group: 'trade' },
   { path: '/roofers/', title: 'Roofers', summary: 'Websites for Twin Cities roofers: storm damage, inspections, ice dams and new roofs.', group: 'trade' },
   { path: '/auto-repair/', title: 'Auto repair', summary: 'Websites for Twin Cities auto repair shops: the repairs you do and how to book them.', group: 'trade' },

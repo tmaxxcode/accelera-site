@@ -1,0 +1,119 @@
+---
+import ExampleLayout from '../../layouts/ExampleLayout.astro';
+import HeroScene from '../../components/examples/HeroScene.astro';
+
+const services = [
+  { title: 'Won’t start?', detail: 'A diagnostic visit can help narrow down battery, starter, and charging issues.' },
+  { title: 'Battery or brakes', detail: 'A mechanic can inspect the vehicle first and tell you which work can be done on-site.' },
+  { title: 'Routine service', detail: 'Ask about scheduled maintenance at your driveway or another suitable parking spot.' },
+];
+---
+<ExampleLayout name="Driveway Mobile Mechanic" kind="mechanic" description="A fictional mobile mechanic website with a sample repair estimate flow.">
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="hero-copy">
+      <p class="eyebrow">Mobile mechanic · Twin Cities example</p>
+      <h1 id="headline">Car trouble? Stay put.</h1>
+      <p class="lead">See which repairs can happen in your driveway, check the service area, and ask for an estimate.</p>
+      <div class="actions">
+        <a class="button" href="#estimate">Try a sample estimate</a>
+        <a class="button outline" href="#services">See on-site services</a>
+      </div>
+    </div>
+    <HeroScene image="/examples/mobile-mechanic.webp" alt="Illustrative image of a mechanic working under a car hood in a driveway" label="DRIVEWAY SERVICE" scenes={[
+      { label: 'Diagnostics', title: 'Start with a diagnostic visit', description: 'A diagnostic visit helps narrow down what is keeping the car from starting.', href: '#services' },
+      { label: 'On-site work', title: 'See which jobs can happen on-site', description: 'See what can be handled in a suitable driveway and when a shop is the better fit.', href: '#on-site' },
+      { label: 'Estimate', title: 'Open the sample request', description: 'Pick a service, an example vehicle, and a ZIP code to see the request preview.', href: '#estimate' },
+    ]} />
+  </section>
+
+  <section id="services" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What can be done on-site?</h2>
+        <p>Larger repairs, unsafe work areas, or jobs that need a lift are referred to a shop.</p>
+      </div>
+      <ul class="cards" role="list">
+        {services.map(({title, detail}) => <li class="card"><h3>{title}</h3><p>{detail}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="on-site" class="section">
+    <div class="wrap interaction-layout">
+      <div class="section-head">
+        <p class="eyebrow">Before the visit</p>
+        <h2>Driveway or repair shop?</h2>
+        <p>A mobile visit starts with the job, the vehicle, and a safe place to work.</p>
+      </div>
+      <div class="visit-guide">
+        <article><h3>Good driveway jobs</h3><p>Start with a no-start diagnostic, a battery check, or certain routine maintenance jobs. A flat, accessible parking spot helps the mechanic determine whether the job can be done there.</p></article>
+        <article><h3>When a shop makes sense</h3><p>Work that needs a lift, a teardown, or a controlled workspace belongs at a shop. The mechanic explains that before a visit is scheduled.</p></article>
+        <article><h3>Where the demo travels</h3><p>The example estimate flow accepts sample Minneapolis and St. Paul ZIP codes and shows what an out-of-area visitor would see.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="estimate" class="section interaction">
+    <div class="wrap interaction-layout">
+      <div class="section-head">
+        <p class="eyebrow">Estimate request demo</p>
+        <h2>Tell us what’s going on.</h2>
+        <p>Try the same choices a driver would make before asking a mobile mechanic to come out.</p>
+      </div>
+      <div class="demo-panel">
+        <form id="sample-estimate">
+          <div class="fields">
+            <label><span id="sample-service-label">Service</span>
+              <select name="service" aria-labelledby="sample-service-label" required>
+                <option value="" disabled selected>Choose a service</option>
+                <option>No-start diagnostic</option><option>Battery check</option><option>Brake inspection</option><option>Routine maintenance</option>
+              </select>
+            </label>
+            <label><span id="sample-vehicle-label">Sample vehicle</span>
+              <select name="vehicle" aria-labelledby="sample-vehicle-label" required>
+                <option value="" disabled selected>Choose a vehicle</option>
+                <option>2018 sedan</option><option>2021 SUV</option><option>2016 pickup</option>
+              </select>
+            </label>
+          </div>
+          <label><span id="sample-zip-label">Sample ZIP code</span>
+            <select name="zip" aria-labelledby="sample-zip-label" required>
+              <option value="" disabled selected>Choose a ZIP</option>
+              <option value="55406">55406 · Minneapolis</option><option value="55104">55104 · St. Paul</option><option value="55901">55901 · Rochester</option>
+            </select>
+          </label>
+          <p class="note">Sample choices only. No details are sent or saved.</p>
+          <button class="button" type="submit" disabled>Preview estimate request</button>
+          <noscript><p class="note">Turn on JavaScript to try the sample. This page cannot send an estimate request.</p></noscript>
+        </form>
+        <output class="demo-result" id="estimate-result" form="sample-estimate" aria-live="polite"></output>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap interaction-layout">
+      <div class="section-head"><h2>Before you request a visit</h2></div>
+      <div class="questions">
+        <details><summary>What should I include in an estimate request?</summary><p>On a real site, share the vehicle year, make, model, ZIP code, and the symptom you noticed. This demo uses presets and asks for no contact information.</p></details>
+        <details><summary>Is a diagnostic visit the same as a repair?</summary><p>A diagnostic visit helps identify the problem. The mechanic explains the repair options and gives you an estimate for the work that follows.</p></details>
+        <details><summary>Will I get a price or appointment from this form?</summary><p>The result previews an inquiry. A real mechanic would confirm availability and pricing before scheduling.</p></details>
+      </div>
+    </div>
+  </section>
+</ExampleLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#sample-estimate');
+  const result = document.querySelector<HTMLOutputElement>('#estimate-result');
+  if (form && result) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      result.value = values.get('zip') === '55901'
+        ? 'Outside the sample service area. Try Minneapolis or St. Paul to preview a request.'
+        : `Sample request preview: ${values.get('service')} for a ${values.get('vehicle')} in ${values.get('zip')}. A real shop would confirm availability and give you an estimate. Nothing was sent.`;
+    });
+    form.addEventListener('change', () => { result.value = ''; });
+    form.querySelector('button')!.disabled = false;
+  }
+</script>

@@ -1,0 +1,113 @@
+---
+import ExampleLayout from '../../layouts/ExampleLayout.astro';
+import HeroScene from '../../components/examples/HeroScene.astro';
+
+const services = [
+  { title: 'Active leaks', detail: 'Find out how to reach someone when a leak needs attention right away.' },
+  { title: 'Drains and fixtures', detail: 'See what the service covers before you ask about a visit.' },
+  { title: 'Water heaters', detail: 'Ask about troubleshooting, replacement, and what details to have ready.' },
+];
+---
+<ExampleLayout name="Kettle Creek Plumbing" kind="plumbing" description="A fictional plumbing website with a service-area checker and a sample urgent call path.">
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="hero-copy">
+      <p class="eyebrow">Plumbing service · Twin Cities example</p>
+      <h1 id="headline">A leak can’t wait.</h1>
+      <p class="lead">Find help for leaks, drains, and water heaters. Check the service area and see what to expect when you call.</p>
+      <div class="actions">
+        <a class="button" href="#urgent">See the urgent call path</a>
+        <a class="button outline" href="#coverage">Check service coverage</a>
+      </div>
+    </div>
+    <HeroScene image="/examples/plumbing.webp" alt="Illustrative image of a plumber working on the pipes under a kitchen sink" label="KETTLE CREEK" scenes={[
+      { label: 'Urgent help', title: 'Preview the urgent call step', description: 'See where a homeowner would find a dispatch number and current availability.', href: '#urgent' },
+      { label: 'Services', title: 'Explore plumbing services', description: 'Find the right type of help for leaks, drains, fixtures, or water heaters.', href: '#services' },
+      { label: 'Coverage', title: 'Open the coverage checker', description: 'Choose a sample town to see whether it is inside the fictional service area.', href: '#coverage' },
+    ]} />
+  </section>
+
+  <section id="urgent" class="section">
+    <div class="wrap interaction-layout">
+      <div class="section-head"><p class="eyebrow">Urgent plumbing</p><h2>Know what to do next.</h2></div>
+      <div class="card dialog-wrap">
+        <p>A live site would put the dispatch number and current hours here, where a homeowner can find them quickly.</p>
+        <details>
+          <summary>Preview the call step</summary>
+          <p>On a real site, tapping the business number opens your phone dialer. This example has no number and won’t place a call.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Plumbing services</h2></div>
+      <ul class="cards" role="list">
+        {services.map(({title, detail}) => <li class="card"><h3>{title}</h3><p>{detail}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Before we come out</p>
+        <h2>What to expect on a service visit.</h2>
+      </div>
+      <ol class="visit-steps">
+        <li><h3>Tell us what you noticed</h3><p>Describe which fixture is affected, when it started, and whether the issue is still happening.</p></li>
+        <li><h3>Confirm the visit</h3><p>The plumbing team checks the address, the type of service, and which appointment times are available.</p></li>
+        <li><h3>Review the options</h3><p>After inspecting the issue, the plumber explains the options so you can decide what to do next.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="coverage" class="section interaction">
+    <div class="wrap interaction-layout">
+      <div class="section-head">
+        <p class="eyebrow">Service area demo</p>
+        <h2>Do we cover your town?</h2>
+        <p>Pick a sample town to see how a homeowner can find out before they call.</p>
+      </div>
+      <div class="demo-panel">
+        <form id="sample-coverage">
+          <label><span id="sample-town-label">Sample town</span>
+            <select name="town" aria-labelledby="sample-town-label" required>
+              <option value="" disabled selected>Choose a town</option>
+              <option>Minneapolis</option><option>Roseville</option><option>Woodbury</option><option>Duluth</option>
+            </select>
+          </label>
+          <button class="button" type="submit" disabled>Check sample coverage</button>
+          <noscript><p class="note">Turn on JavaScript to try the coverage checker.</p></noscript>
+        </form>
+        <output class="demo-result" id="coverage-result" form="sample-coverage" aria-live="polite"></output>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap interaction-layout">
+      <div class="section-head"><h2>Questions before you call</h2></div>
+      <div class="questions">
+        <details><summary>What counts as urgent?</summary><p>A leak that is still active or a problem affecting several fixtures is worth mentioning right away when you reach a real plumber. Tell them what you can see and where it is happening.</p></details>
+        <details><summary>Can I request a visit for a smaller job?</summary><p>A real site can direct homeowners with planned fixture work or a slow drain to a regular appointment request. This demo shows the urgent call path and service-area check.</p></details>
+        <details><summary>Does this example show actual availability?</summary><p>It uses a fictional service area and sample outcomes to show how a coverage checker can work. It does not schedule a visit.</p></details>
+      </div>
+    </div>
+  </section>
+</ExampleLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#sample-coverage');
+  const result = document.querySelector<HTMLOutputElement>('#coverage-result');
+  if (form && result) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const town = new FormData(form).get('town');
+      result.value = town === 'Duluth'
+        ? 'Duluth is outside this fictional service area.'
+        : `${town} is in the sample service area. A real site would show the dispatch number or offer a way to request a visit.`;
+    });
+    form.addEventListener('change', () => { result.value = ''; });
+    form.querySelector('button')!.disabled = false;
+  }
+</script>
