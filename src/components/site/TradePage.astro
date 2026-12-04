@@ -8,7 +8,7 @@ import FaqList from './FaqList.astro';
 import LinkCards from './LinkCards.astro';
 import AuditCta from './AuditCta.astro';
 import { pages } from '../../config/site';
-import { breadcrumbSchema, faqSchema } from '../../config/schema';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../config/schema';
 
 interface Props {
   path: string;
@@ -26,7 +26,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: p.name, path: p.path }];
 const site = Astro.site!;
 const faq = [...p.faq, { q: 'What does it cost?', a: 'The audit is free. Website prices are set after a short call about what you need. Content package prices are on the pricing page.' }];
 ---
-<SiteLayout title={p.title} description={p.description} schema={[breadcrumbSchema(site, crumbs), faqSchema(faq)]}>
+<SiteLayout title={p.title} description={p.description} schema={[serviceSchema(site, p.h1, p.description, p.path), breadcrumbSchema(site, crumbs), faqSchema(faq)]}>
   <PageHero kicker={`Who we help · ${p.name}`} title={p.h1} lead={p.lead} crumbs={crumbs} />
   <Section id="problems" kicker="01 · The job" title={p.problemsTitle} layout="split">
     <Checklist items={p.problems} />
@@ -34,6 +34,7 @@ const faq = [...p.faq, { q: 'What does it cost?', a: 'The audit is free. Website
   <Section id="services" kicker="02 · What we do" title="What we do for you" tone="paper">
     <LinkCards items={pages.filter((x) => x.group === 'service')} />
   </Section>
+  <slot name="example" />
   <Section id="questions" kicker="03 · Questions" title="Questions owners ask" layout="split">
     <FaqList items={faq} name={p.path.replaceAll('/', '')} />
   </Section>

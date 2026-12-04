@@ -5,7 +5,7 @@
 */
 import Icon from '../ui/Icon.astro';
 import Term from '../ui/Term.astro';
-import { terms } from '../../config/offer';
+import { terms, speedToLead } from '../../config/offer';
 
 const pieces = [
   { cls: 'm-nav', s: 0, dx: '-40%', dy: '0' },
@@ -23,15 +23,17 @@ const pieces = [
   <div class="container ch__grid">
     <div class="ch__copy">
       <p class="kicker">01 · Websites</p>
-      <h2 id="websites-h" data-split>Your trade. Your towns. <em class="key">One tap</em> to call.</h2>
-      <p class="lead" data-reveal>We build a website around the work you want more of and the places you do it. It loads fast on a phone and puts your number one tap away.</p>
+      <h2 id="websites-h" data-split>Make it easy to <em class="key">hire you.</em></h2>
+      <p class="lead" data-reveal>We build your site around the services you offer and the places you work. Customers can call for service, ask for a quote, or book an appointment, depending on how you work.</p>
       <ul class="ch__facts" role="list">
         <li data-reveal style="--d:.05s"><Term term={terms.delivery} /></li>
         <li data-reveal style="--d:.1s">{terms.approveFirst.value}</li>
         <li data-reveal style="--d:.15s"><Term term={terms.ownership} /></li>
         <li data-reveal style="--d:.2s"><Term term={terms.noRetainer} /></li>
+        <li data-reveal style="--d:.25s"><a href={speedToLead.href}>{speedToLead.name}</a> for new sites and rebuilds</li>
       </ul>
       <a class="ch__more" href="/website-design-minnesota/">How we build websites <Icon name="arrow" size={18} /></a>
+      <p><a href="/who-we-help/">Who we help</a></p>
     </div>
 
     <figure class="mock" data-scrub aria-label="Sample website for a fictional plumbing business, assembling piece by piece">
@@ -41,7 +43,7 @@ const pieces = [
           {pieces.map((p) => <div class:list={['mp', p.cls]} style={`--s:${p.s};--dx:${p.dx};--dy:${p.dy}`} />)}
         </div>
       </div>
-      <figcaption><span class="tag">Sample</span> A fictional business, in its own colors.</figcaption>
+      <figcaption><span class="tag">Sample</span> A fictional plumbing business. <a href="/examples/plumbing/">See the plumbing example</a>.</figcaption>
     </figure>
   </div>
 </section>

@@ -3,6 +3,7 @@
   Home: the trailer (approved cinematic spec, 2026-11-30). Title sequence and 3D hero, then four chapters joined by
   logo-slice wipes, the pinned how-it-works, and the finale with the free audit.
 */
+import { business } from '../config/site';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import ChapterWipe from '../components/home/ChapterWipe.astro';
@@ -21,8 +22,8 @@ const chapters = [
 ];
 ---
 <SiteLayout
-  title="Websites for Twin Cities Home-Service Businesses | Accelera"
-  description="Accelera builds websites, runs free website audits and makes short videos for plumbers, roofers, auto shops and contractors in the Twin Cities metro."
+  title="Websites for Twin Cities Service Businesses | Accelera"
+  description={business.description}
 >
   <HomeHero chapters={chapters} />
   <ChapterWipe n="01" title="Websites" />

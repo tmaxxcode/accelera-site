@@ -1,0 +1,40 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "accelera-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/TylerMaxwell/Desktop/Desktop - Tmax Macbook/accelera/site",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "home-mockups",
+      "url": "http://localhost:4400",
+      "port": 4400
+    },
+    {
+      "name": "accelera-site-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/TylerMaxwell/Desktop/Desktop - Tmax Macbook/accelera/site",
+        "run",
+        "preview",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "4322"
+      ],
+      "port": 4322
+    }
+  ]
+}

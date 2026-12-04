@@ -15,8 +15,8 @@ export interface Term {
 
 export const contact = {
   // Placeholder: 555-01xx numbers are reserved for fiction and cannot ring anyone.
-  phoneDisplay: { value: '(612) 555-0100', approved: true, note: 'Business number purchased (P3).' },
-  phoneHref: { value: 'tel:+16125550100', approved: true },
+  phoneDisplay: { value: '(763) 501-0211', approved: true, note: 'Business number purchased (P3).' },
+  phoneHref: { value: 'tel:+17635010211', approved: true },
   // Real inbox (2026-12-02): Name.com forwards hello@accelera.studio to Tyler's mailbox; replies go out through Brevo.
   email: { value: 'hello@accelera.studio', approved: true, note: 'Forwarding tested 2026-12-02; sending through Brevo set up, first send pending.' },
   privacyUrl: { value: '/privacy/', approved: true, note: 'Privacy page approved per L-3.' },
@@ -31,6 +31,13 @@ export const prices = {
 export const showSitePrice = false;
 export const audit = { value: 'Free website audit', approved: true };
 export const carousels = { value: 'Available on request', approved: true };
+const speedToLeadSectionId = 'speed-to-lead';
+export const speedToLead = {
+  name: 'Speed-to-Lead',
+  sectionId: speedToLeadSectionId,
+  href: `/website-design-minnesota/#${speedToLeadSectionId}`,
+  inquiryHref: `mailto:${contact.email.value}?subject=${encodeURIComponent('Speed-to-Lead inquiry')}&body=${encodeURIComponent('Business name:\nCurrent website (if any):\nWhere website requests go today:\n')}`,
+} as const;
 /*
   Monthly reel plans approved by Tyler on 2026-12-02. The website-bundle rate is computed here
   (contentBundleDiscount % off the reel plan only, never the website) so every page shows the same numbers.

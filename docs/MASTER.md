@@ -13,6 +13,12 @@ Last updated: 2026-11-13 13:40 CT by Agent ops
 | Al Capital | P6 | DONE | P6 Al Capital (Claude Code desktop) | 2026-11-15 22:05 CT | Run daily: invoke the al-capital agent ("start the day on Accelera") | — |
 | Skills library | P7 | DONE | P7 Skills | 2026-11-12 14:00 CT | — | — |
 | V Video | Motion Studio content package | WAITING ON TYLER | Claude Code desktop (Opus 5.5, video offer session) | 2026-11-16 21:04 CT | 3 spec videos ready to send (TJK, Sabastian & Sons, Erik Nelson); Steinkraus dropped. Next: Tyler gets a mailing address + sample hosting, then sends draft 5 | Mailing address, sample hosting |
+| Usage workflows | Local lead and video prep, templates and routing | BLOCKED | Codex usage setup | 2026-12-02 CT | Local workflows verified. Finish local Whisper setup and check OmniRoute from Terminal. | Shell network access and macOS LaunchAgents permissions |
+| Prospecting sales map | Visual lead-to-close workflow and skill routing | DONE | Codex | 2026-12-03 CT | Interactive map verified. Use the first-sale tracker for the 20-candidate plumbing research batch. | Outreach and pilot terms require existing approvals. |
+| Backlink acquisition | Two new live links from distinct publishers | IN PROGRESS | Codex | 2026-12-03 CT | Minimal Gallery received the submission. Daily watch checks public placements. | Directory receipt is unverified. Web Design Inspiration awaits its submission code. |
+| Desktop refresh Dec 3 | Publish the current project handoff locally | DONE | Codex | 2026-12-03 CT | Start at UPDATES-2026-12-03.md for Speed-to-Lead, sales and backlinks. | — |
+| Accelera intro reel | Plan a 15-second brand reel | DONE | Codex | 2026-12-04 CT | Record a scratch read and block the one-tap website demo when production starts. | None |
+| Accelera intro reel render | Produce the approved 15-second brand reel | IN PROGRESS | Codex | 2026-12-04 CT | Build, voice, mix and verify the 9:16 cut. | None |
 
 ## Waiting on Tyler
 | ID | Thread | Decision or action needed | Options | Status |
@@ -47,17 +53,19 @@ Last updated: 2026-11-13 13:40 CT by Agent ops
 | V-4 | V Video | May we make private spec videos from a real prospect's public logo and services (sent only to them, labeled sample, deleted on request)? | Yes / no | DECIDED 2026-11-16: Tyler allowed private spec videos: public logo and services only, sent only to that prospect, labeled sample, never posted, deleted on request |
 
 ## Current facts (single source; update when anything changes)
+- **Backlinks (2026-12-03 CT):** Daily watch active for two new publishers. Google Maps and GitHub are existing links. Minimal Gallery received the submission. Support Small Twin Cities receipt and Web Design Inspiration verification remain pending.
+- **Speed-to-Lead (live 2026-12-03 CT, 305fd36):** Website add-on for new builds and rebuilds, with request confirmation, routing to the client's team, and optional opt-in SMS per client setup. The site accepts inquiries at hello@accelera.studio. [Service page](https://accelera.studio/website-design-minnesota/#speed-to-lead)
 - **PRIORITY (founder direction, Tyler 2026-11-15 22:10 CT):** Main priority is getting the Accelera website built. Order (Tyler, 22:20 CT): finish the landing page first (thread L, P2), then the full website (B/C, P4). All calls are removed from every to-do list (founder task 5d3ba693 withdrawn; no call prep, scripts or call blocks). Sales prep stays parked until Tyler says otherwise.
 - **CRM deleted (Tyler 2026-11-18):** the accelera-crm app, its workspace at 127.0.0.1:8767 and the `accelera` MCP server no longer exist. Its company/website info (founder direction, website build log, 10 prospects, research, tasks, 2 HTML concepts) was exported to ~/Desktop/accelera; full backup ~/Desktop/accelera/04-HISTORY/archives/2026-11-18_crm-full-backup.zip. RULES.md, PLAN.md (note at top), AL.md and the al-capital agent were updated 2026-11-18 to work without it; the accelera-cloudcli jobs were retired (zip in ~/Desktop/accelera/04-HISTORY/archives).
 - **Brand colors (2026 brand kit, live 2026-12-01):** Ink #0B0B0F, Paper #F4F1EA, Signal orange #FF5A1F; Satoshi display / General Sans text. Never orange text on light backgrounds. Guide: 01-COMPANY/brand-kit/BRAND.md. (Replaces the 2026-11-15 navy #0A1929 + orange #FF6B00 palette.)
 - **Offer/prices (live site 2026-12-01):** three services: websites, free website audits, content packages. Answering service and booking product retired (e462824). Website price not approved and hidden on the site; $1,000 pilot proposed in FIRST-SALE-BOARD S01 (awaiting Tyler). Content packages shown: Launch Kit $995, Starter $397/mo, Growth $797/mo, Site + Launch Kit $2,247 (the bundle implies a site price; Tyler aware).
-- **Video offer prices (Tyler approved 2026-11-16 19:57 CT, V-1):** Launch Kit $995 one-time (intro/outro, lower third, 3 promo ads, 9:16 + 1:1 + GBP cut); Monthly Starter $397/mo (4 shorts); Monthly Growth $797/mo (8 shorts + 2 owner-clip edits); Website + Launch Kit bundle $2,247. 3-month minimum on monthly tiers; 2 revision rounds per video. Not approved yet: delivery-only, ad spend excluded, 50% Launch Kit deposit, turnaround, file ownership wording. Standalone $1,497 site price still open (see Offer/prices).
+- **Video offer (Tyler, 2026-12-02, LIVE on accelera.studio since 2026-12-02, commit 1fce216):** Monthly Starter 5 reels for $249, Monthly Growth 13 for $797, and Monthly Pro 20 for $999. An Accelera website build gives 20% off the selected content plan. The three-month minimum and two revision rounds were approved November 16. See the current package sheet for details.
 - **Guarantee/terms:** Not confirmed. "Approve before launch" documented. Ownership terms not confirmed.
 - **Domain:** accelera.studio (DNS at name.com, pointed at GitHub Pages).
 - **Business email:** Not set up. Options: Cloudflare Email Routing + Brevo free SMTP, or Zoho Mail free.
 - **Phone number:** Not purchased. Options: Telnyx, Twilio, VoIP.ms for local 612/651 (~$1–1.15/mo + usage).
 - **Cal.com link:** Not set up.
-- **GBP status:** Not created. Requires verified address decision, primary category Website designer.
+- **Google Business Profile (checked 2026-12-03 CT):** [Accelera’s public Maps listing](https://www.google.com/maps/place/Accelera/data=!4m7!3m6!1s0x52b3330e8924d185:0x3662000956cc8c0!8m2!3d44.9790722!4d-93.2672707!16s%2Fg%2F11zc0ggjrj) displays Minneapolis, MN 55401, the current category Software company, and a website link to accelera.studio.
 - **Live URLs:** https://accelera.studio (redesign live 2026-12-01). Old /after-hours-answering-service-minnesota/ and /lp/booking/ redirect to /website-design-minnesota/.
 - **Hosting:** GitHub Pages (repo tmaxxcode/accelera-site), deploys on every push to main via .github/workflows/deploy.yml.
 - **Analytics IDs:** GA4 to be created; Search Console + Bing Webmaster after launch.
@@ -92,6 +100,12 @@ Last updated: 2026-11-13 13:40 CT by Agent ops
 ## Artifacts index
 | Path or URL | Thread | What it is |
 |---|---|---|
+| 01-COMPANY/4-video-offer/accelera-15-second-reel-plan.md | Accelera intro reel | One-Tap Test concept, hook options, timed script, asset notes and production checks |
+| 00-START-HERE/UPDATES-2026-12-03.md | Desktop refresh Dec 3 | Current deployment, delivery pilot, sales map and backlink handoff |
+| 03-TOOLS/backlinks/BACKLINKS.md | Backlink acquisition | Verified baseline, listing queue and installed verification tools |
+| 01-COMPANY/8-lead-pipeline/accelera-prospecting-sales-map.html | Prospecting sales map | Interactive lead-to-close map and routing directory for 345 installed sales and GTM skills |
+| https://accelera.studio/website-design-minnesota/#speed-to-lead | Website services | Live Speed-to-Lead add-on and email inquiry |
+| 03-TOOLS/usage-workflows/README.md | Usage workflows | Commands for lead and video prep, OmniRoute batches, prompt templates and usage review |
 | /Users/TylerMaxwell/accelera-sync.md | — | Shared sync log (all agents) |
 | /Users/TylerMaxwell/.claude/plans/i-want-you-to-temporal-thacker.md | — | Source plan (this file copied from it) |
 | /Users/TylerMaxwell/Desktop/accelera/site/docs/PLAN.md | P0 | Working copy of the plan (consolidated) |
@@ -342,3 +356,39 @@ All earlier waiting tables are historical/parked; this does not waive protected 
 - Required before any launch recommendation: independent Claude Code review against both specs and performance, LCP, reduced motion, no-WebGL, keyboard, dropped-service and truth gates; fix and retest findings; confirm contact details; obtain Tyler's explicit launch approval. No merge or deployment authorized at present.
 
 - 2026-12-01 CT | Claude Code | Redesign LIVE on accelera.studio: main fast-forwarded to redesign/brand-2026 @ 63a28a9, Pages deploy succeeded. Tyler chose to launch as is (explicit, in chat): fictional (612) 555-0100 (already live before), PLACEHOLDER email tag, "YOUR PHONE VIDEO HERE" sample and $2,247 bundle price are public. Gates AL-22 (real number) and AL-23 (real inbox) still open. Pre-launch: flows 494/494, unit 11/11, Lighthouse mobile home 99/100, audit 94/100, content 100/100. Open review items: chapter wipe, metro map, headline/3D overlap, heading labels, interior heroes, double mobile CTA.
+
+- 2026-12-02 CT | V Video | Codex | Updated the monthly reel offer to 5/$249, 13/$797, and 20/$999, with 20% off the content plan when bundled with a website. Updated package drafts and local site source. | 01-COMPANY/4-video-offer/PACKAGES.md, site/src/config/offer.ts
+
+- 2026-12-02 CT | Usage workflows | Codex | Verified existing Sol low and Standard configuration and 12 site unit tests. Added lead triage, FFmpeg review tools, OmniRoute batch client and prompt templates. Triaged 55 existing CSV rows and verified local review outputs. Whisper download, live OmniRoute call and login registration remain pending. | 03-TOOLS/usage-workflows/, 01-COMPANY/8-lead-pipeline/lead-triage-2026-12-02.csv
+
+- 2026-12-02 CT | Prospecting framework | Codex | Created a research-backed, manual first-sale playbook for the existing Twin Cities plumbing pilot. Checked source links, tracker counts, 13 installed skill paths and the flowchart structure. Next: verify up to 20 plumbing prospects and route a shortlist through Al before contact. | 01-COMPANY/8-lead-pipeline/PROSPECTING-AND-SALES-FRAMEWORK.md
+
+- 2026-12-02 CT | Prospecting framework | Codex | Tyler selected storyboard-first with advance renders for best-fit prospects. Wrote and independently reviewed the collector, audit, Reel Studio, sales scripts and Al routing design. Next: confirm the design and plan the first implementation slice. | 01-COMPANY/8-lead-pipeline/SOCIAL-AUDIT-AND-SPEC-REEL-DESIGN.md
+
+- 2026-12-02 CT | Prospecting framework | Codex | Recorded Tyler’s main Hermes agent name as Chief of Staff in the social audit and sample reel design, Al operating manual, and current facts.
+
+- 2026-12-02 CT | Desktop workspace refresh | Codex | Updated the start page, Dec 1–2 handoff, first-sale board and generated context. Saved and verified the 345-skill inventory. Chief of Staff is the main Hermes entry point. Collector and private reel implementation await design approval. | 00-START-HERE/UPDATES-2026-12-01-to-02.md
+
+- 2026-12-03 CT | Usage workflows | Codex | Added current script usage rules and prioritized proposals in the workflow guide. Updated Claude startup to skip model probes by default and documented the summarizer’s Codex fallback. Checked local links and command flags. | 03-TOOLS/usage-workflows/README.md, CLAUDE.md
+
+- 2026-12-03 CT | Website services | Codex | Tyler selected Speed-to-Lead for new websites and company rebuilds. Wrote and independently reviewed the intake, staffed-response, cutover and rollback design. Next: design approval and a staged test with fictional submissions. | 02-WEBSITE/specs/2026-12-03-speed-to-lead.md
+
+- 2026-12-03 CT | Website services | Codex | Built the approved fictional Speed-to-Lead pilot. Nine in-process HTTP and SQLite tests passed, including legacy-to-replacement cutover, rollback, preserved queues, and retry after restart. Browser verification awaits local launch outside the restricted session. | 02-WEBSITE/private-demos/speed-to-lead/README.md
+
+- 2026-12-03 CT | Website services | Codex | Added Speed-to-Lead as a new-build and rebuild add-on in website design, with links from home and pricing and a dedicated inquiry email. Built 20 pages, passed 12 units and verified the generated anchor, CTA, and copy. Chrome could not start in the session. Local changes await release approval. | site/src/config/offer.ts, site/src/pages/website-design-minnesota.astro
+
+- 2026-12-03 CT | Website services | Codex | Published Speed-to-Lead on main (305fd36). GitHub Pages build and deploy passed. Verified the public service section, homepage and pricing links, and email inquiry target. | [Service page](https://accelera.studio/website-design-minnesota/#speed-to-lead), [Deployment](https://github.com/tmaxxcode/accelera-site/actions/runs/47160962790)
+
+- 2026-12-03 CT | Prospecting sales map | Codex | Created the interactive eight-stage map and routed all 345 inventory entries. Verified all stage links, offer paths and inventory coverage. Chief of Staff can use the map with the existing first-sale tracker for the 20-candidate plumbing research batch. | 01-COMPANY/8-lead-pipeline/accelera-prospecting-sales-map.html
+
+- 2026-12-03 CT | Backlink acquisition | Codex | Verified existing public links from Google Maps and GitHub. Installed parse5 and tldts and tested href, source-domain, duplicate and robots handling. Prepared the free Support Small Twin Cities listing pending acceptance of its terms. Found a second free route at Minnesota Express. Started a daily watch for two new verified publishers. | 03-TOOLS/backlinks/BACKLINKS.md
+
+- 2026-12-03 CT | Backlink acquisition | Codex | Tyler approved Support Small Twin Cities listing terms. Submitted once, processing receipt remains unverified. Minimal Gallery confirmed receipt for editorial review. Web Design Inspiration reached email verification. Verified Minnesota Express has no applicable category. | 03-TOOLS/backlinks/BACKLINKS.md
+
+- 2026-12-03 CT | Desktop refresh Dec 3 | Codex | Consolidated Speed-to-Lead, the delivery pilot, sales map and backlink watch in the latest Desktop handoff. Matched all four changed website files to GitHub main 305fd36 and confirmed the Pages build and deploy succeeded. Updated the start page, offer, first-sale board and generated context. | 00-START-HERE/UPDATES-2026-12-03.md
+
+- 2026-12-03 CT | Codex | Home hero scroll walkthrough implemented locally in HomeHero.astro and HeroScene.tsx. The three existing layers come forward one at a time and the last stays visible into the Websites transition. Palette retained. Production build, 12 unit tests, desktop and emulated mobile Chrome WebGL and scroll reversal, and reduced-motion still passed. No deployment.
+
+- 2026-12-03 CT | Maps prospecting | Codex | Built the local gosom scraper and verified a one-query St. Paul run exported one listing with a blank Maps website field. Next: verify the business independently using the prospecting pilot. | 03-TOOLS/usage-workflows/maps-no-website.py
+
+- 2026-12-04 CT | Accelera intro reel | Codex | DONE | Wrote the 15-second One-Tap Test plan and checked the four scene windows, narration, brand assets and audit offer. Next production step is a scratch read and an opening demo animatic. | 01-COMPANY/4-video-offer/accelera-15-second-reel-plan.md

@@ -10,7 +10,7 @@ import FaqList from '../components/site/FaqList.astro';
 import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import Icon from '../components/ui/Icon.astro';
-import { prices, terms } from '../config/offer';
+import { prices, terms, speedToLead } from '../config/offer';
 import PackageGrid from '../components/site/PackageGrid.astro';
 import { breadcrumbSchema, faqSchema } from '../config/schema';
 
@@ -35,6 +35,7 @@ const faq = [
     <div class="prose">
       <p>A website's price depends on how many pages and features you need. Tyler gives you one flat price after a 15-minute call, before any work starts. No monthly retainer for search rankings.</p>
       <p>The audit is free, and you can start there.</p>
+      <p>Want help routing new inquiries? Ask to add <a href={speedToLead.href}>{speedToLead.name}</a> to your website or rebuild quote.</p>
     </div>
   </Section>
   <Section id="payment" kicker="Payment" title="How payment works" layout="split">

@@ -31,10 +31,10 @@ const here = Astro.url.pathname;
 const jsonld = [...(here === '/' ? [orgSchema(site)] : []), ...schema];
 const groups = [
   { label: 'Services', items: pages.filter((p) => p.group === 'service') },
-  { label: 'Who we help', items: pages.filter((p) => p.group === 'trade') },
+  { label: 'Who we help', items: pages.filter((p) => p.path === '/who-we-help/' || p.group === 'trade') },
   { label: 'Company', items: pages.filter((p) => p.group === 'company') },
 ];
-const menuLinks = [...pages.filter((p) => p.group === 'service'), ...pages.filter((p) => ['/pricing/', '/how-it-works/', '/about/', '/contact/'].includes(p.path))];
+const menuLinks = [...pages.filter((p) => p.group === 'service'), ...pages.filter((p) => ['/who-we-help/', '/pricing/', '/how-it-works/', '/about/', '/contact/'].includes(p.path))];
 const active = (path: string) => (path === '/' ? here === '/' : here.startsWith(path));
 const svg = (raw: string) => raw.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const auditPath = '/free-website-audit/';
@@ -65,7 +65,7 @@ const auditPath = '/free-website-audit/';
               nav.map((item) =>
                 item.children ? (
                   <li class="hdr__group">
-                    <a href={item.path} aria-current={item.children.some((c) => active(c.path)) ? 'true' : undefined}>
+                    <a href={item.path} aria-current={(active(item.path) || item.children.some((c) => active(c.path))) ? 'true' : undefined}>
                       {item.label} <Icon name="chevron" size={14} />
                     </a>
                     <ul class="hdr__drop" role="list">
@@ -124,7 +124,7 @@ const auditPath = '/free-website-audit/';
           }
         </ol>
         <p class="menu__trades">
-          Who we help:{' '}
+          Trade examples{' · '}
           {pages.filter((p) => p.group === 'trade').map((p, i, a) => (
             <>
               <a href={p.path}>{p.title}</a>
@@ -147,7 +147,7 @@ const auditPath = '/free-website-audit/';
       <div class="container foot__grid">
         <div class="foot__brand">
           <p class="foot__tag">Websites · Audits · Content</p>
-          <p class="foot__area">For home-service businesses in {serviceArea.slice(0, -1).join(', ')} and {serviceArea.at(-1)} counties. Twin Cities only.</p>
+          <p class="foot__area">For service businesses in {serviceArea.slice(0, -1).join(', ')} and {serviceArea.at(-1)} counties. Twin Cities only.</p>
           <p class="foot__contact">
             <a href={contact.phoneHref.value} data-track="call_click" data-track-label="footer"><Term term={contact.phoneDisplay} nowrap /></a>
             <a href={`mailto:${contact.email.value}`}><Term term={contact.email} nowrap /></a>
