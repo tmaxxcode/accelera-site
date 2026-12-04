@@ -329,3 +329,48 @@ details p { margin-top: .65rem; }
   .story[data-motion] { min-height: 0; }
   .story[data-motion] .story-stage { position: relative; }
 }
+
+.mechanic .engine-bay {
+  position: absolute;
+  inset: -1% 5% 4%;
+  overflow: hidden;
+  border-radius: .45rem;
+  opacity: var(--engine-focus, 0);
+  transform: scale(calc(.94 + var(--engine-focus, 0) * .16));
+  transform-origin: 58% 52%;
+  transition: opacity .14s linear, transform .22s ease-out;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 52% 52%, #000 49%, #000a 69%, transparent 94%);
+}
+.mechanic .engine-bay img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 54%;
+}
+.mechanic .product-frame {
+  opacity: calc(1 - var(--engine-focus, 0));
+  scale: calc(1 + var(--engine-focus, 0) * .54);
+  transform-origin: 69% 54%;
+  transition: opacity .15s linear, scale .22s ease-out;
+}
+@media (max-width: 51.99rem) {
+  .mechanic .engine-bay { inset: 0 -2% 4%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mechanic .engine-bay, .mechanic .product-frame {
+    transform: none;
+    scale: none;
+    transition: none;
+  }
+}
+.mechanic .engine-bay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #10191f 0%, #10191fe8 12%, #10191f22 34%, transparent 54%);
+}
+@media (max-width: 51.99rem) {
+  .mechanic .engine-bay::after { background: linear-gradient(to bottom, #10191f99, transparent 26%); }
+}
