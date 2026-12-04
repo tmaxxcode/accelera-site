@@ -11,7 +11,7 @@ body { margin: 0; background: var(--background); color: var(--text); font: 400 1
   --accent-text: #142018;
   --dark: #0b1319;
   --dark-text: #edf1e6;
-  --display: "Panchang", system-ui, sans-serif;
+  --display: "Satoshi", system-ui, sans-serif;
   --corner: .25rem;
 }
 .plumbing {
@@ -163,7 +163,7 @@ details p { margin-top: .65rem; }
 .story-inner :is(a, button) { pointer-events: auto; }
 .story-copy { display: grid; gap: .75rem; justify-items: start; }
 .mechanic .story-copy { justify-items: center; text-align: center; }
-.mechanic .story-copy h1 { font-size: clamp(2.6rem, 5.8vw, 5.8rem); }
+.mechanic .story-copy h1 { font-size: clamp(2.8rem, 6.2vw, 6.15rem); font-weight: 700; letter-spacing: -.025em; }
 .plumbing .story-copy { max-width: min(46%, 35rem); }
 .plumbing .story-copy h1 { font-size: clamp(3.45rem, 7.8vw, 7.7rem); max-width: 7ch; }
 .story-copy .lead { font-size: 1rem; color: var(--muted); }
@@ -171,8 +171,7 @@ details p { margin-top: .65rem; }
 .story-copy .button span { font-size: 1.18em; }
 .model-stage { position: absolute; inset: 25% 8% 10%; }
 .plumbing .model-stage { inset: 4% 1% 6% 42%; }
-.model-field, .webgl { position: absolute; inset: 0; }
-.webgl canvas { display: block; width: 100%; height: 100%; }
+.model-field, .product-frame { position: absolute; inset: 0; }
 .model-field { pointer-events: none; }
 .mechanic .model-field {
   inset: -11% -12% -4%;
@@ -190,16 +189,71 @@ details p { margin-top: .65rem; }
   mask-image: radial-gradient(ellipse at center, #000 17%, transparent 74%);
   transform: translateY(calc(var(--progress,0) * 22px));
 }
-.fallback-photo {
-  position: absolute;
-  inset: 10% 16% 10%;
-  width: 68%;
-  height: 80%;
-  object-fit: cover;
-  border-radius: var(--corner);
+.product-frame {
+  --view-x: 0%;
+  --view-y: 0%;
+  --view-scale: 1;
+  --view-turn: 0deg;
+  display: grid;
+  place-items: center;
+  perspective: 820px;
+  isolation: isolate;
+  pointer-events: none;
 }
-.plumbing .fallback-photo { border-radius: 48% 48% var(--corner) var(--corner) / 30% 30% var(--corner) var(--corner); }
-.model-stage[data-webgl] .fallback-photo { opacity: 0; }
+.product-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+  transform:
+    translate(var(--view-x), calc(var(--view-y) + var(--progress,0) * -16px))
+    rotateY(calc(var(--view-turn) + var(--pointer-x,0) * 13deg))
+    rotateX(calc(var(--pointer-y,0) * -9deg))
+    scale(var(--view-scale));
+  transition: transform .46s cubic-bezier(.2,.7,.2,1);
+}
+.product-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.plumbing .product-art { width: auto; max-width: 100%; aspect-ratio: 4 / 5; }
+.pipe-detail { position: absolute; inset: 0; opacity: 0; clip-path: inset(69.5% 0 0); }
+.plumbing [data-view="1"] .product-image:not(.pipe-detail) { clip-path: inset(0 0 30.5%); }
+.plumbing [data-view="1"] .pipe-detail { opacity: 1; transform: translate(7%, 7%); }
+.product-shadow {
+  position: absolute;
+  z-index: 0;
+  inset: 66% 14% 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #02080ba8, transparent 66%);
+  transform: translateX(var(--view-x)) scale(var(--view-scale));
+  transition: transform .46s cubic-bezier(.2,.7,.2,1);
+}
+.mechanic .product-frame { inset: 7% 1% 2%; --view-scale: .96; }
+.mechanic [data-view="1"] .product-frame {
+  --view-x: -4%;
+  --view-scale: 1.13;
+  --view-turn: -10deg;
+}
+.mechanic [data-view="2"] .product-frame {
+  --view-x: 5%;
+  --view-scale: .91;
+  --view-turn: 9deg;
+}
+.plumbing .product-frame { inset: 4% 6% 4% 4%; }
+.plumbing .product-shadow { background: radial-gradient(ellipse,#12275645, transparent 66%); }
+.plumbing [data-view="1"] .product-frame {
+  --view-y: 4%;
+  --view-scale: 1.12;
+  --view-turn: 11deg;
+}
+.plumbing [data-view="2"] .product-frame {
+  --view-x: 6%;
+  --view-scale: .92;
+  --view-turn: -8deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-art, .product-shadow, .model-field { transform: none; transition: none; }
+}
 .story-controls { margin-top: 1rem; pointer-events: auto; }
 .story-controls[hidden] { display: none; }
 .mechanic .story-controls { align-self: center; width: min(100%, 42rem); }
@@ -261,7 +315,6 @@ details p { margin-top: .65rem; }
   .mechanic .story-copy { justify-items: start; text-align: left; }
   .story-copy h1 { line-height: 1.03; }
   .model-stage, .plumbing .model-stage { inset: 34% 4% 23%; }
-  .fallback-photo { inset: 6% 10%; width: 80%; height: 88%; }
 }
 @media (max-width: 25rem) {
   .story-options button span { display: none; }

@@ -5,18 +5,23 @@ interface Props {
   kicker: string;
   headline: string;
   lead: string;
-  image: string;
+  artwork: string;
   alt: string;
   scenes: Scene[];
 }
-const { kind, kicker, headline, lead, image, alt, scenes } = Astro.props;
+const { kind, kicker, headline, lead, artwork, alt, scenes } = Astro.props;
 ---
 <example-story class="story" data-kind={kind}>
   <section class="story-stage" data-stage aria-labelledby="headline">
     <div class="model-stage" data-model-stage>
       <div class="model-field" aria-hidden="true"></div>
-      <img class="fallback-photo" src={image} alt={alt} width="1050" height="700" fetchpriority="high" />
-      <div class="webgl" data-model aria-hidden="true"></div>
+      <div class="product-frame">
+        <span class="product-shadow" aria-hidden="true"></span>
+        <div class="product-art">
+          <img class="product-image" src={artwork} alt={alt} fetchpriority="high" />
+          {kind === 'plumbing' && <img class="product-image pipe-detail" src={artwork} alt="" aria-hidden="true" />}
+        </div>
+      </div>
     </div>
     <div class="wrap story-inner">
       <div class="story-copy">
@@ -56,12 +61,11 @@ const { kind, kicker, headline, lead, image, alt, scenes } = Astro.props;
       if (this.cleanup) return;
       const stage = this.querySelector<HTMLElement>('[data-stage]');
       const field = this.querySelector<HTMLElement>('[data-model-stage]');
-      const host = this.querySelector<HTMLElement>('[data-model]');
       const controls = this.querySelector<HTMLElement>('[data-controls]');
       const title = controls?.querySelector<HTMLElement>('.scene-title');
       const description = controls?.querySelector<HTMLElement>('.scene-description');
       const action = controls?.querySelector<HTMLAnchorElement>('[data-action]');
-      if (!stage || !field || !host || !controls || !title || !description || !action) return;
+      if (!stage || !field || !controls || !title || !description || !action) return;
       const choices = [...controls.querySelectorAll<HTMLButtonElement>('button')];
       controls.hidden = false;
       const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -72,8 +76,6 @@ const { kind, kicker, headline, lead, image, alt, scenes } = Astro.props;
       let current = -1;
       let lastScrollScene = -1;
       let previousProgress = -1;
-      let disposeModel: (() => void) | undefined;
-      let loading = false;
 
       const choose = (index: number) => {
         if (current === index) return;
@@ -123,30 +125,8 @@ const { kind, kicker, headline, lead, image, alt, scenes } = Astro.props;
         stage.style.removeProperty('--pointer-y');
       }, { signal });
 
-      const near = new IntersectionObserver(async ([entry]) => {
-        if (!entry.isIntersecting || !motion.matches || disposeModel || loading) return;
-        loading = true;
-        try {
-          const { mountExampleObject } = await import('../../scripts/example-object');
-          if (this.isConnected && motion.matches) {
-            disposeModel = mountExampleObject(host, this.dataset.kind ?? '', stage);
-            field.dataset.webgl = 'true';
-          }
-        } catch {
-          // Keep the original service photograph and general navigation when WebGL is unavailable.
-        } finally {
-          loading = false;
-        }
-      }, { rootMargin: '120px' });
       const sync = () => {
         this.toggleAttribute('data-motion', motion.matches);
-        if (motion.matches) near.observe(field);
-        else {
-          near.unobserve(field);
-          disposeModel?.();
-          disposeModel = undefined;
-          delete field.dataset.webgl;
-        }
         queue();
       };
       addEventListener('scroll', queue, { passive: true, signal });
@@ -156,8 +136,6 @@ const { kind, kicker, headline, lead, image, alt, scenes } = Astro.props;
       sync();
       this.cleanup = () => {
         listeners.abort();
-        near.disconnect();
-        disposeModel?.();
         cancelAnimationFrame(frame);
         this.cleanup = undefined;
       };
