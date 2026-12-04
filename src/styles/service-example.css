@@ -124,3 +124,17 @@ details p { margin-top: .65rem; }
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .example-entered {
+    animation: example-rise .6s cubic-bezier(.2,.65,.3,1) both;
+  }
+  .mechanic .example-entered { animation-name: mechanic-reveal; }
+  .cards li:nth-child(2), .visit-steps li:nth-child(2), .visit-guide article:nth-child(2) { animation-delay: .08s; }
+  .cards li:nth-child(3), .visit-steps li:nth-child(3), .visit-guide article:nth-child(3) { animation-delay: .16s; }
+  @keyframes example-rise { from { opacity: .55; transform: translateY(1.25rem); } }
+  @keyframes mechanic-reveal {
+    from { opacity: .55; transform: translateY(.9rem); clip-path: inset(0 12% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}

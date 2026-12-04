@@ -6,21 +6,24 @@ interface Scene {
   href: string;
 }
 interface Props {
+  kind: 'mechanic' | 'plumbing';
   image: string;
   alt: string;
   label: string;
   scenes: Scene[];
 }
-const { image, alt, label, scenes } = Astro.props;
+const { kind, image, alt, label, scenes } = Astro.props;
 ---
-<example-hero-scene class="scene">
+<example-hero-scene class="scene" data-kind={kind}>
   <div class="stage" data-stage data-view="0">
     <div class="rig">
       <span class="backdrop" aria-hidden="true"></span>
       <img class="scene-photo" src={image} alt={alt} width="1050" height="700" fetchpriority="high" />
       <span class="frame" aria-hidden="true"></span>
+      <span class="horizon" aria-hidden="true"></span>
       <span class="stamp" aria-hidden="true">{label}</span>
     </div>
+    <div class="model" data-model aria-hidden="true"></div>
     <a class="callout" href={scenes[0].href} data-callout>
       <span data-scene-title>{scenes[0].title}</span>
       <span aria-hidden="true">↘</span>
@@ -45,6 +48,11 @@ const { image, alt, label, scenes } = Astro.props;
 
 <script>
   class ExampleHeroScene extends HTMLElement {
+    private dispose?: () => void;
+
+    disconnectedCallback() {
+      this.dispose?.();
+    }
     connectedCallback() {
       if (this.dataset.ready) return;
       const stage = this.querySelector<HTMLElement>('[data-stage]');
@@ -67,9 +75,62 @@ const { image, alt, label, scenes } = Astro.props;
         });
       });
 
-      const motion = matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine)');
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      const finePointer = matchMedia('(pointer: fine)');
+      const host = this.querySelector<HTMLElement>('[data-model]');
+      let disposeModel: (() => void) | undefined;
+      let loading = false;
+      let scrollFrame = 0;
+      let scrollProgress = -1;
+      const update = () => {
+        scrollFrame = 0;
+        const bounds = stage.getBoundingClientRect();
+        const progress = motion.matches ? Math.min(1, Math.max(0, (innerHeight * .52 - bounds.top) / Math.max(1, bounds.height + innerHeight * .45))) : 0;
+        if (Math.abs(progress - scrollProgress) < .003) return;
+        scrollProgress = progress;
+        stage.dataset.progress = progress.toFixed(3);
+        stage.style.setProperty('--scroll-y', `${progress * -52}px`);
+        stage.style.setProperty('--scroll-angle', `${progress * 14}deg`);
+        stage.style.setProperty('--scroll-scale', String(1 + progress * .09));
+      };
+      const queue = () => {
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(update);
+      };
+      const lazyModel = new IntersectionObserver(async ([entry]) => {
+        if (!entry.isIntersecting || !motion.matches || !host || loading || disposeModel) return;
+        loading = true;
+        try {
+          const { mountExampleObject } = await import('../../scripts/example-object');
+          if (motion.matches && this.isConnected) disposeModel = mountExampleObject(host, this.dataset.kind ?? '', stage);
+        } catch {
+          // The layered photo and scene controls work without WebGL.
+        } finally {
+          loading = false;
+        }
+      }, { rootMargin: '80px' });
+      const syncMotion = () => {
+        if (motion.matches) lazyModel.observe(stage);
+        else {
+          lazyModel.unobserve(stage);
+          disposeModel?.();
+          disposeModel = undefined;
+        }
+        queue();
+      };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue, { passive: true });
+      motion.addEventListener('change', syncMotion);
+      syncMotion();
+      this.dispose = () => {
+        lazyModel.disconnect();
+        disposeModel?.();
+        cancelAnimationFrame(scrollFrame);
+        removeEventListener('scroll', queue);
+        removeEventListener('resize', queue);
+        motion.removeEventListener('change', syncMotion);
+      };
       stage.addEventListener('pointermove', (event) => {
-        if (!motion.matches) return;
+        if (!motion.matches || !finePointer.matches) return;
         const bounds = stage.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width - .5;
         const y = (event.clientY - bounds.top) / bounds.height - .5;
@@ -104,7 +165,7 @@ const { image, alt, label, scenes } = Astro.props;
     position: relative;
     height: 100%;
     transform-style: preserve-3d;
-    transform: rotateX(calc(5deg + var(--tilt-x, 0deg))) rotateY(calc(var(--angle) + var(--tilt-y, 0deg)));
+    transform: translateY(var(--scroll-y, 0px)) rotateX(calc(5deg + var(--tilt-x, 0deg))) rotateY(calc(var(--angle) + var(--tilt-y, 0deg) + var(--scroll-angle, 0deg)));
     transition: transform .24s ease-out;
   }
   .backdrop, .frame, .scene-photo { position: absolute; inset: 0; border-radius: var(--corner); }
@@ -119,7 +180,7 @@ const { image, alt, label, scenes } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: translate3d(var(--shift), 0, var(--depth));
+    transform: translate3d(var(--shift), 0, var(--depth)) scale(var(--scroll-scale, 1));
     transition: transform .35s ease-out;
   }
   .frame {
@@ -141,7 +202,25 @@ const { image, alt, label, scenes } = Astro.props;
     letter-spacing: .06em;
     transform: translateZ(80px);
   }
+  .horizon {
+    position: absolute;
+    inset: auto 4% 9% 4%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transform: translateZ(60px);
+    pointer-events: none;
+  }
+  .model {
+    position: absolute;
+    z-index: 1;
+    inset: auto -3% 0 auto;
+    width: 49%;
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .model :global(canvas) { display: block; width: 100%; height: 100%; }
   .callout {
+    z-index: 2;
     position: absolute;
     left: 0;
     bottom: 4%;
@@ -174,6 +253,11 @@ const { image, alt, label, scenes } = Astro.props;
     cursor: pointer;
   }
   .scenes button[aria-pressed="true"] { background: var(--dark); color: var(--dark-text); border-color: var(--dark); }
+  :global(.plumbing) .model { inset: auto -1% -1% auto; width: 54%; }
+  :global(.plumbing) .rig {
+    transform: translateY(var(--scroll-y, 0px)) rotateX(calc(-3deg + var(--tilt-x, 0deg)))
+      rotateY(calc(var(--angle) + var(--tilt-y, 0deg) - var(--scroll-angle, 0deg)));
+  }
   :global(.plumbing) .backdrop {
     background: repeating-radial-gradient(ellipse at 65% 45%, #314f40 0 1px, var(--dark) 2px 25px);
     border-radius: 50% 48% 17% 28%;
@@ -181,6 +265,6 @@ const { image, alt, label, scenes } = Astro.props;
   :global(.plumbing) .scene-photo { border-radius: 48% 48% 1rem 1rem / 35% 35% 1rem 1rem; }
   :global(.plumbing) .frame { inset: -5% 13% 8% -1%; border-radius: 47% 48% 1rem 1rem; border-color: #d9bf83; }
   @media (prefers-reduced-motion: reduce) {
-    .rig, .scene-photo, .backdrop, .frame, .stamp { transform: none; transition: none; }
+    .rig, :global(.plumbing) .rig, .scene-photo, .backdrop, .frame, .stamp, .horizon { transform: none; transition: none; }
   }
 </style>
