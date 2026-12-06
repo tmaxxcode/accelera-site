@@ -32,6 +32,7 @@ export const pages: PageEntry[] = [
     group: 'service',
   },
   { path: '/who-we-help/', title: 'Who we help', summary: 'Website examples and trade guides for Twin Cities service businesses.', group: 'main' },
+  { path: '/examples/speed-to-lead/', title: 'Speed-to-Lead demo', summary: 'Try a sample inquiry and see the customer confirmation and team routing.', group: 'main' },
   { path: '/plumbers/', title: 'Plumbers', summary: 'Websites for Twin Cities plumbers: drains, water heaters, leaks and the towns you cover.', group: 'trade' },
   { path: '/roofers/', title: 'Roofers', summary: 'Websites for Twin Cities roofers: storm damage, inspections, ice dams and new roofs.', group: 'trade' },
   { path: '/auto-repair/', title: 'Auto repair', summary: 'Websites for Twin Cities auto repair shops: the repairs you do and how to book them.', group: 'trade' },

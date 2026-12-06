@@ -29,7 +29,7 @@ const paths = [
 ---
 <SiteLayout
   title="Who We Help | Twin Cities Service Businesses | Accelera"
-  description="Accelera builds websites for Twin Cities service businesses that take appointments, respond to quote requests or get hired by phone."
+  description="Explore Accelera’s website demos for Twin Cities service businesses. Try an estimate request, see a plumbing blueprint, and test how inquiries reach your team."
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
   <PageHero
@@ -51,23 +51,33 @@ const paths = [
     </ul>
   </Section>
 
-  <Section id="examples" title="Try the example websites">
-    <div class="prose">
-      <ul class="paths" role="list">
-        <li>
-          <img src="/examples/mobile-mechanic.webp" alt="" width="1050" height="700" loading="lazy" />
-          <h3>Driveway Mobile Mechanic</h3>
-          <p>See which jobs can happen on-site and try an estimate request with a sample vehicle and ZIP code.</p>
-          <a href="/examples/mobile-mechanic/">Try the mechanic demo</a>
-        </li>
-        <li>
-          <img src="/examples/plumbing.webp" alt="" width="1050" height="700" loading="lazy" />
-          <h3>Kettle Creek Plumbing</h3>
-          <p>See how a homeowner finds urgent help and checks whether their town is covered.</p>
-          <a href="/examples/plumbing/">Try the plumbing demo</a>
-        </li>
-      </ul>
-      <p>Both examples are fictional. The demo actions send no data and place no calls.</p>
+  <Section id="examples" title="Try the website demos" intro="Try the steps a customer would take to check coverage, request an estimate, or get help. The businesses are fictional, and the demos submit no requests or calls.">
+    <ul class="paths demo-cards" role="list">
+      <li>
+        <img src="/examples/mobile-mechanic.webp" alt="" width="1050" height="700" loading="lazy" decoding="async" />
+        <h3>Driveway Mobile Mechanic</h3>
+        <p>Choose a service and see what an estimate request looks like with a sample vehicle and ZIP code.</p>
+        <a href="/examples/mobile-mechanic/">Try the mechanic demo</a>
+      </li>
+      <li>
+        <img src="/examples/plumbing.webp" alt="" width="1050" height="700" loading="lazy" decoding="async" />
+        <h3>Kettle Creek Plumbing</h3>
+        <p>Find the next step during a leak and check whether the fictional plumber covers a sample town.</p>
+        <a href="/examples/plumbing/">Try the Kettle Creek demo</a>
+      </li>
+      <li>
+        <img src="/examples/cedar-line-plumbing.webp" alt="Blueprint of a house with its plumbing drawn in gold" width="640" height="426" loading="lazy" decoding="async" />
+        <h3>Cedar Line Plumbing</h3>
+        <p>Explore an illustrated shutoff valve and see what a homeowner would need to share when requesting service.</p>
+        <a href="/examples/cedar-line-plumbing/">Try the Cedar Line demo</a>
+      </li>
+    </ul>
+    <div class="routing-demo">
+      <div>
+        <h3>Speed-to-Lead</h3>
+        <p>See what happens after a customer hits send. Try a sample request, read the confirmation, and see which inbox gets it.</p>
+      </div>
+      <a class="btn btn--ghost" href="/examples/speed-to-lead/">Try the Speed-to-Lead demo</a>
     </div>
   </Section>
 
@@ -100,6 +110,8 @@ const paths = [
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
     border-radius: var(--r-lg);
   }
   .paths h3 {
@@ -109,4 +121,28 @@ const paths = [
     color: var(--fg-2);
     font-size: var(--fs-small);
   }
+  .demo-cards li {
+    grid-template-rows: auto auto 1fr auto;
+    align-content: stretch;
+  }
+  .demo-cards a {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+  .routing-demo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-4);
+    margin-top: var(--s-4);
+    padding: var(--s-5);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .routing-demo h3 { font-size: var(--fs-h4); }
+  .routing-demo p { max-width: 58ch; margin-top: var(--s-2); }
 </style>

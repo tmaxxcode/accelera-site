@@ -1,0 +1,172 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHero from '../../components/site/PageHero.astro';
+import Section from '../../components/site/Section.astro';
+import { breadcrumbSchema } from '../../config/schema';
+import { speedToLead } from '../../config/offer';
+
+const path = '/examples/speed-to-lead/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Who we help', path: '/who-we-help/' },
+  { name: 'Speed-to-Lead demo', path },
+];
+---
+<SiteLayout
+  title="Speed-to-Lead Website Inquiry Demo | Accelera"
+  description="Try Accelera’s Speed-to-Lead demo. Send a sample service request, see the customer receipt, and switch the route to a different team inbox."
+  schema={[breadcrumbSchema(Astro.site!, crumbs)]}
+>
+  <PageHero
+    title="Try the Speed-to-Lead demo"
+    lead="Send a sample service request. See what your customer gets back and where your team finds the inquiry."
+    crumbs={crumbs}
+  />
+
+  <Section id="walkthrough" title="From request to team inbox">
+    <p class="disclosure">This simulation uses fictional requests. It stays in this tab and sends no email or text.</p>
+    <div class="workbench">
+      <div class="panel request-panel">
+        <p class="panel-label">Customer view · Mill Lane Drain Service</p>
+        <h3>Request service</h3>
+        <form id="sample-inquiry">
+          <fieldset disabled>
+            <legend>Choose a sample job</legend>
+            <label>
+              <span>Service needed</span>
+              <select name="job">
+                <option>Slow kitchen drain</option>
+                <option>Basement drain backup</option>
+                <option>Clogged bathroom sink</option>
+              </select>
+            </label>
+            <button class="btn btn--signal" type="submit">Send sample request</button>
+          </fieldset>
+        </form>
+        <p class="receipt" id="sample-receipt" role="status">A confirmation will appear here after you send a sample request.</p>
+      </div>
+
+      <div class="panel office-panel">
+        <p class="panel-label">Team view · Callback queue</p>
+        <h3>Route new requests</h3>
+        <fieldset class="inboxes" form="sample-inquiry" disabled>
+          <legend>Inbox for the next request</legend>
+          <label><input type="radio" name="inbox" form="sample-inquiry" value="Current inbox" checked /> Current inbox</label>
+          <label><input type="radio" name="inbox" form="sample-inquiry" value="New inbox" /> New inbox</label>
+        </fieldset>
+        <p class="queue-note">Switch inboxes and submit another request to see the change. Earlier requests keep their original route.</p>
+        <p id="queue-empty">No sample requests yet.</p>
+        <ol id="sample-queue" aria-label="Sample requests, newest first"></ol>
+        <button class="reset" type="reset" form="sample-inquiry" disabled>Reset demo</button>
+      </div>
+    </div>
+    <noscript><p class="disclosure">JavaScript is needed to try the controls. In the walkthrough, the customer gets a confirmation and the team sees the request in the selected inbox.</p></noscript>
+  </Section>
+
+  <Section id="setup" title="Set it up around the team you have" tone="paper">
+    <div class="prose">
+      <p>We start with who handles inquiries today, where forms send them, and when customers can expect a reply. On a rebuild, we test the replacement route before switching over.</p>
+      <p>Speed-to-Lead is available on new websites and rebuilds. Customers can get an optional text confirmation when they opt in and your setup supports it.</p>
+      <p><a href={speedToLead.href}>See how Speed-to-Lead fits your website</a></p>
+      <a class="btn btn--signal" href={speedToLead.inquiryHref}>Ask about Speed-to-Lead</a>
+      <p><a href="/who-we-help/#examples">Back to the Accelera demo gallery</a></p>
+    </div>
+  </Section>
+</SiteLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#sample-inquiry')!;
+  const receipt = document.querySelector<HTMLParagraphElement>('#sample-receipt')!;
+  const queue = document.querySelector<HTMLOListElement>('#sample-queue')!;
+  const empty = document.querySelector<HTMLParagraphElement>('#queue-empty')!;
+  const reset = document.querySelector<HTMLButtonElement>('.reset[form="sample-inquiry"]')!;
+  const initialReceipt = receipt.textContent;
+  let requestCount = 0;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const selection = new FormData(form);
+    const job = selection.get('job');
+    const inbox = selection.get('inbox');
+    requestCount += 1;
+
+    const row = document.createElement('li');
+    const name = document.createElement('strong');
+    const route = document.createElement('span');
+    name.textContent = `Request ${requestCount} · ${job}`;
+    route.textContent = `Callback due · ${inbox}`;
+    row.append(name, route);
+    queue.prepend(row);
+    empty.hidden = true;
+    receipt.textContent = `Sample request ${requestCount} received for ${job}. The customer would see when to expect a callback.`;
+    reset.disabled = false;
+  });
+
+  form.addEventListener('reset', () => {
+    requestCount = 0;
+    queue.replaceChildren();
+    empty.hidden = false;
+    receipt.textContent = initialReceipt;
+    form.querySelector('select')?.focus();
+    reset.disabled = true;
+  });
+
+  document.querySelectorAll<HTMLFieldSetElement>('#sample-inquiry fieldset, fieldset[form="sample-inquiry"]').forEach((fieldset) => {
+    fieldset.disabled = false;
+  });
+</script>
+
+<style>
+  .disclosure, .queue-note, .receipt { color: var(--fg-2); }
+  .workbench {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+    margin-top: var(--s-5);
+    align-items: start;
+  }
+  .panel {
+    display: grid;
+    gap: var(--s-3);
+    padding: clamp(1.15rem, 4vw, 2.2rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  .panel h3 { font-size: var(--fs-h3); }
+  .panel-label { font-size: var(--fs-small); color: var(--fg-2); }
+  fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: var(--s-2); padding: 0; font-weight: 600; }
+  label { display: grid; gap: var(--s-2); }
+  select {
+    max-width: 22rem;
+    min-height: var(--tap);
+    padding: .45rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+  form button { margin-top: var(--s-4); }
+  .inboxes { display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
+  .inboxes label { display: inline-flex; gap: .45rem; align-items: center; min-height: var(--tap); }
+  .receipt { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  .reset {
+    justify-self: start;
+    min-height: var(--tap);
+    padding-inline: .4rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    cursor: pointer;
+  }
+  .reset:disabled { opacity: .65; cursor: default; }
+  ol { margin: 0; padding-left: 1.4rem; }
+  ol:empty { display: none; }
+  ol :global(li) { padding-block: .6rem; border-top: 1px solid var(--line); }
+  ol :global(span) { display: block; color: var(--fg-2); }
+  @media (max-width: 48rem) { .workbench { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,187 @@
+---
+const services = [
+  { name: 'Leaks and pipes', description: 'For dripping fixtures, damaged pipes, and water where it shouldn’t be.' },
+  { name: 'Drains and clogs', description: 'For slow sinks, backed-up drains, and recurring blockages.' },
+  { name: 'Water heaters', description: 'For lost hot water, repairs, and replacement planning.' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="Explore Cedar Line Plumbing, a fictional Accelera website example with an interactive home plumbing diagram and a sample service request." />
+    <title>Cedar Line Plumbing | Accelera website example</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700&f[]=switzer@400,500,600,700&display=swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="demo-bar">
+      <div class="wrap">
+        <span>Fictional website example by Accelera</span>
+        <a href="/who-we-help/#examples">Back to Accelera demos</a>
+      </div>
+    </header>
+    <div class="wrap masthead">
+      <a class="wordmark" href="#main"><span aria-hidden="true">✳</span> Cedar Line Plumbing</a>
+      <nav aria-label="Cedar Line demo">
+        <a href="#services">Services</a>
+        <a href="#atlas">Plumbing atlas</a>
+        <a href="#questions">Questions</a>
+      </nav>
+    </div>
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="cedar-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Plumbing for the Twin Cities</p>
+          <h1 id="cedar-title">Good water.<br /><em>Good home.</em></h1>
+          <p>From a stubborn drain to a leaking pipe, see how Cedar Line would help you find the right service and know what happens next.</p>
+          <a class="button" href="#request">Preview a service request <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="blueprint">
+          <figcaption><span>Home water system</span><span>Cedar Line atlas</span></figcaption>
+          <svg viewBox="0 0 600 520" role="img" aria-label="Blueprint of a house with its main water line and shutoff valve">
+            <defs>
+              <pattern id="cedar-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M28 0H0V28" fill="none" stroke="#8AB4A6" stroke-opacity=".16" />
+              </pattern>
+            </defs>
+            <rect width="600" height="520" fill="url(#cedar-grid)" />
+            <g fill="none" stroke="#A9C9BB" stroke-width="2" opacity=".7">
+              <path d="M74 235 300 58l226 177M113 206v245h374V206M84 451h432M260 451V342h80v109" />
+              <path d="M154 211h83v70h-83zM365 211h83v70h-83zM165 231h61m-30-20v70m180-50h61m-30-20v70" />
+              <path d="M107 161h88M405 161h88M62 476h476" stroke-dasharray="3 8" />
+            </g>
+            <g class="pipes" fill="none" stroke="#D4AA55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M145 339h82v-40h146v40h83" pathLength="1" />
+              <path d="M300 299v-76M300 339v73" pathLength="1" />
+            </g>
+            <g class="diagram-valve" fill="#17383A" stroke="#D4AA55" stroke-width="5">
+              <circle cx="300" cy="319" r="40" /><circle cx="300" cy="319" r="16" />
+              <path d="M300 276v27m0 32v27m-43-43h27m32 0h27" />
+            </g>
+          </svg>
+          <p>Illustration · Not to scale</p>
+        </figure>
+      </section>
+
+      <section class="wrap split" id="services">
+        <div><h2>What needs <em>attention?</em></h2><p>Start with the part of the home that needs help.</p></div>
+        <ul class="services">
+          {services.map(({ name, description }) => <li><h3>{name}</h3><p>{description}</p></li>)}
+        </ul>
+      </section>
+
+      <section class="atlas" id="atlas">
+        <div class="wrap split">
+          <div>
+            <h2>Find the <em>main shutoff.</em></h2>
+            <p>The main shutoff controls the water entering your home. Explore the illustrated valve to see where you might find it.</p>
+            <details class="valve">
+              <summary>Explore the shutoff valve</summary>
+              <p>Look near where the water service line enters your home, often in a utility area or basement. The location varies by property.</p>
+            </details>
+          </div>
+          <div class="valve-art" aria-hidden="true">
+            <svg viewBox="0 0 260 260">
+              <circle cx="130" cy="130" r="105" /><circle cx="130" cy="130" r="42" /><circle cx="130" cy="130" r="13" />
+              <path d="M130 25v63m0 84v63M25 130h63m84 0h63M56 56l45 45m58 58 45 45m0-148-45 45m-58 58-45 45" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap split" id="questions">
+        <h2>Before you <em>request service.</em></h2>
+        <div class="questions">
+          <details><summary>What should I have ready?</summary><p>Describe the problem, where you noticed it, and when it started. Those details help a plumber prepare for the call.</p></details>
+          <details><summary>What happens on the first call?</summary><p>On a real service call, the team would ask about the issue, confirm where you’re located, and discuss a visit if one is needed.</p></details>
+        </div>
+      </section>
+
+      <section class="request" id="request">
+        <div class="wrap split">
+          <div><h2>See the <em>request step.</em></h2><p>Try the next step a homeowner would see before getting in touch.</p></div>
+          <ol>
+            <li>Explain what’s happening and which fixtures are affected.</li>
+            <li>Share your location so the team can confirm service coverage.</li>
+            <li>Talk through the next step and decide whether to arrange a visit.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <p>Fictional sample. This demo sends no requests and places no calls.</p>
+      <a href="/free-website-audit/">Get your website reviewed by Accelera</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(html) { color-scheme: light; }
+  :global(body) { margin: 0; }
+  body {
+    --ink: #17383a;
+    --paper: #eaf1ed;
+    --accent: #d4aa55;
+    --border: #17383a38;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.6 Switzer, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-underline-offset: .22em; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #b78934; outline-offset: 4px; }
+  .skip { position: absolute; top: .5rem; left: .5rem; padding: .65rem; background: var(--paper); transform: translateY(-160%); }
+  .skip:focus { transform: none; }
+  .wrap { width: min(calc(100% - 2.25rem), 80rem); margin-inline: auto; }
+  .demo-bar { background: var(--ink); color: var(--paper); }
+  .demo-bar .wrap, .masthead, .footer { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; padding-block: .75rem; }
+  .demo-bar, .masthead nav, .footer { font-size: .875rem; }
+  .masthead { padding-block: 1.2rem; }
+  .masthead nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .wordmark { font: 500 clamp(1.3rem, 3vw, 1.75rem)/1.2 Sentient, Georgia, serif; text-decoration: none; }
+  .wordmark span { color: #3f7370; }
+  .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #d9e7df; }
+  .hero-copy { align-self: center; padding: clamp(1.75rem, 6vw, 5.5rem); }
+  .eyebrow, figcaption, .blueprint p { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+  h1, h2, h3 { font-family: Sentient, Georgia, serif; font-weight: 500; line-height: 1.04; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 5.2rem); margin: .35em 0; letter-spacing: -.045em; }
+  h2 { font-size: clamp(2.15rem, 5vw, 4.35rem); margin: 0; letter-spacing: -.04em; }
+  h3 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); margin: 0; }
+  .hero-copy p:not(.eyebrow), .split p { max-width: 45ch; }
+  .button { display: inline-flex; align-items: center; gap: 1rem; min-height: 3rem; padding: .65rem 1rem; font-weight: 700; background: var(--accent); text-decoration: none; }
+  .button:hover { background: #e5be70; }
+  .blueprint { margin: 0; display: grid; align-content: space-between; background: var(--ink); color: #d9e7df; }
+  .blueprint figcaption, .blueprint p { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 1rem; }
+  .blueprint svg { display: block; width: 100%; height: auto; }
+  .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: start; gap: clamp(1.5rem, 6vw, 6rem); padding-block: clamp(2.25rem, 7vw, 6rem); }
+  .services { margin: 0; padding: 0; list-style: none; }
+  .services li, .questions details { padding-block: 1rem; border-top: 1px solid var(--border); }
+  .services li:last-child, .questions details:last-child { border-bottom: 1px solid var(--border); }
+  .services p { margin: .45rem 0 0; }
+  .atlas { background: var(--ink); color: var(--paper); }
+  .atlas .split { align-items: center; }
+  .valve { max-width: 31rem; border: 1px solid #a9c9bb; padding: .65rem 1rem; }
+  summary { min-height: 2.75rem; align-content: center; font-weight: 700; cursor: pointer; }
+  .valve-art { display: grid; place-items: center; min-height: clamp(13rem, 33vw, 25rem); background: #244d4b; }
+  .valve-art svg { width: min(63%, 17rem); fill: none; stroke: var(--accent); stroke-width: 4; }
+  .atlas:has(.valve[open]) .valve-art svg { transform: rotate(45deg); }
+  .request { background: #d2e2da; }
+  .request ol { margin: 0; padding-left: 1.5rem; }
+  .request li + li { margin-top: .65rem; }
+  .footer p { margin: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pipes path { animation: draw 1.3s cubic-bezier(.2, .8, .2, 1) both; }
+    .diagram-valve { animation: appear .5s ease .6s both; }
+    .valve-art svg { transition: transform .35s ease; }
+  }
+  @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 45rem) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .blueprint svg { max-height: 25rem; }
+  }
+</style>
