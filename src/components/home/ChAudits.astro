@@ -76,6 +76,11 @@ const results = [
   }
   .au__cta {
     margin-top: var(--s-6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .au__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px var(--signal);
   }
   @media (min-width: 1024px) {
     .au {

@@ -14,6 +14,7 @@ const counts = contentPackages.map((p) => p.reels);
       <p class="kicker">03 · Content</p>
       <h2 id="content-h" data-split>Short videos for your <em class="key">Facebook</em> page.</h2>
       <p class="lead" data-reveal>{counts.slice(0, -1).join(', ')} or {counts.at(-1)} reels a month: videos that bring in inquiries, mixed with ones people want to watch and share, from 3D cutaway explainers to booking walkthroughs. Add a website build and get {contentBundleDiscount}% off your reel plan.</p>
+      <p class="ch__preview">One reel that brings in one inquiry can pay for the month.</p>
       <a class="ch__more" href="/content-packages/">See content packages and prices <Icon name="arrow" size={18} /></a>
     </div>
     <div class="co__phones" data-scrub>
@@ -49,6 +50,12 @@ const counts = contentPackages.map((p) => p.reels);
   .co__copy .lead {
     margin-top: var(--s-5);
   }
+  .ch__preview {
+    margin-top: var(--s-5);
+    font-weight: 600;
+    color: var(--fg);
+    max-width: 34rem;
+  }
   .ch__more {
     display: inline-flex;
     align-items: center;
@@ -56,6 +63,10 @@ const counts = contentPackages.map((p) => p.reels);
     min-height: var(--tap);
     margin-top: var(--s-5);
     font-weight: 600;
+    transition: transform 0.2s ease;
+  }
+  .ch__more:hover {
+    transform: translateY(-2px);
   }
   .co__phones {
     --p: 0;
