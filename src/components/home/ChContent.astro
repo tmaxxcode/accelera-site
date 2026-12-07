@@ -78,6 +78,22 @@ const counts = contentPackages.map((p) => p.reels);
   .co__ph--a { transform: translateY(calc((0.5 - var(--p)) * 60px)); }
   .co__ph--b { margin-top: 18%; transform: translateY(calc((0.5 - var(--p)) * -40px)); }
   .co__ph--c { margin-top: 6%; transform: translateY(calc((0.5 - var(--p)) * 30px)); }
+  /* The three phones arrive fanned out in depth and close into a row as the section reaches mid-screen. */
+  :global(.motion) .co__phones {
+    --settle: clamp(0, calc(var(--p) * 2), 1);
+    perspective: 1600px;
+  }
+  :global(.motion) .co__ph--a {
+    transform: translateY(calc((0.5 - var(--p)) * 60px)) translateX(calc((1 - var(--settle)) * 30%))
+      rotateY(calc((1 - var(--settle)) * 32deg));
+  }
+  :global(.motion) .co__ph--b {
+    transform: translateY(calc((0.5 - var(--p)) * -40px)) translateZ(calc((1 - var(--settle)) * -220px));
+  }
+  :global(.motion) .co__ph--c {
+    transform: translateY(calc((0.5 - var(--p)) * 30px)) translateX(calc((1 - var(--settle)) * -30%))
+      rotateY(calc((1 - var(--settle)) * -32deg));
+  }
   @media (max-width: 639px) {
     .co__phones {
       grid-template-columns: 1fr 1fr;
