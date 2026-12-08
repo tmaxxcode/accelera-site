@@ -327,6 +327,18 @@ textarea {
   transform: none;
 }
 
+/* Depth: a scrubbed figure starts tipped back in 3D and settles flat by mid-screen, like a camera
+   dollying in. Reads --p from its [data-scrub] parent; reduced motion and no-JS never get the tilt. */
+.motion [data-depth] {
+  --settle: clamp(0, calc(var(--p, 1) * 2.2), 1);
+  transform-origin: 50% 100%;
+  transform: perspective(1400px)
+    rotateX(calc((1 - var(--settle)) * 24deg))
+    rotateY(calc((1 - var(--settle)) * var(--depth-y, -10deg)))
+    translateY(calc((1 - var(--settle)) * 3rem))
+    scale(calc(0.9 + var(--settle) * 0.1));
+}
+
 /* Cut-reveal: each word rises from behind a mask (cinema.ts wraps the words). */
 .split-w {
   display: inline-block;

@@ -67,7 +67,7 @@ const cities: { name: string; lat: number; lon: number; big?: boolean; anchor?: 
       </ul>
     </div>
     <figure class="map" data-scrub>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-t">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-t" data-depth>
         <title id="map-t">Stylized map of the Twin Cities metro with the cities we serve marked</title>
         <path class="map__ring" d={ring} pathLength="1" />
         <path class="map__river" d={mississippi} pathLength="1" />

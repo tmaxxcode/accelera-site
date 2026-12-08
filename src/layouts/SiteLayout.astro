@@ -56,6 +56,7 @@ const auditPath = '/free-website-audit/';
   <body class="theme-ink">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="hdr" data-header>
+      <i class="hdr__prog" aria-hidden="true"></i>
       <div class="container hdr__in">
         <a href="/" class="hdr__logo" aria-label="Accelera home" set:html={svg(logoSmall)} />
 
@@ -201,6 +202,28 @@ const auditPath = '/free-website-audit/';
   }
 
   /* ---------- Header ---------- */
+  .hdr__prog {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hdr__prog {
+        animation: hdr-prog linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+  @keyframes hdr-prog {
+    to {
+      transform: scaleX(1);
+    }
+  }
   .hdr {
     position: sticky;
     top: 0;

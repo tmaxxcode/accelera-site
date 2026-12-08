@@ -37,7 +37,7 @@ const pieces = [
     </div>
 
     <figure class="mock" data-scrub aria-label="Sample website for a fictional service business, assembling piece by piece">
-      <div class="mock__frame">
+      <div class="mock__frame" data-depth>
         <div class="mock__bar"><i></i><i></i><i></i><span>your-business.site</span></div>
         <div class="mock__page">
           {pieces.map((p) => <div class:list={['mp', p.cls]} style={`--s:${p.s};--dx:${p.dx};--dy:${p.dy}`} />)}

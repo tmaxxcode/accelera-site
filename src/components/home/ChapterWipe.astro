@@ -65,6 +65,14 @@ const { n, title, tone = 'ink' } = Astro.props;
     color: transparent;
     -webkit-text-stroke: 1px color-mix(in srgb, var(--fg) 55%, transparent);
   }
+  /* Parallax: the big number drifts against the bands and grows a little; the title drifts the other way. */
+  :global(.motion) .wipe__n {
+    transform: translateX(calc((0.5 - var(--p)) * 8vw)) scale(calc(0.92 + var(--p) * 0.16));
+    transform-origin: 0 100%;
+  }
+  :global(.motion) .wipe__t {
+    transform: translateX(calc((0.5 - var(--p)) * -6vw));
+  }
   .wipe__t {
     padding-bottom: 0.4em;
     font-family: var(--font-display);
