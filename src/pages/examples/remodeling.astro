@@ -1,0 +1,1056 @@
+---
+/*
+  Walnut & Plaster (fictional kitchen and bath remodeling demo). Brief: 02-WEBSITE/plans/demos/remodeling.md.
+  Signature: one kitchen corner in 3D that goes from ink drawing to raw framing to finished walnut, stone and
+  brass as you scroll (src/demos/remodeling/scene.ts), with a Finish picker that re-dresses the room.
+  Sends nothing, places no calls.
+*/
+import DemoLayout from '../../layouts/DemoLayout.astro';
+
+const phone = '(612) 555-0178';
+const services = [
+  { t: 'Kitchens', d: 'Layout, cabinets and counters, drawn first and built to the drawing.' },
+  { t: 'Bathrooms', d: 'Tile, vanities and showers, with the waterproofing done right behind them.' },
+  { t: 'Basements and additions', d: 'Finished space that earns its square footage.' },
+];
+const why = [
+  { t: 'Fixed scope and schedule, in writing', d: 'You sign the scope and the calendar before work starts. Changes are priced before they happen.' },
+  { t: 'One project lead you can text', d: 'One person owns your job from drawings to walkthrough. No call center, no handoffs.' },
+  { t: 'Daily site cleanup', d: 'Floors protected, dust contained and the site swept at the end of every day.' },
+];
+const steps = [
+  { t: 'Consult and measure', d: 'We visit, measure and listen to how you use the room.' },
+  { t: 'Design and scope', d: 'Drawings, finishes and a fixed scope with the schedule written in.' },
+  { t: 'Build', d: 'Demolition, framing, trades and finishes, with your lead one text away.' },
+  { t: 'Walkthrough and punch list', d: 'We walk it with you and fix every item on the list.' },
+];
+const reviews = [
+  { q: 'Kitchen finished on the date promised.', who: 'Hannah, Edina' },
+  { q: 'Clear about every cost.', who: 'Greg, Minnetonka' },
+  { q: 'They protected our floors.', who: 'Alicia, St. Paul' },
+];
+const marquee = ['Walnut', 'Plaster', 'Brass', 'Stone', 'Oak', 'Sage', 'Tile', 'Linen'];
+// Stylized map (not to scale): x from longitude, y from latitude. l: label side.
+const towns = [
+  { n: 'Minneapolis', lat: 44.98, lon: -93.27, big: true, l: 'above' },
+  { n: 'St. Paul', lat: 44.95, lon: -93.09, big: true, l: 'right' },
+  { n: 'Edina', lat: 44.89, lon: -93.35, l: 'below' },
+  { n: 'Minnetonka', lat: 44.92, lon: -93.5, l: 'below' },
+  { n: 'Wayzata', lat: 44.97, lon: -93.51, l: 'above' },
+  { n: 'Mendota Heights', lat: 44.88, lon: -93.14, l: 'below' },
+  { n: 'White Bear Lake', lat: 45.08, lon: -93.01, l: 'above' },
+  { n: 'Woodbury', lat: 44.92, lon: -92.96, l: 'below' },
+].map((t) => ({ ...t, x: ((t.lon + 93.62) / 0.78) * 1000, y: ((45.14 - t.lat) / 0.34) * 560 }));
+const hub = towns[0];
+const labelAttr: Record<string, Record<string, string | number>> = {
+  above: { y: -20, 'text-anchor': 'middle' },
+  below: { y: 1, dy: '1.1em', 'text-anchor': 'middle' },
+  left: { x: -18, dy: '0.35em', 'text-anchor': 'end' },
+  right: { x: 18, dy: '0.35em', 'text-anchor': 'start' },
+};
+---
+<DemoLayout
+  brand="Walnut & Plaster"
+  industry="remodeling"
+  description="Walnut & Plaster is a fictional Twin Cities kitchen and bath remodeling company: a demo website by Accelera."
+  fonts="https://api.fontshare.com/v2/css?f[]=zodiak@400,700&f[]=satoshi@400,500,700&display=swap"
+  theme="#EBDFD3"
+  poster="/examples/remodeling/poster.webp"
+>
+  <header class="hd" data-header>
+    <a class="logo" href="#main" aria-label="Walnut &amp; Plaster, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V5h22M5 27h22V5M5 14h14M19 14v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><rect x="21.5" y="16" width="3.5" height="8" fill="var(--accent)" /></svg>
+      <span>Walnut <i>&amp;</i> Plaster</span>
+    </a>
+    <nav aria-label="Walnut and Plaster">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Request a consult</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-demo-scroll data-scrub="pin" aria-labelledby="hero-h" data-hero>
+      <div class="hero__pin">
+        <div class="demo-stage hero__stage" aria-hidden="true">
+          <img src="/examples/remodeling/poster.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+          <div data-demo-canvas></div>
+        </div>
+        <div class="hero__copy">
+          <h1 id="hero-h" data-split>Kitchen and home remodeling in the <span class="nw">Twin Cities</span></h1>
+          <p class="lead" data-reveal style="--d:.35s">One team from drawings to final walkthrough, with a fixed scope and a clear schedule.</p>
+          <div class="hero__ctas" data-reveal style="--d:.5s">
+            <a class="btn" href="#contact">Request a consult</a>
+            <a class="btn btn--ghost" href="#process">See the process</a>
+          </div>
+        </div>
+        <ol class="hero__chap" aria-hidden="true">
+          <li style="--a:.1">Plan</li>
+          <li style="--a:.34">Frame</li>
+          <li style="--a:.58">Finish</li>
+        </ol>
+        <div class="finish finish--hero" role="group" aria-label="Choose the cabinet finish" style="--a:.58">
+          <button type="button" data-finish="walnut" aria-pressed="true">Walnut</button>
+          <button type="button" data-finish="sage" aria-pressed="false">Sage</button>
+          <button type="button" data-finish="plaster" aria-pressed="false">Plaster</button>
+        </div>
+        <ol class="hero__parts" aria-label="From drawing to finished kitchen">
+          <li style="--a:.12;--b:.36"><b>Plan</b> Every wall, cabinet and clearance is drawn and measured before anyone swings a hammer.</li>
+          <li style="--a:.36;--b:.6"><b>Frame</b> Walls and cabinet boxes go up first, so you can walk the layout while changes are still cheap.</li>
+          <li style="--a:.6;--b:.84"><b>Finish</b> Walnut fronts, a stone counter and brass pulls go in last, once the room is clean and dry.</li>
+          <li style="--a:.84;--b:1.2"><b>Plan it. Build it. Live in it.</b> Tell us about your kitchen and get a written estimate.<a class="btn" href="#contact">Get my estimate</a></li>
+        </ol>
+        <p class="hero__hint" aria-hidden="true">Scroll to build the room</p>
+      </div>
+    </section>
+
+    <section id="services" class="sec" aria-labelledby="svc-h">
+      <div class="wrap">
+        <h2 id="svc-h" data-split>Three kinds of rooms, one way of working</h2>
+        <ol class="svc" role="list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="svc__n" aria-hidden="true">{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <div class="marq" aria-hidden="true">
+      <div class="marq__row">
+        {[0, 1].map(() => marquee.map((m) => <span>{m}</span>))}
+      </div>
+    </div>
+
+    <section class="sec pick" aria-labelledby="pick-h">
+      <div class="wrap pick__in">
+        <div>
+          <h2 id="pick-h" data-split>Pick the finish, see the room</h2>
+          <p class="muted" data-reveal>Cabinet fronts and counters change together. Choose here and the 3D kitchen above follows.</p>
+          <div class="finish" role="group" aria-label="Choose the cabinet finish" data-reveal style="--d:.15s">
+            <button type="button" data-finish="walnut" aria-pressed="true">Walnut</button>
+            <button type="button" data-finish="sage" aria-pressed="false">Sage</button>
+            <button type="button" data-finish="plaster" aria-pressed="false">Plaster</button>
+          </div>
+          <p class="pick__note" data-reveal style="--d:.25s"><span data-finish-name>Walnut fronts, stone counter, brass pulls.</span></p>
+        </div>
+        <figure class="elev" data-reveal>
+          <svg viewBox="0 0 600 360" role="img" aria-label="Kitchen elevation drawing that changes with the chosen finish">
+            <rect class="elev__wall" x="0" y="0" width="600" height="320" />
+            <rect class="elev__win" x="330" y="70" width="110" height="120" /><path class="elev__ln" d="M385 70v120M330 130h110" />
+            <path class="elev__fr elev__ln" d="M150 60h90l-14 50h-62z" /><rect class="elev__fr elev__ln" x="170" y="20" width="50" height="40" />
+            <rect class="elev__fr elev__ln" x="30" y="50" width="110" height="90" /><path class="elev__ln" d="M85 50v90" />
+            <rect class="elev__fr elev__ln" x="470" y="50" width="100" height="90" />
+            <rect class="elev__ctr" x="24" y="212" width="552" height="14" />
+            <rect class="elev__fr elev__ln" x="30" y="226" width="110" height="84" /><path class="elev__ln" d="M85 226v84" />
+            <rect class="elev__fr elev__ln" x="146" y="226" width="80" height="84" /><path class="elev__ln" d="M146 254h80M146 282h80" />
+            <rect class="elev__dk" x="232" y="226" width="84" height="84" />
+            <rect class="elev__fr elev__ln" x="322" y="226" width="80" height="84" /><path class="elev__ln" d="M322 254h80M322 282h80" />
+            <rect class="elev__fr elev__ln" x="408" y="226" width="162" height="84" /><path class="elev__ln" d="M489 226v84" />
+            <g class="elev__brass"><path d="M78 240v18M92 240v18M474 240v18M504 240v18M186 240h0M186 238h40M362 238h40" /></g>
+            <path class="elev__ln" d="M0 320h600" />
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="why-h">
+      <div class="wrap why">
+        <h2 id="why-h" data-split>What you get in writing, before the first day</h2>
+        <ul role="list">
+          {why.map((w, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{w.t}</h3>
+                <p>{w.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="band-h">
+      <div class="wrap band__in">
+        <h2 id="band-h" data-split>A good kitchen starts with a good drawing.</h2>
+        <a class="btn btn--light" href="#process" data-reveal>See the process</a>
+      </div>
+    </section>
+
+    <section id="process" class="sec process" data-scrub aria-labelledby="proc-h">
+      <div class="wrap">
+        <h2 id="proc-h" data-split>Four steps from first visit to final walkthrough</h2>
+        <ol class="steps" role="list">
+          {steps.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.12}s`}>
+              <span class="steps__n" aria-hidden="true">{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <i class="steps__line" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <section class="sec rev-sec" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" data-split>Sample reviews</h2>
+        <ul class="rev" role="list">
+          {reviews.map((r, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="tag">Sample</span>
+              <blockquote>“{r.q}”</blockquote>
+              <p>{r.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="area" class="sec area" aria-labelledby="area-h">
+      <div class="wrap area__in">
+        <div>
+          <h2 id="area-h" data-split>Working across the metro, from Wayzata to <span class="nw">White Bear Lake</span></h2>
+          <ul class="towns" role="list">{towns.map((t) => <li><span class="nw">{t.n}</span></li>)}</ul>
+        </div>
+        <figure class="map" data-reveal>
+          <svg viewBox="0 0 1000 560" role="img" aria-label="Stylized map of the towns served, not to scale">
+            {towns.filter((t) => t !== hub).map((t, i) => (
+              <path class="map__route" style={`--i:${i}`} pathLength="1" d={`M${hub.x} ${hub.y} Q${(hub.x + t.x) / 2} ${Math.min(hub.y, t.y) - 70} ${t.x} ${t.y}`} />
+            ))}
+            {towns.map((t, i) => (
+              <g class="map__town" style={`--i:${i}`} transform={`translate(${t.x} ${t.y})`}>
+                <circle r={t.big ? 10 : 7} />
+                <text {...labelAttr[t.l]}>{t.n}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Stylized, not to scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" aria-labelledby="ct-h">
+      <div class="wrap contact__in">
+        <div>
+          <h2 id="ct-h" data-split>Get a free in-home estimate</h2>
+          <p class="lead">Tell us about the room. We visit, measure and send a written scope and schedule.</p>
+          <a class="contact__phone" href="#contact" aria-label={`Demo phone number ${phone}`}>{phone}</a>
+          <p class="muted">Demo number. This site places no calls and sends nothing.</p>
+        </div>
+        <form class="form" data-demo-form>
+          <label>Name<input name="name" autocomplete="off" /></label>
+          <label>Phone<input name="phone" inputmode="tel" autocomplete="off" /></label>
+          <label>Town<input name="town" autocomplete="off" /></label>
+          <label>Project
+            <select name="project">
+              <option>Kitchen</option>
+              <option>Bathroom</option>
+              <option>Basement or addition</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>What are you planning?<textarea name="notes" rows="3"></textarea></label>
+          <button class="btn" type="submit">Get my estimate</button>
+          <p class="form__note" role="status" aria-live="polite" hidden>Demo only: nothing was sent. On a real site this goes straight to the team.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <p class="ft__mark">Walnut <i>&amp;</i> Plaster</p>
+      <p class="muted">Plan it. Build it. Live in it.</p>
+      <p class="muted ft__demo">A fictional company. Website by <a href="/">Accelera</a>, built to show what yours could look like. <a href="/work/">See all demos</a></p>
+    </div>
+  </footer>
+
+  <a class="btn demo-sticky" href="#contact">Request a consult</a>
+</DemoLayout>
+
+<script>
+  import { bootDemoScene } from '../../scripts/demo-3d';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) bootDemoScene(root, () => import('../../demos/remodeling/scene'));
+
+  // Finish picker: sets html[data-finish] (CSS drawing reads it) and tells the scene.
+  const html = document.documentElement;
+  const names: Record<string, string> = {
+    walnut: 'Walnut fronts, stone counter, brass pulls.',
+    sage: 'Sage fronts, dark soapstone counter, brass pulls.',
+    plaster: 'Plaster fronts, walnut butcher-block counter, brass pulls.',
+  };
+  html.dataset.finish = 'walnut';
+  const btns = document.querySelectorAll<HTMLButtonElement>('button[data-finish]');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.finish!;
+      html.dataset.finish = f;
+      btns.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.finish === f)));
+      document.querySelectorAll('[data-finish-name]').forEach((n) => (n.textContent = names[f]));
+      dispatchEvent(new CustomEvent('demo:finish', { detail: f }));
+    }),
+  );
+
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.form__note')!.hidden = false;
+  });
+</script>
+
+<style is:global>
+  html {
+    --bg: #ebdfd3;
+    --surface: #f6efe7;
+    --fg: #2a1d14;
+    --muted: #5e4c3e;
+    --accent: #5a3e2b;
+    --sage: #8a9a7b;
+    --sage-deep: #4f5c42;
+    --font-display: 'Zodiak';
+    --font-body: 'Satoshi';
+    --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+    --front: #6b4430;
+    --ctr: #efebe3;
+  }
+  html[data-finish='sage'] {
+    --front: #8a9a7b;
+    --ctr: #34352f;
+  }
+  html[data-finish='plaster'] {
+    --front: #e3d5c3;
+    --ctr: #7a5233;
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  h2 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    max-width: 20ch;
+  }
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  i {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: var(--accent);
+    color: #fff;
+    font: 700 1rem/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -14px var(--accent);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .btn--light {
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .btn--sm {
+    min-height: 2.6rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Header */
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem max(1.25rem, calc((100% - 1240px) / 2));
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(90, 62, 43, 0.15);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    color: var(--fg);
+    font: 700 1.3rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .logo svg {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .hd nav {
+    display: none;
+    gap: 1.75rem;
+  }
+  .hd nav a {
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hd nav a:hover {
+    color: var(--fg);
+  }
+  @media (min-width: 900px) {
+    .hd nav {
+      display: flex;
+    }
+  }
+
+  /* Hero: pinned for 3 screens while the room is built */
+  .hero {
+    --hd-h: 4.4rem;
+    height: 300svh;
+  }
+  .hero__pin {
+    position: sticky;
+    top: var(--hd-h);
+    height: calc(100svh - var(--hd-h));
+    overflow: hidden;
+    display: grid;
+    align-items: end;
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 70% at 60% 45%, var(--surface), var(--bg) 85%);
+  }
+  .hero__stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--bg) 2%, transparent 30%);
+    pointer-events: none;
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+    padding: 0 1.25rem 2.5rem;
+    max-width: 38rem;
+    opacity: calc(1 - var(--p, 0) * 3.2);
+    transform: translateY(calc(var(--p, 0) * -6rem));
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .hero h1 .nw {
+    color: var(--accent);
+  }
+  .lead {
+    margin-top: 1.25rem;
+    max-width: 32rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .hero__chap {
+    position: absolute;
+    z-index: 2;
+    top: 1rem;
+    left: 1.25rem;
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 700 0.95rem/1 var(--font-display);
+    color: var(--accent);
+  }
+  .hero__chap li {
+    padding-bottom: 0.45rem;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+    border-bottom: 2px solid rgba(90, 62, 43, 0.2);
+    opacity: clamp(0.4, 0.4 + (var(--p, 0) - var(--a) + 0.02) * 20, 1);
+  }
+  .finish {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(90, 62, 43, 0.3);
+  }
+  .finish button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--accent);
+    font: 700 0.95rem/1 var(--font-body);
+    cursor: pointer;
+  }
+  .finish button[aria-pressed='true'] {
+    background: var(--accent);
+    color: #fff;
+  }
+  .finish--hero {
+    --on: clamp(0, (var(--p, 0) - var(--a) + 0.04) * 25, 1);
+    position: absolute;
+    z-index: 3;
+    top: 3rem;
+    left: 1.25rem;
+    opacity: var(--on);
+    translate: 0 calc(clamp(0, 1 - var(--on) * 40, 1) * -100vh);
+  }
+  .hero__parts {
+    position: absolute;
+    z-index: 2;
+    left: max(1.25rem, calc((100% - 1240px) / 2));
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero__parts li {
+    --on: clamp(0, min((var(--p, 0) - var(--a)) * 30, (var(--b) - var(--p, 0)) * 30), 1);
+    grid-area: 1 / 1;
+    align-self: start;
+    max-width: 23rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: 0 20px 40px -24px rgba(42, 29, 20, 0.45);
+    opacity: var(--on);
+    transform: translateX(calc((1 - var(--on)) * -2rem));
+    /* Off-screen while hidden, so the last caption's button can't be tapped invisibly. */
+    translate: 0 calc(clamp(0, 1 - var(--on) * 40, 1) * 100vh);
+    font: 500 clamp(1.05rem, 0.9rem + 0.6vw, 1.3rem) / 1.3 var(--font-display);
+  }
+  .hero__parts b {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--accent);
+    font-size: 1.6rem;
+  }
+  .hero__parts .btn {
+    margin-top: 1.1rem;
+    display: flex;
+  }
+  .hero__hint {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 1rem;
+    translate: -50% 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--p, 0) * 8);
+  }
+  @media (min-width: 900px) {
+    .hero__pin {
+      align-items: center;
+    }
+    .hero__copy {
+      padding: 0 0 0 max(1.25rem, calc((100% - 1240px) / 2));
+    }
+    .hero__stage {
+      left: 32%;
+    }
+    .hero__stage::after {
+      background: linear-gradient(90deg, var(--bg) 0%, transparent 22%), linear-gradient(0deg, var(--bg) 2%, transparent 22%);
+    }
+    .hero__chap {
+      left: calc(32% + 1.5rem);
+    }
+    .finish--hero {
+      top: auto;
+      left: auto;
+      right: 2rem;
+      bottom: 2.5rem;
+    }
+  }
+  @media (max-width: 899px) {
+    .hd .btn {
+      display: none;
+    }
+    /* Stage grows into the space the copy leaves as it fades. */
+    .hero__stage {
+      bottom: calc(46% - 31% * min(1, var(--p, 0) * 3));
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 1.2rem + 5vw, 3.2rem);
+    }
+    .hero__ctas .btn:not(.btn--ghost) {
+      display: none;
+    }
+    .hero__copy {
+      padding-bottom: 5.5rem;
+    }
+    .lead {
+      margin-top: 0.9rem;
+    }
+    .hero__ctas {
+      margin-top: 1rem;
+    }
+    .hero__parts {
+      top: auto;
+      bottom: calc(6rem + env(safe-area-inset-bottom));
+      translate: none;
+      left: 1.25rem;
+      right: 1.25rem;
+    }
+    .hero__parts li {
+      max-width: none;
+      padding: 0.9rem 1.1rem;
+    }
+    .hero__parts b {
+      font-size: 1.3rem;
+    }
+  }
+  .motion .hero__copy {
+    will-change: opacity, transform;
+  }
+
+  /* Sections */
+  .sec {
+    padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+  }
+  .svc {
+    display: grid;
+    gap: 1.25rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc li {
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: inset 0 3px 0 var(--accent);
+    transition: transform 0.4s var(--ease);
+  }
+  .svc li:hover {
+    transform: translateY(-4px);
+  }
+  .svc__n {
+    display: block;
+    margin-bottom: 2.5rem;
+    color: var(--accent);
+    font: 700 4rem/1 var(--font-display);
+  }
+  .svc p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: 1.3fr 1fr 1fr;
+      align-items: end;
+    }
+    .svc li:nth-child(2) {
+      margin-bottom: 2.5rem;
+    }
+    .svc li:nth-child(3) {
+      margin-bottom: 5rem;
+    }
+  }
+
+  .marq {
+    overflow: hidden;
+    padding-block: 1.4rem;
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .marq__row {
+    display: flex;
+    width: max-content;
+    animation: marq 40s linear infinite;
+  }
+  .marq__row span {
+    padding-inline: 1.6rem;
+    font: 700 clamp(1.5rem, 1rem + 2vw, 2.4rem) / 1 var(--font-display);
+  }
+  .marq__row span::after {
+    content: '/';
+    margin-left: 3.2rem;
+    opacity: 0.5;
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .pick {
+    background: var(--surface);
+  }
+  .pick__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .pick .muted {
+    margin-top: 1.25rem;
+    max-width: 28rem;
+  }
+  .pick .finish {
+    margin-top: 1.75rem;
+    background: var(--bg);
+  }
+  .pick__note {
+    margin-top: 1rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .elev {
+    margin: 0;
+  }
+  .elev svg {
+    width: 100%;
+    border-radius: 0.5rem;
+  }
+  .elev__wall {
+    fill: var(--bg);
+  }
+  .elev__win {
+    fill: #fff8ec;
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  .elev__fr {
+    fill: var(--front);
+  }
+  .elev__ctr {
+    fill: var(--ctr);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  .elev__dk {
+    fill: #2a2825;
+  }
+  .elev__ln {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-opacity: 0.55;
+    fill-opacity: 1;
+  }
+  path.elev__ln:not(.elev__fr) {
+    fill: none;
+  }
+  .elev__brass path {
+    fill: none;
+    stroke: #c09a5c;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  @media (min-width: 900px) {
+    .pick__in {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .why {
+    display: grid;
+    gap: 3rem;
+  }
+  .why ul {
+    display: grid;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .why li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1.5px solid var(--accent);
+  }
+  .why li > span {
+    color: var(--accent);
+    font: 700 2.4rem/1 var(--font-display);
+  }
+  .why li p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .why {
+      grid-template-columns: 5fr 6fr;
+      align-items: start;
+    }
+    .why h2 {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  .band {
+    padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .band__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+  }
+  .band h2 {
+    max-width: 22ch;
+  }
+
+  .process {
+    position: relative;
+  }
+  .steps {
+    display: grid;
+    gap: 2.5rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  .steps__n {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    font: 700 4.5rem/1 var(--font-display);
+  }
+  .steps__line {
+    display: block;
+    height: 3px;
+    margin-top: 3rem;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(clamp(0, calc(var(--p, 1) * 1.8 - 0.3), 1));
+  }
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .rev-sec {
+    background: var(--surface);
+  }
+  .rev {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rev li {
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background: var(--bg);
+  }
+  .rev blockquote {
+    margin: 1rem 0;
+    font: 700 clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem) / 1.2 var(--font-display);
+  }
+  .rev p {
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.25rem;
+    box-shadow: inset 0 0 0 1px var(--sage-deep);
+    color: var(--sage-deep);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .rev {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .area__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .towns li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.25rem;
+    background: var(--surface);
+    font-size: 0.95rem;
+  }
+  .map {
+    margin: 0;
+  }
+  .map svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .map__route {
+    fill: none;
+    stroke: var(--sage-deep);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.75;
+  }
+  .motion .map:not(.is-in) .map__route {
+    stroke-dashoffset: 1;
+  }
+  .motion .map .map__route {
+    transition: stroke-dashoffset 1.4s var(--ease) calc(0.3s + var(--i) * 0.12s);
+  }
+  .map__town circle {
+    fill: var(--accent);
+  }
+  .map__town text {
+    fill: var(--fg);
+    font: 500 28px var(--font-body);
+  }
+  @media (max-width: 899px) {
+    .map__town text {
+      font-size: 44px;
+    }
+    /* The map carries the towns on phones; the list stays for screen readers. */
+    .towns {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (min-width: 900px) {
+    .area__in {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .contact {
+    background: var(--surface);
+  }
+  .contact__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .contact__phone {
+    display: block;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--accent);
+    font: 700 clamp(2rem, 1.4rem + 2.6vw, 3.4rem) / 1 var(--font-display);
+    text-decoration: none;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background: var(--bg);
+  }
+  .form label {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .form input,
+  .form select,
+  .form textarea {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(90, 62, 43, 0.4);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+  }
+  .form__note {
+    color: var(--fg);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  @media (min-width: 900px) {
+    .contact__in {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .ft {
+    padding-block: 4rem 3rem;
+  }
+  .ft__in {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ft__mark {
+    font: 700 clamp(2.2rem, 1.2rem + 4vw, 4.5rem) / 1 var(--font-display);
+  }
+  .ft__demo {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .ft__demo a {
+    color: var(--fg);
+  }
+</style>

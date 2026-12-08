@@ -1,5 +1,7 @@
 ---
 import TradePage from '../components/site/TradePage.astro';
+import Section from '../components/site/Section.astro';
+import DemoGrid from '../components/site/DemoGrid.astro';
 ---
 <TradePage
   path="/auto-repair/"
@@ -20,4 +22,12 @@ import TradePage from '../components/site/TradePage.astro';
     { q: 'We already have a booking button. Do we need this?', a: 'Maybe not. The free audit checks whether your button really books a time or just opens a form.' },
     { q: 'Do you work with shops outside the Twin Cities?', a: 'No. We only work in the seven-county Twin Cities metro.' },
   ]}
-/>
+>
+  <Fragment slot="example">
+    <Section id="auto-repair-website-example" kicker="Fictional demo" title="Example auto repair website">
+      <div class="prose"><p>Driveway Mobile Mechanic is a fictional business. Its site takes a brake assembly apart in 3D and lets a customer book a time slot from their phone.</p></div>
+      <DemoGrid only={['mobile-mechanic']} />
+      <div class="prose"><p><a href="/work/">See every demo</a></p></div>
+    </Section>
+  </Fragment>
+</TradePage>

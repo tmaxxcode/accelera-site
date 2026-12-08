@@ -1,0 +1,175 @@
+---
+/*
+  The portfolio grid: one card per ready demo from src/config/demos.ts (poster rendered from its own 3D scene,
+  brand, industry, how customers reach that business, its two brand colours). Optional filter by contact mode;
+  without JS every card shows. Used on /work/ and Who We Help.
+*/
+import Icon from '../ui/Icon.astro';
+import { demos, contactModes, type ContactMode } from '../../config/demos';
+
+interface Props {
+  filter?: boolean;
+  /** Show only these slugs (in this order). */
+  only?: string[];
+}
+const { filter = false, only } = Astro.props;
+const list = (only ? only.map((s) => demos.find((d) => d.slug === s)!).filter(Boolean) : demos).filter((d) => d.ready);
+const modes = (Object.keys(contactModes) as ContactMode[]).filter((m) => list.some((d) => d.mode === m));
+---
+{
+  filter && modes.length > 1 && (
+    <div class="dg__filter" role="group" aria-label="Filter demos by how customers reach the business" data-dg-filter>
+      <button type="button" aria-pressed="true" data-dg-mode="all">All</button>
+      {modes.map((m) => (
+        <button type="button" aria-pressed="false" data-dg-mode={m}>{contactModes[m]}</button>
+      ))}
+    </div>
+  )
+}
+<ul class="dg" role="list" data-dg>
+  {
+    list.map((d, i) => (
+      <li data-reveal data-dg-item={d.mode} style={`--d:${(i % 3) * 0.06}s`}>
+        <a class="dg__card" href={`/examples/${d.slug}/`} style={`--demo-bg:${d.bg};--demo-accent:${d.accent}`}>
+          <span class="dg__shot">
+            <img src={`/examples/${d.slug}/poster.webp`} alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+          </span>
+          <span class="dg__meta">
+            <span class="dg__sw" aria-hidden="true"><i /><i /></span>
+            {d.industry} · {contactModes[d.mode]}
+          </span>
+          <strong>{d.brand}</strong>
+          <span class="dg__sum">{d.summary}</span>
+          <span class="dg__go">Open the live demo <Icon name="arrow" size={16} /></span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-dg-filter]');
+  if (bar) {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-dg-item]')];
+    bar.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-dg-mode]');
+      if (!b) return;
+      bar.querySelectorAll('[data-dg-mode]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      for (const it of items) it.hidden = b.dataset.dgMode !== 'all' && it.dataset.dgItem !== b.dataset.dgMode;
+    });
+  }
+</script>
+
+<style>
+  .dg__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-bottom: var(--s-6);
+  }
+  .dg__filter button {
+    min-height: var(--tap);
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--fg);
+    font: 600 var(--fs-small) / 1 var(--font-text);
+    cursor: pointer;
+  }
+  .dg__filter button[aria-pressed='true'] {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .dg {
+    display: grid;
+    gap: var(--s-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 720px) {
+    .dg {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .dg {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .dg__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    height: 100%;
+    text-decoration: none;
+  }
+  .dg__shot {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    margin-bottom: var(--s-3);
+    border-radius: var(--r-lg);
+    background: var(--demo-bg);
+  }
+  .dg__shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-cut);
+  }
+  .dg__card:hover .dg__shot img {
+    transform: scale(1.04);
+  }
+  .dg__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--fg-2);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+  }
+  .dg__sw {
+    display: inline-flex;
+  }
+  .dg__sw i {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--demo-bg);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .dg__sw i + i {
+    margin-left: -0.25rem;
+    background: var(--demo-accent);
+  }
+  .dg__card strong {
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .dg__sum {
+    color: var(--fg-2);
+    line-height: 1.5;
+  }
+  .dg__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: var(--s-2);
+    font-weight: 600;
+  }
+  .dg__card:hover .dg__go {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  [data-dg-item][hidden] {
+    display: none;
+  }
+</style>

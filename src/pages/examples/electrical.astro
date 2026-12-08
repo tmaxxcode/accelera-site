@@ -1,0 +1,1108 @@
+---
+/*
+  Ampere & Oak Electric (fictional electrician demo). Brief: 02-WEBSITE/plans/demos/electrical.md.
+  Signature: a breaker panel in 3D, front-on and centered, that opens, lifts apart and runs current through
+  glowing wires as you scroll (src/demos/electrical/scene.ts). A Normal / Overloaded switch trips one breaker.
+  Sends nothing, places no calls.
+*/
+import DemoLayout from '../../layouts/DemoLayout.astro';
+
+const phone = '(612) 555-0163';
+const services = [
+  { t: 'Panel upgrades', d: 'More capacity and safer breakers, so the house can run what you have plugged in.', i: 'panel' },
+  { t: 'EV chargers and generators', d: 'Installed and permitted, on a circuit sized for the job.', i: 'bolt' },
+  { t: 'Rewiring and lighting', d: 'Outlets, circuits and clean fixtures, with walls left tidy.', i: 'bulb' },
+];
+const why = [
+  { t: 'Permits pulled and inspected', d: 'We file the permit and book the inspection. You are never the one chasing paperwork.' },
+  { t: 'Written quote, no surprises', d: 'You get the price in writing before work starts, and it is the price on the invoice.' },
+  { t: 'Clear photos of your work', d: 'At handoff you get photos of what is behind the cover, labelled, for your records.' },
+];
+const steps = [
+  { t: 'Request a quote', d: 'Tell us the job and your town. A person writes back, not a form letter.' },
+  { t: 'Walk-through', d: 'We look at the panel and the run, and note what code needs.' },
+  { t: 'Fixed quote', d: 'One written price, with options where there is a real choice.' },
+  { t: 'Install and inspect', d: 'We do the work, the inspector signs off, and we label every circuit.' },
+];
+const circuits = [
+  { n: 'Main', d: 'Cuts the whole house at once. The first thing we check on any panel.' },
+  { n: 'Kitchen', d: 'Counter outlets on protected circuits where code asks for them.' },
+  { n: 'Range', d: 'A dedicated circuit for the oven or cooktop.' },
+  { n: 'Dryer', d: 'Its own heavy circuit, so nothing else shares the load.' },
+  { n: 'EV charger', d: 'A dedicated, permitted circuit run to the garage.' },
+  { n: 'Furnace', d: 'On its own breaker, so service never means shutting off the house.' },
+  { n: 'Garage', d: 'Outlets and the door opener, kept apart from the house lights.' },
+  { n: 'Bath', d: 'Protected outlets, so a wet hand and a hair dryer stay a safe pair.' },
+  { n: 'Living room', d: 'Lights and outlets on a circuit that is not also the kitchen.' },
+  { n: 'Bedrooms', d: 'Lights and outlets with arc protection where code asks for it.' },
+  { n: 'Basement', d: 'Lights, outlets and the workbench on their own run.' },
+  { n: 'Sump pump', d: 'Kept on a separate circuit so it keeps running.' },
+];
+const reviews = [
+  { q: 'Panel done in a day.', who: 'Rachel, Minnetonka' },
+  { q: 'EV charger works great.', who: 'Ben, Woodbury' },
+  { q: 'Explained every step.', who: 'Lena, Roseville' },
+];
+// Stylized map (not to scale): x from longitude, y from latitude. Routes run in right angles, like traces on a board.
+const towns = [
+  { n: 'Minneapolis', lat: 44.98, lon: -93.27, hub: true },
+  { n: 'St. Paul', lat: 44.95, lon: -93.09 },
+  { n: 'Minnetonka', lat: 44.92, lon: -93.5 },
+  { n: 'Eden Prairie', lat: 44.85, lon: -93.47 },
+  { n: 'Woodbury', lat: 44.92, lon: -92.96 },
+  { n: 'Blaine', lat: 45.16, lon: -93.24 },
+  { n: 'Burnsville', lat: 44.77, lon: -93.28 },
+  { n: 'Roseville', lat: 45.01, lon: -93.16 },
+].map((t) => ({ ...t, x: Math.round(((t.lon + 93.62) / 0.78) * 1000), y: Math.round(((45.19 - t.lat) / 0.45) * 560) }));
+const hub = towns[0];
+---
+<DemoLayout
+  brand="Ampere & Oak Electric"
+  industry="electrical"
+  description="Ampere & Oak Electric is a fictional Twin Cities electrician: a demo website by Accelera."
+  fonts="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&f[]=erode@400,500,600&display=swap"
+  theme="#0F1B35"
+  poster="/examples/electrical/poster.webp"
+>
+  <header class="hd">
+    <nav class="hd__nav" aria-label="Ampere & Oak">
+      <a href="#services">Services</a>
+      <a href="#panel">Your panel</a>
+      <a href="#process">Process</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="logo" href="#main" aria-label="Ampere & Oak Electric, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M17.5 6 10 17.5h5L13.5 26 22 14h-5z" fill="var(--filament)" />
+      </svg>
+      <span>Ampere <i>&amp;</i> Oak <small>Electric</small></span>
+    </a>
+    <a class="btn btn--sm hd__cta" href="#contact">Get a quote</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-demo-scroll data-scrub="pin" aria-labelledby="hero-h" data-hero>
+      <div class="hero__pin">
+        <div class="demo-stage hero__stage" aria-hidden="true">
+          <img src="/examples/electrical/poster.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+          <div data-demo-canvas></div>
+        </div>
+        <div class="hero__copy">
+          <h1 id="hero-h" data-split>Electricians for <span class="nw">Twin Cities</span> homes</h1>
+          <p class="lead" data-reveal style="--d:.35s">Panel upgrades, EV chargers and rewiring, quoted in writing and done to code.</p>
+        </div>
+        <ol class="hero__caps" aria-label="What the panel is doing">
+          <li style="--a:.12;--b:.36"><b>01</b> The door comes off and the breakers and bus bars lift apart, so you can see every layer of the panel.</li>
+          <li style="--a:.36;--b:.6"><b>02</b> Current runs from the bus bars through each breaker and out along its own wire to the circuit it feeds.</li>
+          <li style="--a:.6;--b:.84"><b>03</b> An inspection pass checks every circuit, then the panel is reassembled with the power off.</li>
+          <li style="--a:.84;--b:1.06"><b>04</b> Breakers click back on one by one and the house is live. <a href="#contact">Get a quote</a></li>
+        </ol>
+        <div class="hero__bar">
+          <div class="hero__ctas">
+            <a class="btn" href="#contact">Get a quote</a>
+            <a class="btn btn--ghost" href="#walk">Request a walk-through</a>
+          </div>
+          <div class="load" role="group" aria-label="Panel load">
+            <button type="button" data-load="normal" aria-pressed="true">Normal</button>
+            <button type="button" data-load="overload" aria-pressed="false">Overloaded</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="sec" aria-labelledby="svc-h">
+      <div class="wrap">
+        <h2 id="svc-h" data-split>Three jobs, done properly</h2>
+        <ol class="svc" role="list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.09}s`}>
+              <span class="svc__node" aria-hidden="true"></span>
+              <svg class="svc__ico" viewBox="0 0 48 48" aria-hidden="true">
+                {s.i === 'panel' && <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="9" y="5" width="30" height="38" rx="3" /><path d="M16 14h7M25 14h7M16 22h7M25 22h7M16 30h7M25 30h7" /></g>}
+                {s.i === 'bolt' && <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="24" cy="24" r="18" /><path d="M26 10 15 26h8l-2 12 12-17h-8z" /></g>}
+                {s.i === 'bulb' && <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M17 33c0-3-5-5-5-11a12 12 0 0 1 24 0c0 6-5 8-5 11z" /><path d="M18 39h12M20 44h8" /></g>}
+              </svg>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="panel" class="sec explorer" aria-labelledby="exp-h">
+      <div class="wrap explorer__in">
+        <div>
+          <h2 id="exp-h" data-split>What each breaker is for</h2>
+          <p class="explorer__lead" data-reveal>Pick a breaker. This is the kind of thing we label and explain at handoff.</p>
+          <div class="readout" aria-live="polite" data-reveal style="--d:.15s">
+            <p class="readout__t" data-readout-t>Main</p>
+            <p class="readout__d" data-readout-d>{circuits[0].d}</p>
+          </div>
+        </div>
+        <div class="panelui" role="group" aria-label="Breaker panel">
+          <button type="button" class="brk brk--main" data-brk="0" aria-pressed="true"><i aria-hidden="true"></i>Main</button>
+          <div class="panelui__grid">
+            {circuits.slice(1).map((c, i) => (
+              <button type="button" class="brk" data-brk={i + 1} aria-pressed="false"><i aria-hidden="true"></i>{c.n}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec why" aria-labelledby="why-h">
+      <div class="wrap">
+        <h2 id="why-h" data-split>Three promises, in writing</h2>
+        <ul class="why__list" role="list">
+          {why.map((w, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="why__n" aria-hidden="true">{i + 1}</span>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="process" class="sec process" data-scrub aria-labelledby="proc-h">
+      <div class="wrap">
+        <h2 id="proc-h" data-split>From request to sign-off</h2>
+        <ol class="steps" role="list">
+          {steps.map((s, i) => (
+            <li style={`--k:${i}`}>
+              <span class="steps__node" aria-hidden="true"></span>
+              <span class="steps__n">0{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="walk" class="band" aria-labelledby="band-h">
+      <div class="band__track" aria-hidden="true">
+        <span>Request a walk-through · Request a walk-through · Request a walk-through · Request a walk-through · </span>
+        <span>Request a walk-through · Request a walk-through · Request a walk-through · Request a walk-through · </span>
+      </div>
+      <div class="wrap band__in">
+        <h2 id="band-h" data-split>Not sure what your panel needs?</h2>
+        <a class="btn btn--dark" href="#contact" data-reveal>Request a walk-through</a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" data-split>Sample reviews</h2>
+        <ul class="rev" role="list">
+          {reviews.map((r, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="tag">Sample</span>
+              <blockquote>“{r.q}”</blockquote>
+              <p>{r.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="area" class="sec area" aria-labelledby="area-h">
+      <div class="wrap area__in">
+        <div>
+          <h2 id="area-h" data-split>Across the <span class="nw">Twin Cities</span></h2>
+          <ul class="towns" role="list">{towns.map((t) => <li>{t.n}</li>)}</ul>
+        </div>
+        <figure class="map" data-reveal>
+          <svg viewBox="0 0 1000 560" role="img" aria-label="Stylized circuit map of the towns served, not to scale">
+            {towns.filter((t) => t !== hub).map((t, i) => (
+              <path class="map__route" style={`--i:${i}`} pathLength="1" d={`M${hub.x} ${hub.y} H${Math.round((hub.x + t.x) / 2)} V${t.y} H${t.x}`} />
+            ))}
+            {towns.map((t, i) => (
+              <g class="map__town" style={`--i:${i}`} transform={`translate(${t.x} ${t.y})`}>
+                <circle r={t === hub ? 12 : 7} />
+                <text y={-18} text-anchor="middle">{t.n}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Stylized, not to scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" aria-labelledby="ct-h">
+      <div class="wrap contact__in">
+        <div>
+          <h2 id="ct-h" data-split>Tell us about the job</h2>
+          <p class="contact__lead" data-reveal>A written quote comes back before any work starts. Prefer to talk first?</p>
+          <a class="contact__phone" href="#contact" aria-label={`Demo phone number ${phone}`}>{phone}</a>
+          <p class="muted">Demo number. This site places no calls and sends nothing.</p>
+        </div>
+        <form class="form" data-demo-form>
+          <label>Name<input name="name" autocomplete="off" /></label>
+          <label>Phone<input name="phone" inputmode="tel" autocomplete="off" /></label>
+          <label>Town<input name="town" autocomplete="off" /></label>
+          <label>What do you need?
+            <select name="job">
+              <option>Panel upgrade</option>
+              <option>EV charger or generator</option>
+              <option>Rewiring or lighting</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>Details<textarea name="details" rows="3"></textarea></label>
+          <button class="btn" type="submit">Send my quote request</button>
+          <p class="form__note" role="status" aria-live="polite" hidden>Demo only: nothing was sent. On a real site this goes straight to the team.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <p class="ft__mark">Ampere <i>&amp;</i> Oak <span>Electric</span></p>
+      <p class="muted">Wired right. Signed off clean.</p>
+      <p class="muted ft__demo">A fictional company. Website by <a href="/">Accelera</a>, built to show what yours could look like. <a href="/work/">See all demos</a></p>
+    </div>
+  </footer>
+
+  <a class="btn demo-sticky" href="#contact">Get a quote</a>
+</DemoLayout>
+
+<script>
+  import { bootDemoScene } from '../../scripts/demo-3d';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) bootDemoScene(root, () => import('../../demos/electrical/scene'));
+
+  // Normal / Overloaded: tells the scene (it trips one breaker, then resets).
+  document.documentElement.dataset.load = 'normal';
+  document.querySelectorAll<HTMLButtonElement>('[data-load]').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.documentElement.dataset.load = b.dataset.load;
+      document.querySelectorAll('[data-load]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      dispatchEvent(new CustomEvent('demo:load', { detail: b.dataset.load }));
+    }),
+  );
+
+  // Panel explorer
+  const data = [...document.querySelectorAll<HTMLButtonElement>('[data-brk]')];
+  const info = JSON.parse(document.querySelector<HTMLElement>('[data-circuits]')?.textContent ?? '[]') as { n: string; d: string }[];
+  const rt = document.querySelector<HTMLElement>('[data-readout-t]');
+  const rd = document.querySelector<HTMLElement>('[data-readout-d]');
+  data.forEach((b) =>
+    b.addEventListener('click', () => {
+      const c = info[Number(b.dataset.brk)];
+      if (!c || !rt || !rd) return;
+      data.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      rt.textContent = c.n;
+      rd.textContent = c.d;
+    }),
+  );
+
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.form__note')!.hidden = false;
+  });
+</script>
+<script type="application/json" data-circuits set:html={JSON.stringify(circuits)} />
+
+<style is:global>
+  html {
+    --bg: #0f1b35;
+    --surface: #182848;
+    --fg: #ece8df;
+    --muted: #9faac4;
+    --accent: #1fd1f9;
+    --filament: #f5e6b8;
+    --font-display: 'Clash Grotesk';
+    --font-body: 'Erode';
+    --ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  h2 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    max-width: 20ch;
+  }
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 500;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: var(--accent);
+    color: var(--bg);
+    font: 600 1rem/1 var(--font-display);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px var(--accent);
+  }
+  .btn--ghost {
+    background: rgba(15, 27, 53, 0.7);
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px rgba(236, 232, 223, 0.4);
+  }
+  .btn--dark {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .btn--sm {
+    min-height: 2.6rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.92rem;
+  }
+
+  /* Header: nav left, mark centered, button right */
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.7rem max(1.25rem, calc((100% - 1240px) / 2));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(159, 170, 196, 0.15);
+  }
+  .hd__nav {
+    display: none;
+    gap: 1.6rem;
+  }
+  .hd__nav a {
+    color: var(--muted);
+    font: 500 0.95rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .hd__nav a:hover {
+    color: var(--fg);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    grid-column: 1;
+    color: var(--fg);
+    font: 600 1.15rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .logo svg {
+    width: 1.9rem;
+    height: 1.9rem;
+    color: var(--accent);
+  }
+  .logo i,
+  .ft__mark i {
+    color: var(--filament);
+    font-style: normal;
+  }
+  .logo small {
+    margin-left: 0.15rem;
+    color: var(--muted);
+    font: 500 0.7rem/1 var(--font-display);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .hd__cta {
+    justify-self: end;
+    grid-column: 3;
+  }
+  @media (min-width: 960px) {
+    .hd__nav {
+      display: flex;
+    }
+    .logo {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 380px) {
+    .logo small {
+      display: none;
+    }
+  }
+
+  /* Hero: centered, full-bleed, pinned for 3 screens while the panel opens up */
+  .hero {
+    --hd-h: 3.9rem;
+    height: 320svh;
+  }
+  .hero__pin {
+    position: sticky;
+    top: var(--hd-h);
+    height: calc(100svh - var(--hd-h));
+    overflow: hidden;
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(55% 60% at 50% 52%, #1c3a66, var(--bg) 72%);
+  }
+  .hero__stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(15, 27, 53, 0) 26%), linear-gradient(0deg, var(--bg) 0%, rgba(15, 27, 53, 0) 14%);
+    pointer-events: none;
+  }
+  .hero__copy {
+    position: absolute;
+    z-index: 2;
+    inset: 1.4rem 1.25rem auto;
+    text-align: center;
+    opacity: calc(1 - var(--p, 0) * 7);
+    transform: translateY(calc(var(--p, 0) * -4rem));
+  }
+  .hero h1 {
+    margin-inline: auto;
+    max-width: 22ch;
+    font-size: clamp(2.1rem, 1rem + 3.4vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .lead {
+    max-width: 46rem;
+    margin: 0.9rem auto 0;
+    color: var(--muted);
+    font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.2rem);
+  }
+  .hero__bar {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 1.3rem;
+    translate: -50% 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem 1.25rem;
+    width: max-content;
+    max-width: calc(100% - 2.5rem);
+  }
+  .hero__ctas {
+    display: flex;
+    gap: 0.75rem;
+    opacity: calc(1 - var(--p, 0) * 7);
+  }
+  .load {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.28rem;
+    border-radius: 0.8rem;
+    background: rgba(24, 40, 72, 0.92);
+    box-shadow: inset 0 0 0 1px rgba(159, 170, 196, 0.3);
+  }
+  .load button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background: transparent;
+    color: var(--muted);
+    font: 600 0.95rem/1 var(--font-display);
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .load button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .load button[data-load='overload'][aria-pressed='true'] {
+    background: var(--filament);
+  }
+  .hero__caps {
+    position: absolute;
+    z-index: 2;
+    left: max(1.25rem, calc((100% - 1240px) / 2));
+    top: 50%;
+    translate: 0 -50%;
+    width: min(17rem, 26vw);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero__caps li {
+    --on: clamp(0, min((var(--p, 0) - var(--a)) * 30, (var(--b) - var(--p, 0)) * 30), 1);
+    position: absolute;
+    inset: 0 auto auto 0;
+    translate: 0 -50%;
+    padding: 0.9rem 1rem;
+    border-radius: 0.7rem;
+    background: rgba(24, 40, 72, 0.96);
+    box-shadow: inset 0 0 0 1px rgba(31, 209, 249, 0.3);
+    opacity: var(--on);
+    transform: translateX(calc((1 - var(--on)) * -1.5rem));
+    font: 500 1.05rem/1.25 var(--font-display);
+    pointer-events: none;
+  }
+  .hero__caps li a {
+    display: inline-block;
+    margin-top: 0.4rem;
+    color: var(--accent);
+    font-weight: 600;
+    pointer-events: auto;
+  }
+  .hero__caps b {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--accent);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+  }
+  /* Desktop: the stage starts below the headline and lead, then rises to full height as they fade. */
+  @media (min-width: 900px) {
+    .hero__stage {
+      top: calc(8.5rem * (1 - clamp(0, var(--p, 0) * 6, 1)));
+    }
+  }
+  @media (max-width: 899px) {
+    .hero__stage {
+      bottom: calc(38% * (1 - clamp(0, var(--p, 0) * 6, 1)));
+    }
+    .hero__stage::after {
+      background: linear-gradient(0deg, var(--bg) 0%, rgba(15, 27, 53, 0) 18%);
+    }
+    .hero__copy {
+      inset: auto 1.25rem calc(6rem + env(safe-area-inset-bottom));
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 1.2rem + 4.2vw, 2.6rem);
+    }
+    .lead {
+      margin-top: 0.6rem;
+      font-size: 1rem;
+    }
+    .hero__ctas {
+      display: none;
+    }
+    .hero__bar {
+      bottom: auto;
+      top: 0.7rem;
+    }
+    .hd__cta {
+      display: none;
+    }
+    .hero__caps {
+      left: 1.25rem;
+      right: 1.25rem;
+      top: auto;
+      bottom: calc(6rem + env(safe-area-inset-bottom));
+      translate: none;
+      width: auto;
+    }
+    .hero__caps li {
+      inset: auto 0 0 0;
+      translate: none;
+      transform: translateY(calc((1 - var(--on)) * 1rem));
+      text-align: left;
+    }
+  }
+  .motion .hero__copy {
+    will-change: opacity, transform;
+  }
+
+  /* Sections */
+  .sec {
+    padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+  }
+  .svc {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc li {
+    position: relative;
+    padding: 2.4rem 1.6rem 1.8rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(159, 170, 196, 0.16);
+  }
+  .svc__node {
+    position: absolute;
+    top: -0.45rem;
+    left: 1.6rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--bg), 0 0 18px 2px var(--accent);
+  }
+  .svc__ico {
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-bottom: 1.2rem;
+    color: var(--filament);
+  }
+  .svc p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .svc::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+      opacity: 0.6;
+    }
+  }
+
+  .explorer {
+    background: var(--surface);
+  }
+  .explorer__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .explorer__lead {
+    margin-top: 1.2rem;
+    max-width: 30rem;
+    color: var(--muted);
+  }
+  .readout {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-left: 3px solid var(--filament);
+    border-radius: 0 0.8rem 0.8rem 0;
+    background: var(--bg);
+  }
+  .readout__t {
+    font: 600 1.7rem/1.1 var(--font-display);
+  }
+  .readout__d {
+    margin-top: 0.5rem;
+    min-height: 3.2em;
+    color: var(--muted);
+  }
+  .panelui {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.2rem;
+    border-radius: 1.2rem;
+    background: #2c3f69;
+    box-shadow: inset 0 0 0 2px rgba(236, 232, 223, 0.12), 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+  .panelui__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 0.7rem;
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+    background: #1a2748;
+  }
+  .brk {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.6rem 0.8rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: #26365e;
+    color: var(--fg);
+    font: 500 0.95rem/1.1 var(--font-display);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      transform 0.25s var(--ease);
+  }
+  .brk i {
+    flex: none;
+    width: 0.4rem;
+    height: 1.2rem;
+    border-radius: 2px;
+    background: var(--muted);
+    transition:
+      background 0.25s,
+      box-shadow 0.25s;
+  }
+  .brk:hover {
+    transform: translateY(-1px);
+  }
+  .brk[aria-pressed='true'] {
+    background: #34497d;
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .brk[aria-pressed='true'] i {
+    background: var(--accent);
+    box-shadow: 0 0 10px 1px var(--accent);
+  }
+  .brk--main {
+    justify-content: center;
+    min-height: 3.4rem;
+    font-size: 1.05rem;
+  }
+  @media (min-width: 900px) {
+    .explorer__in {
+      grid-template-columns: 1fr 1fr;
+    }
+    .panelui {
+      width: min(100%, 30rem);
+      justify-self: end;
+    }
+  }
+
+  .why__list {
+    display: grid;
+    gap: 2.5rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .why__n {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: transparent;
+    font: 600 clamp(5rem, 3rem + 7vw, 8.5rem) / 0.9 var(--font-display);
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+  .why__list p {
+    margin-top: 0.6rem;
+    max-width: 24rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .why__list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .process {
+    position: relative;
+    background: var(--surface);
+  }
+  .steps {
+    --fill: clamp(0, calc((var(--p, 1) - 0.18) * 3.2), 1);
+    position: relative;
+    display: grid;
+    gap: 2.4rem;
+    margin: 3.5rem 0 0;
+    padding: 0 0 0 2.2rem;
+    list-style: none;
+  }
+  .steps::before,
+  .steps::after {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: rgba(159, 170, 196, 0.3);
+  }
+  .steps::after {
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    transform-origin: 50% 0;
+    transform: scaleY(var(--fill));
+  }
+  .steps li {
+    --on: clamp(0, calc((var(--p, 1) - 0.2 - var(--k) * 0.11) * 14), 1);
+    position: relative;
+    opacity: calc(0.9 + var(--on) * 0.1);
+  }
+  .steps__node {
+    position: absolute;
+    left: -2.2rem;
+    top: 0.4rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) calc(var(--on) * 100%), var(--surface));
+    box-shadow: 0 0 0 4px var(--surface), 0 0 calc(var(--on) * 16px) var(--accent);
+  }
+  .steps__n {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--filament);
+    font: 600 1rem/1 var(--font-display);
+    letter-spacing: 0.14em;
+  }
+  .steps li p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      padding: 2.6rem 0 0;
+    }
+    .steps::before,
+    .steps::after {
+      left: 0;
+      right: 0;
+      top: 0.45rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .steps::after {
+      transform-origin: 0 50%;
+      transform: scaleX(var(--fill));
+    }
+    .steps__node {
+      left: 0;
+      top: -2.15rem;
+    }
+  }
+
+  .band {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+    background: var(--filament);
+    color: var(--bg);
+  }
+  .band__track {
+    display: flex;
+    width: max-content;
+    margin-bottom: 2rem;
+    color: rgba(15, 27, 53, 0.22);
+    font: 600 clamp(3rem, 2rem + 5vw, 6rem) / 1 var(--font-display);
+    white-space: nowrap;
+  }
+  .motion .band__track {
+    animation: marquee 40s linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .band__in {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .band h2 {
+    max-width: 18ch;
+  }
+
+  .rev {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rev li {
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(159, 170, 196, 0.16);
+  }
+  .rev blockquote {
+    margin: 1.2rem 0;
+    font: 500 clamp(1.5rem, 1.2rem + 1vw, 2rem) / 1.2 var(--font-display);
+  }
+  .rev p {
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.3rem;
+    box-shadow: inset 0 0 0 1px var(--filament);
+    color: var(--filament);
+    font: 600 0.72rem/1.3 var(--font-display);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .rev {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+    }
+    .rev li:nth-child(2) {
+      margin-top: 3rem;
+    }
+    .rev li:nth-child(3) {
+      margin-top: 1.5rem;
+    }
+  }
+
+  .area {
+    background: var(--surface);
+  }
+  .area__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .towns li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.4rem;
+    background: var(--bg);
+    font-size: 0.98rem;
+  }
+  .map {
+    margin: 0;
+  }
+  .map svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .map__route {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.8;
+  }
+  .motion .map:not(.is-in) .map__route {
+    stroke-dashoffset: 1;
+  }
+  .motion .map .map__route {
+    transition: stroke-dashoffset 1.5s var(--ease) calc(0.3s + var(--i) * 0.14s);
+  }
+  .map__town circle {
+    fill: var(--filament);
+  }
+  .map__town text {
+    fill: var(--fg);
+    font: 500 26px var(--font-display);
+  }
+  @media (min-width: 900px) {
+    .area__in {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .contact__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .contact__lead {
+    margin-top: 1.2rem;
+    max-width: 28rem;
+    color: var(--muted);
+  }
+  .contact__phone {
+    display: block;
+    margin: 0.4rem 0 0.5rem;
+    color: var(--accent);
+    font: 600 clamp(2rem, 1.4rem + 2.6vw, 3.4rem) / 1 var(--font-display);
+    text-decoration: none;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(31, 209, 249, 0.3);
+  }
+  .form label {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .form input,
+  .form select,
+  .form textarea {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(159, 170, 196, 0.4);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+  .form__note {
+    color: var(--fg);
+    font-size: 0.92rem;
+  }
+  @media (min-width: 900px) {
+    .contact__in {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .ft {
+    padding-block: 4rem 3rem;
+    border-top: 1px solid rgba(159, 170, 196, 0.2);
+    text-align: center;
+  }
+  .ft__in {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ft__mark {
+    font: 600 clamp(2.2rem, 1.2rem + 4vw, 4.5rem) / 1 var(--font-display);
+  }
+  .ft__mark span {
+    color: var(--accent);
+  }
+  .ft__demo {
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+  }
+  .ft__demo a {
+    color: var(--fg);
+  }
+</style>

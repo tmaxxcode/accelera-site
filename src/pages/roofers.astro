@@ -1,5 +1,7 @@
 ---
 import TradePage from '../components/site/TradePage.astro';
+import Section from '../components/site/Section.astro';
+import DemoGrid from '../components/site/DemoGrid.astro';
 ---
 <TradePage
   path="/roofers/"
@@ -20,4 +22,12 @@ import TradePage from '../components/site/TradePage.astro';
     { q: 'Can homeowners ask for an inspection on the site?', a: 'Yes. Online booking can be part of your site if you want it.' },
     { q: 'Do you work with roofers outside the Twin Cities?', a: 'No. We only work in the seven-county Twin Cities metro.' },
   ]}
-/>
+>
+  <Fragment slot="example">
+    <Section id="roofing-website-example" kicker="Fictional demo" title="Example roofing website">
+      <div class="prose"><p>Stonegable Roofing is a fictional business. Its site shows every layer of a roof in 3D, so a homeowner understands the job before they ask for a quote.</p></div>
+      <DemoGrid only={['roofing']} />
+      <div class="prose"><p><a href="/work/">See every demo</a></p></div>
+    </Section>
+  </Fragment>
+</TradePage>

@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/site/PageHero.astro';
 import Section from '../components/site/Section.astro';
 import LinkCards from '../components/site/LinkCards.astro';
+import DemoGrid from '../components/site/DemoGrid.astro';
 import AuditCta from '../components/site/AuditCta.astro';
 import { pages } from '../config/site';
 import { breadcrumbSchema } from '../config/schema';
@@ -13,17 +14,17 @@ const paths = [
   {
     title: 'Request a quote',
     description: 'Show what you do, where you work, and what a customer should include in a quote request.',
-    examples: 'Mobile mechanics, landscapers, and photographers',
+    examples: 'Roofers, remodelers, landscapers and tree services',
   },
   {
     title: 'Book an appointment',
     description: 'Explain the services and give customers a clear route to request an appointment or book online.',
-    examples: 'Salons, tutors, and music teachers',
+    examples: 'House cleaners, barbers and mobile mechanics',
   },
   {
     title: 'Call for service',
     description: 'Help customers check the service area and call from a phone when they need help.',
-    examples: 'Plumbers, locksmiths, and auto repair shops',
+    examples: 'Heating and cooling, plumbing, electrical and auto repair',
   },
 ];
 ---
@@ -52,23 +53,8 @@ const paths = [
   </Section>
 
   <Section id="examples" title="Try the example websites">
-    <div class="prose">
-      <ul class="paths" role="list">
-        <li>
-          <img src="/examples/mobile-mechanic.webp" alt="" width="1050" height="700" loading="lazy" />
-          <h3>Driveway Mobile Mechanic</h3>
-          <p>See which jobs can happen on-site and try an estimate request with a sample vehicle and ZIP code.</p>
-          <a href="/examples/mobile-mechanic/">Try the mechanic demo</a>
-        </li>
-        <li>
-          <img src="/examples/plumbing.webp" alt="" width="1050" height="700" loading="lazy" />
-          <h3>Kettle Creek Plumbing</h3>
-          <p>See how a homeowner finds urgent help and checks whether their town is covered.</p>
-          <a href="/examples/plumbing/">Try the plumbing demo</a>
-        </li>
-      </ul>
-      <p>Both examples are fictional. The demo actions send no data and place no calls.</p>
-    </div>
+    <DemoGrid only={['hvac', 'plumbing', 'electrical', 'mobile-mechanic', 'roofing', 'remodeling']} />
+    <p class="more"><a href="/work/">See every demo</a>. The businesses are fictional; the demos send no data and place no calls.</p>
   </Section>
 
   <Section id="trade-pages" title="Website guides for specific trades" tone="paper">
@@ -96,11 +82,9 @@ const paths = [
     border-radius: var(--r-lg);
     background: var(--surface);
   }
-  .paths img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--r-lg);
+  .more {
+    margin-top: var(--s-6);
+    color: var(--fg-2);
   }
   .paths h3 {
     font-size: var(--fs-h4);

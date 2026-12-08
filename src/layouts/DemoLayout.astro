@@ -1,0 +1,54 @@
+---
+/*
+  Shell for one /examples/ demo site: noindex, its own Fontshare fonts, the fictional-demo bar with a way
+  back to Accelera, and the shared cinema grammar (reveals, split type, scroll scrub). The demo page owns
+  everything else: header, sections, footer, tokens and styles. Demos send no data and place no calls.
+*/
+import '../styles/demo-base.css';
+
+interface Props {
+  brand: string;
+  industry: string;
+  description: string;
+  /** Fontshare CSS URL for the demo's two fonts. */
+  fonts: string;
+  /** Theme color for the browser UI. */
+  theme: string;
+  /** Poster to preload (the hero LCP image), e.g. /examples/hvac/poster.webp */
+  poster?: string;
+}
+const { brand, industry, description, fonts, theme, poster } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={theme} />
+    <title>{brand} | Fictional {industry} website by Accelera</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href={fonts} />
+    {poster && <link rel="preload" as="image" href={poster} fetchpriority="high" />}
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <a class="demo-skip" href="#main">Skip to content</a>
+    <aside class="demo-bar" aria-label="About this demo">
+      <span class="demo-bar__long"><strong>Fictional {industry} website</strong>, built by Accelera to show what your site could look like.</span>
+      <span class="demo-bar__short"><strong>Fictional demo</strong> by Accelera</span>
+      <a href="/work/">See all demos</a>
+    </aside>
+    <slot />
+  </body>
+</html>
+
+<script>
+  import { startCinema } from '../scripts/cinema';
+  startCinema();
+</script>

@@ -1,0 +1,1174 @@
+---
+/*
+  Ringmark Tree Care (fictional tree service demo). Brief: 02-WEBSITE/plans/demos/tree-service.md.
+  Signature: an oak trunk section is sawn through as you scroll, the disc stands up and its 40 growth rings
+  light up one per year (src/demos/tree-service/scene.ts). Healthy / Stressed switch redraws the wood.
+  Sends nothing, places no calls.
+*/
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import { RINGS, WOOD, ringRadii } from '../../demos/tree-service/rings';
+
+const phone = '(763) 555-0170';
+const services = [
+  { t: 'Tree removal', d: 'Crane and rigging for the big ones, a climber and ropes where the yard is tight. Stump grinding when you want it gone.', s: 'Oak, maple, ash, elm: dead, leaning or in the wrong place.' },
+  { t: 'Pruning and health care', d: 'Structure pruning, plus a disease and pest check every time we are up there.', s: 'Oaks pruned in the cold months. Ash checked for emerald ash borer. Elms watched for Dutch elm disease.' },
+  { t: 'Storm cleanup', d: 'Fast response after wind and ice. Limbs off the roof, trunks off the fence, the street cleared.', s: 'Silver maples and old ash drop big limbs first.' },
+];
+const why = [
+  { n: '1', t: 'Assessment before any cut', d: 'We walk the tree, read it from the roots up, and tell you what we see before anyone starts a saw.' },
+  { n: '2', t: 'Insured crews, clean yards', d: 'Brush chipped, sawdust raked, and the lawn left the way we found it.' },
+  { n: '3', t: 'Honest advice', d: 'Sometimes the tree can stay. If a prune or a cable will do, that is what we will quote.' },
+];
+const steps = [
+  { t: 'Call or request', d: 'Tell us about the tree and where it is. We find a time that suits you.' },
+  { t: 'On-site assessment', d: 'We look at the trunk, the crown, the roots and what is underneath. No charge.' },
+  { t: 'Written quote', d: 'One price on paper, with options if there is a real choice.' },
+  { t: 'Work and cleanup', d: 'The crew does the work and leaves the yard clean.' },
+];
+const reviews = [
+  { q: 'Took down a huge oak safely.', who: 'Pete, Edina' },
+  { q: 'Honest, saved my maple.', who: 'Gina, Stillwater' },
+  { q: 'Fast after the storm.', who: 'Omar, Blaine' },
+];
+const chapters = [
+  { r: 'Rings 1 to 10', d: 'The widest rings. A young tree in open light, putting on size every year.' },
+  { r: 'Rings 11 to 20', d: 'Growth slows as the crown fills in and the neighbors grow up. A thin run can be a dry stretch.' },
+  { r: 'Rings 21 to 30', d: 'Steady years with a wet one or two. Narrow rings here can also mean root damage or crowding.' },
+  { r: 'Rings 31 to 40', d: 'The recent years matter most for a removal decision. Tight, shrinking rings point to a tree in trouble.' },
+];
+const species = [
+  { n: 'Oak', d: 'Oak wilt spreads in spring and summer, so we prune oaks in the cold months.' },
+  { n: 'Ash', d: 'Emerald ash borer was first found in Minnesota in 2009. We help you decide which ash to treat and which to remove.' },
+  { n: 'Elm', d: 'Dutch elm disease shows up as flagging branches in early summer. Fast removal slows the spread.' },
+  { n: 'Maple', d: 'Silver maples have brittle wood and shed limbs in ice and wind. Structure pruning beats storm cleanup.' },
+];
+const marquee = ['Red oak', 'Sugar maple', 'Green ash', 'American elm', 'Bur oak', 'Basswood', 'Silver maple', 'White pine', 'Cottonwood'];
+
+const radii = ringRadii(0);
+const diag = Array.from({ length: RINGS }, (_, i) => ({ k: i + 1, r: (radii[i + 1] / WOOD) * 100 }));
+
+// Rough positions for a stylized map (not to scale).
+const towns = [
+  { n: 'Minneapolis', lat: 44.98, lon: -93.265, big: true, l: 'left' },
+  { n: 'St. Paul', lat: 44.954, lon: -93.09, big: true, l: 'right' },
+  { n: 'Edina', lat: 44.89, lon: -93.35, l: 'left' },
+  { n: 'Stillwater', lat: 45.056, lon: -92.806, l: 'left' },
+  { n: 'Blaine', lat: 45.16, lon: -93.235, l: 'above' },
+  { n: 'Roseville', lat: 45.006, lon: -93.156, l: 'above' },
+  { n: 'Burnsville', lat: 44.768, lon: -93.277, l: 'above' },
+  { n: 'Maple Grove', lat: 45.07, lon: -93.455, l: 'right' },
+].map((t) => ({ ...t, x: ((t.lon + 93.52) / 0.78) * 1000, y: ((45.2 - t.lat) / 0.48) * 615 }));
+const hub = towns[5];
+---
+<DemoLayout
+  brand="Ringmark Tree Care"
+  industry="tree service"
+  description="Ringmark Tree Care is a fictional Twin Cities tree removal and care company: a demo website by Accelera."
+  fonts="https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=general-sans@400,500,600&display=swap"
+  theme="#2A2421"
+  poster="/examples/tree-service/poster.webp"
+>
+  <header class="hd">
+    <a class="logo" href="#main" aria-label="Ringmark Tree Care, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13" /><circle cx="16" cy="16" r="8.5" /><circle cx="16" cy="16" r="4" /></g><path d="M16 16 28.5 16" stroke="var(--bg)" stroke-width="3.2" /></svg>
+      <span>Ringmark <small>Tree Care</small></span>
+    </a>
+    <nav aria-label="Ringmark">
+      <a href="#services">Services</a>
+      <a href="#rings">Reading rings</a>
+      <a href="#process">Process</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Call for an assessment</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-demo-scroll data-scrub="pin" aria-labelledby="hero-h" data-hero>
+      <div class="hero__pin">
+        <div class="demo-stage hero__stage" aria-hidden="true">
+          <img src="/examples/tree-service/poster.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+          <div data-demo-canvas></div>
+        </div>
+        <div class="hero__copy">
+          <h1 id="hero-h" data-split>Tree removal and care in the <span class="nw">Twin Cities</span></h1>
+          <p class="lead" data-reveal style="--d:.35s">Careful with every cut. Pruning, removals and storm cleanup, with an assessment before the saw comes out.</p>
+          <div class="hero__ctas" data-reveal style="--d:.5s">
+            <a class="btn" href="#contact">Call for an assessment</a>
+            <a class="btn btn--ghost" href="#storm">Storm damage help</a>
+          </div>
+        </div>
+        <div class="tog" role="group" aria-label="Show a healthy or a stressed tree">
+          <button type="button" data-health="healthy" aria-pressed="true">Healthy</button>
+          <button type="button" data-health="stressed" aria-pressed="false">Stressed</button>
+        </div>
+        <p class="tog__note" id="tog-note" aria-live="polite">Even rings and clean wood.</p>
+        <p class="chip" id="ring-chip" aria-hidden="true">Year <b>1</b> of 40</p>
+        <ol class="hero__parts" aria-label="Reading a tree trunk">
+          <li style="--a:.12;--b:.36"><b>01</b> One clean cut across the trunk. Then we count what the tree wrote down.</li>
+          <li style="--a:.36;--b:.6"><b>02</b> Each ring is one growing season: pale wood from spring, a dark band from late summer.</li>
+          <li style="--a:.6;--b:.84"><b>03</b> Forty rings, forty years. Wide ones are good years. Narrow ones are drought, crowding or stress.</li>
+          <li style="--a:.84;--b:1.2"><b>04</b> That record is what we read before we quote a removal.<a class="btn" href="#contact">Call for an assessment</a></li>
+        </ol>
+        <p class="hero__hint" aria-hidden="true">Scroll to make the cut</p>
+      </div>
+    </section>
+
+    <div class="marq" aria-hidden="true">
+      <div class="marq__t">
+        {[0, 1].map(() => marquee.map((m) => <span>{m}</span>))}
+      </div>
+    </div>
+
+    <section id="services" class="sec" aria-labelledby="svc-h">
+      <div class="wrap">
+        <h2 id="svc-h" data-split>Three jobs, done carefully</h2>
+        <ul class="svc" role="list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <svg class="svc__rings" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4">{[10, 20, 28, 38, 44].map((r) => <circle cx="50" cy="50" r={r - i * 2} />)}</g></svg>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+              <p class="svc__s">{s.s}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="rings" class="sec rings" data-scrub aria-labelledby="rings-h">
+      <div class="wrap rings__in">
+        <figure class="rings__fig">
+          <svg viewBox="-112 -112 224 224" role="img" aria-label="Diagram of 40 growth rings, one per year, lighting up from the center outward">
+            <circle r="106" class="rings__bark" />
+            <circle r="100" class="rings__face" />
+            <circle r="45" class="rings__heart" />
+            {diag.map((d) => <circle class="rings__r" style={`--k:${d.k}`} r={d.r.toFixed(2)} />)}
+            <path d="M0 0 L100 0" class="rings__crack" />
+          </svg>
+          <figcaption>Ring 1 is the center, the oldest wood. The outer ring is the most recent year.</figcaption>
+        </figure>
+        <div>
+          <h2 id="rings-h" data-split>A tree keeps a diary</h2>
+          <p class="rings__lead" data-reveal>One ring per year. Wetter growing seasons usually lay down wider rings, and dry or stressed ones lay down narrow rings. We read the pattern to tell a tree that is fine from one that is failing.</p>
+          <ol class="chap" role="list">
+            {chapters.map((c, i) => (
+              <li data-reveal style={`--d:${i * 0.08}s`}>
+                <h3>{c.r}</h3>
+                <p>{c.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <div class="wrap">
+        <dl class="spec">
+          {species.map((s, i) => (
+            <div data-reveal style={`--d:${i * 0.07}s`}>
+              <dt>{s.n}</dt>
+              <dd>{s.d}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="why-h">
+      <div class="wrap">
+        <h2 id="why-h" data-split>Look first. Cut second.</h2>
+        <ul class="why" role="list">
+          {why.map((w, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="why__n" aria-hidden="true">{w.n}</span>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="process" class="sec process" aria-labelledby="proc-h">
+      <div class="wrap process__in">
+        <h2 id="proc-h" data-split>Four steps, start to clean yard</h2>
+        <ol class="steps" role="list">
+          {steps.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="steps__n" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="storm" class="band" aria-labelledby="band-h">
+      <div class="wrap band__in">
+        <h2 id="band-h" data-split>Limb on the roof?</h2>
+        <p data-reveal>The storm line is for wind and ice damage. We triage the dangerous ones first.</p>
+        <a class="btn" href="#contact" data-reveal>Storm line: {phone}</a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" data-split>Sample reviews</h2>
+        <ul class="rev" role="list">
+          {reviews.map((r, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="tag">Sample</span>
+              <blockquote>“{r.q}”</blockquote>
+              <p>{r.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="area" class="sec area" aria-labelledby="area-h">
+      <div class="wrap area__in">
+        <div>
+          <h2 id="area-h" data-split>Across the metro, both sides of the river</h2>
+          <ul class="towns" role="list">{towns.map((t) => <li>{t.n}</li>)}</ul>
+        </div>
+        <figure class="map" data-reveal>
+          <svg viewBox="0 0 1000 615" role="img" aria-label="Stylized map of the towns served, not to scale">
+            {towns.filter((t) => t !== hub).map((t, i) => (
+              <path class="map__route" style={`--i:${i}`} pathLength="1" d={`M${hub.x} ${hub.y} Q${(hub.x + t.x) / 2} ${Math.min(hub.y, t.y) - 50} ${t.x} ${t.y}`} />
+            ))}
+            {towns.map((t, i) => (
+              <g class="map__town" style={`--i:${i}`} transform={`translate(${t.x} ${t.y})`}>
+                <circle r={t === hub ? 11 : t.big ? 8 : 6} />
+                <text {...{ above: { y: -20, 'text-anchor': 'middle' }, left: { x: -18, dy: '0.35em', 'text-anchor': 'end' }, right: { x: 18, dy: '0.35em', 'text-anchor': 'start' } }[t.l]}>{t.n}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Stylized, not to scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" aria-labelledby="ct-h">
+      <div class="wrap contact__in">
+        <div>
+          <h2 id="ct-h" data-split>Book a free tree assessment</h2>
+          <a class="contact__phone" href="#contact" aria-label={`Demo phone number ${phone}`}>{phone}</a>
+          <p class="muted">Demo number. This site places no calls and sends nothing.</p>
+        </div>
+        <form class="form" data-demo-form>
+          <label>Name<input name="name" autocomplete="off" /></label>
+          <label>Phone<input name="phone" inputmode="tel" autocomplete="off" /></label>
+          <label>Town<input name="town" autocomplete="off" /></label>
+          <label>Kind of tree
+            <select name="tree">
+              <option>Oak</option>
+              <option>Maple</option>
+              <option>Ash</option>
+              <option>Elm</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label>What do you need?
+            <select name="need">
+              <option>Assessment</option>
+              <option>Removal</option>
+              <option>Pruning</option>
+              <option>Storm damage</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Request my assessment</button>
+          <p class="form__note" role="status" aria-live="polite" hidden>Demo only: nothing was sent.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <p class="ft__mark">Ringmark <span>Tree Care</span></p>
+      <p class="muted">Careful with every cut.</p>
+      <p class="muted ft__demo">A fictional company. Website by <a href="/">Accelera</a>, built to show what yours could look like. <a href="/work/">See all demos</a></p>
+    </div>
+  </footer>
+
+  <a class="btn demo-sticky" href="#contact">Call for an assessment</a>
+</DemoLayout>
+
+<script>
+  import { bootDemoScene } from '../../scripts/demo-3d';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) bootDemoScene(root, () => import('../../demos/tree-service/scene'));
+
+  const html = document.documentElement;
+  html.dataset.health = 'healthy';
+  const note = document.getElementById('tog-note')!;
+  const notes: Record<string, string> = {
+    healthy: 'Even rings and clean wood.',
+    stressed: 'Recent rings crowd together and a dark decay patch spreads.',
+  };
+  const btns = document.querySelectorAll<HTMLButtonElement>('button[data-health]');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const m = b.dataset.health!;
+      html.dataset.health = m;
+      btns.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.health === m)));
+      note.textContent = notes[m];
+      dispatchEvent(new CustomEvent('demo:health', { detail: m }));
+    }),
+  );
+
+  const chip = document.getElementById('ring-chip')!;
+  const num = chip.querySelector('b')!;
+  addEventListener('demo:ring', (e) => {
+    const n = (e as CustomEvent<number>).detail;
+    chip.dataset.on = n > 0 ? '1' : '0';
+    if (n > 0) num.textContent = String(n);
+  });
+
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.form__note')!.hidden = false;
+  });
+</script>
+
+<style is:global>
+  html {
+    --bg: #2a2421;
+    --surface: #3a322d;
+    --fg: #f2ece3;
+    --muted: #bdb2a4;
+    --accent: #e3a72f;
+    --accent-2: #b7c4a3;
+    --font-display: 'Tanker', Impact, sans-serif;
+    --font-body: 'General Sans', system-ui, sans-serif;
+    --ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  h2 {
+    font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    max-width: 16ch;
+  }
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font: 600 1rem/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -12px var(--accent);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px rgba(242, 236, 227, 0.4);
+  }
+  .btn--sm {
+    min-height: 2.6rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Header */
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem max(1.25rem, calc((100% - 1240px) / 2));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    color: var(--fg);
+    font: 400 1.5rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .logo svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--accent);
+  }
+  .logo small {
+    font: inherit;
+    color: var(--accent);
+  }
+  .hd nav {
+    display: none;
+    gap: 1.75rem;
+  }
+  .hd nav a {
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hd nav a:hover {
+    color: var(--fg);
+  }
+  @media (min-width: 900px) {
+    .hd nav {
+      display: flex;
+    }
+  }
+
+  /* Hero */
+  .hero {
+    --hd-h: 4.4rem;
+    height: 300svh;
+  }
+  .hero__pin {
+    position: sticky;
+    top: var(--hd-h);
+    height: calc(100svh - var(--hd-h));
+    overflow: hidden;
+    display: grid;
+    align-items: end;
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(55% 60% at 68% 48%, #4a3a2e, var(--bg) 72%);
+  }
+  .hero__stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--bg) 3%, transparent 40%);
+    pointer-events: none;
+  }
+  /* Film grain */
+  .hero__pin::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+    padding: 0 1.25rem 2.5rem;
+    max-width: 44rem;
+    opacity: calc(1 - var(--p, 0) * 3.2);
+    transform: translateY(calc(var(--p, 0) * -8rem));
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 1.4rem + 5vw, 6rem);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+  }
+  .lead {
+    margin-top: 1.25rem;
+    max-width: 32rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .tog {
+    position: absolute;
+    z-index: 5;
+    right: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: 1.6rem;
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 0.7rem;
+    background: rgba(58, 50, 45, 0.9);
+    box-shadow: inset 0 0 0 1px rgba(189, 178, 164, 0.3);
+  }
+  button,
+  input,
+  select {
+    font-family: var(--font-body);
+  }
+  .tog button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--muted);
+    font: 600 0.95rem/1 var(--font-body);
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .tog button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .tog__note {
+    position: absolute;
+    z-index: 5;
+    right: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: 5.3rem;
+    max-width: 18rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: right;
+  }
+  .chip {
+    position: absolute;
+    z-index: 5;
+    right: max(1.25rem, calc((100% - 1240px) / 2));
+    top: 2rem;
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--accent);
+    color: var(--fg);
+    font: 600 0.95rem/1 var(--font-body);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .chip[data-on='1'] {
+    opacity: 1;
+  }
+  .chip b {
+    display: inline-block;
+    min-width: 1.4ch;
+    color: var(--accent);
+    font: 400 1.3rem/1 var(--font-display);
+    text-align: center;
+  }
+  html:not(.motion) .tog,
+  html:not(.motion) .tog__note,
+  html:not(.motion) .chip,
+  html:not(.motion) .hero__hint {
+    display: none;
+  }
+  .hero__parts {
+    position: absolute;
+    z-index: 2;
+    left: max(1.25rem, calc((100% - 1240px) / 2));
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero__parts li {
+    --on: clamp(0, min((var(--p, 0) - var(--a)) * 30, (var(--b) - var(--p, 0)) * 30), 1);
+    max-width: 25rem;
+    opacity: var(--on);
+    transform: translateX(calc((1 - var(--on)) * 2rem));
+    translate: 0 calc(clamp(0, 1 - var(--on) * 40, 1) * 100vh);
+    font: 400 clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem) / 1.08 var(--font-display);
+  }
+  .hero__parts .btn {
+    display: flex;
+    width: fit-content;
+    margin-top: 1.25rem;
+    font-family: var(--font-body);
+  }
+  .hero__parts b {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--accent);
+    font: 600 0.85rem/1 var(--font-body);
+    letter-spacing: 0.14em;
+  }
+  .hero__hint {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 1rem;
+    translate: -50% 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--p, 0) * 8);
+  }
+  @media (min-width: 900px) {
+    .hero__pin {
+      align-items: center;
+    }
+    .hero__copy {
+      padding: 0 0 0 max(1.25rem, calc((100% - 1240px) / 2));
+    }
+    .hero__stage {
+      left: 44%;
+    }
+    .hero__stage::after {
+      background: linear-gradient(90deg, var(--bg) 0%, transparent 38%), linear-gradient(0deg, var(--bg) 2%, transparent 20%);
+    }
+  }
+  @media (max-width: 899px) {
+    .hd .btn {
+      display: none;
+    }
+    .hero__stage {
+      bottom: calc(46% - 31% * min(1, var(--p, 0) * 3));
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 1.4rem + 6vw, 3.6rem);
+    }
+    .hero__ctas .btn:not(.btn--ghost) {
+      display: none;
+    }
+    .hero__copy {
+      padding-bottom: 5.5rem;
+    }
+    .lead {
+      margin-top: 0.9rem;
+    }
+    .hero__ctas {
+      margin-top: 1rem;
+    }
+    .hero__parts {
+      top: auto;
+      bottom: calc(6rem + env(safe-area-inset-bottom));
+      translate: none;
+      right: 1.25rem;
+    }
+    .hero__parts li {
+      position: absolute;
+      bottom: 0;
+    }
+    .tog {
+      top: 0.9rem;
+      bottom: auto;
+      right: 1.25rem;
+    }
+    .tog button {
+      padding: 0.5rem 0.8rem;
+      font-size: 0.85rem;
+    }
+    .tog__note {
+      display: none;
+    }
+    .chip {
+      top: 0.9rem;
+      left: 1.25rem;
+      right: auto;
+    }
+  }
+  .motion .hero__copy {
+    will-change: opacity, transform;
+  }
+
+  /* Species marquee */
+  .marq {
+    overflow: hidden;
+    padding-block: 1.1rem;
+    background: var(--surface);
+    border-block: 1px solid rgba(189, 178, 164, 0.18);
+  }
+  .marq__t {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+    font: 400 clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem) / 1 var(--font-display);
+    color: var(--accent-2);
+    white-space: nowrap;
+  }
+  .marq__t span::after {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 3rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .motion .marq__t {
+    animation: marq 48s linear infinite;
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sections */
+  .sec {
+    padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+  }
+  .svc {
+    display: grid;
+    gap: 1.25rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc li {
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(189, 178, 164, 0.14);
+  }
+  .svc__rings {
+    width: 7rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    transition: transform 0.7s var(--ease);
+  }
+  .svc li:hover .svc__rings {
+    transform: rotate(40deg) scale(1.08);
+  }
+  .svc h3 {
+    font-size: clamp(2rem, 1.4rem + 1.6vw, 2.8rem);
+  }
+  .svc p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+  .svc .svc__s {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(189, 178, 164, 0.2);
+    color: var(--accent-2);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Ring timeline */
+  .rings {
+    background: linear-gradient(180deg, var(--bg), var(--surface) 30%, var(--surface) 80%, var(--bg));
+  }
+  .rings__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .rings__fig {
+    margin: 0;
+  }
+  .rings__fig svg {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+  .rings__fig figcaption {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .rings__bark {
+    fill: #3a2e26;
+    stroke: rgba(189, 178, 164, 0.25);
+    stroke-width: 1;
+  }
+  .rings__face {
+    fill: #a9783a;
+    fill-opacity: 0.3;
+  }
+  .rings__heart {
+    fill: var(--accent);
+    fill-opacity: 0.14;
+  }
+  .rings__r {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 0.45;
+    opacity: clamp(0.14, calc(var(--p, 0) * 80 - var(--k) * 1.05 - 8), 1);
+  }
+  .rings__crack {
+    stroke: var(--bg);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .rings__lead {
+    margin: 1.5rem 0 0;
+    max-width: 34rem;
+    color: var(--muted);
+  }
+  .chap {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chap li {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent);
+  }
+  .chap h3 {
+    color: var(--accent);
+  }
+  .chap p {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    max-width: 32rem;
+  }
+  .spec {
+    display: grid;
+    gap: 1rem;
+    margin: 4rem 0 0;
+  }
+  .spec div {
+    padding: 1.4rem;
+    border-radius: 1rem;
+    background: var(--bg);
+  }
+  .spec dt {
+    color: var(--accent-2);
+    font: 400 2rem/1 var(--font-display);
+  }
+  .spec dd {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 900px) {
+    .rings__in {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+    .spec {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .why {
+    display: grid;
+    gap: 2.5rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .why__n {
+    display: block;
+    color: var(--accent);
+    font: 400 clamp(5rem, 3rem + 8vw, 9rem) / 0.9 var(--font-display);
+  }
+  .why h3 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.8rem, 1.4rem + 1vw, 2.4rem);
+  }
+  .why p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    max-width: 22rem;
+  }
+  @media (min-width: 900px) {
+    .why {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .process {
+    background: var(--surface);
+  }
+  .process__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .steps {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid rgba(189, 178, 164, 0.2);
+  }
+  .steps li:first-child {
+    border-top: 1px solid rgba(189, 178, 164, 0.2);
+  }
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 0 2px var(--accent),
+      inset 0 0 0 7px var(--surface),
+      inset 0 0 0 8px rgba(227, 167, 47, 0.5);
+    color: var(--accent);
+    font: 400 1.9rem/1 var(--font-display);
+  }
+  .steps p {
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .process__in {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+    }
+    .process h2 {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  .band {
+    padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .band__in {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .band h2 {
+    max-width: none;
+    font-size: clamp(3rem, 1.5rem + 7vw, 8rem);
+  }
+  .band p {
+    max-width: 32rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .band .btn {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  @media (min-width: 900px) {
+    .band__in {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .band h2 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .rev {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rev li {
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .rev blockquote {
+    margin: 1.5rem 0 1rem;
+    font: 400 clamp(1.9rem, 1.4rem + 1.2vw, 2.6rem) / 1 var(--font-display);
+  }
+  .rev p {
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--accent-2);
+    color: var(--accent-2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .rev {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+    }
+    .rev li:nth-child(2) {
+      margin-top: 3rem;
+    }
+    .rev li:nth-child(3) {
+      margin-top: 1.5rem;
+    }
+  }
+
+  .area__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .towns li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.95rem;
+  }
+  .map {
+    margin: 0;
+  }
+  .map svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .map__route {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+  .motion .map:not(.is-in) .map__route {
+    stroke-dashoffset: 1;
+  }
+  .motion .map .map__route {
+    transition: stroke-dashoffset 1.4s var(--ease) calc(0.3s + var(--i) * 0.12s);
+  }
+  .map__town circle {
+    fill: var(--fg);
+  }
+  .map__town text {
+    fill: var(--muted);
+    font: 500 28px var(--font-body);
+  }
+  @media (max-width: 899px) {
+    .map__town text {
+      font-size: 44px;
+    }
+    .towns {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (min-width: 900px) {
+    .area__in {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .contact {
+    background: linear-gradient(180deg, var(--bg), var(--surface));
+  }
+  .contact__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .contact__phone {
+    display: block;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--accent);
+    font: 400 clamp(2.6rem, 1.6rem + 3.6vw, 4.8rem) / 1 var(--font-display);
+    text-decoration: none;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--bg);
+  }
+  .form label {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .form input,
+  .form select {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(189, 178, 164, 0.35);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+  }
+  .form__note {
+    color: var(--fg);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 900px) {
+    .contact__in {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .ft {
+    padding-block: 4rem 3rem;
+    border-top: 1px solid rgba(189, 178, 164, 0.2);
+  }
+  .ft__in {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ft__mark {
+    font: 400 clamp(3.2rem, 1.2rem + 9vw, 9rem) / 0.9 var(--font-display);
+  }
+  .ft__mark span {
+    color: var(--accent);
+  }
+  .ft__demo {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .ft__demo a {
+    color: var(--fg);
+  }
+</style>

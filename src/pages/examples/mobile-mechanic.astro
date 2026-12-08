@@ -1,128 +1,1287 @@
 ---
-import ExampleLayout from '../../layouts/ExampleLayout.astro';
-import HeroScene from '../../components/examples/HeroScene.astro';
+/*
+  Driveway Mobile Mechanic (fictional demo). Brief: 02-WEBSITE/plans/demos/mobile-mechanic.md.
+  Signature: an exploded brake rotor and caliper that turns with scroll, then a diagnostic scan sweep that tags
+  each part (src/demos/mobile-mechanic/scene.ts). "Run diagnostic" runs the scan and swaps worn pads for new.
+  Booking is demo-only: nothing is sent, no calls are placed.
+*/
+import DemoLayout from '../../layouts/DemoLayout.astro';
 
+const phone = '(612) 555-0191';
 const services = [
-  { title: 'Won’t start?', detail: 'A diagnostic visit can help narrow down battery, starter, and charging issues.' },
-  { title: 'Battery or brakes', detail: 'A mechanic can inspect the vehicle first and tell you which work can be done on-site.' },
-  { title: 'Routine service', detail: 'Ask about scheduled maintenance at your driveway or another suitable parking spot.' },
+  { t: 'Brakes and rotors', d: 'Pads, rotors and fluid, done in one visit in your driveway or parking lot.', i: 'brake' },
+  { t: 'Battery, starter, alternator', d: 'We test first, then replace only what failed. No guessing with parts.', i: 'battery' },
+  { t: 'Diagnostics and inspections', d: 'Check-engine scans and pre-purchase checks, with the findings explained.', i: 'scan' },
 ];
+const why = [
+  { t: 'Price before parts are ordered', d: 'You get the quote after the scan and before anything is bought. It does not move on the day.' },
+  { t: 'Old parts shown and returned', d: 'The worn pad goes in your hand, not in our bin. You see what was wrong.' },
+  { t: 'Warranty on parts and labor', d: 'Sample claim: the real shop sets the terms. This one is a demo.' },
+];
+const steps = [
+  { t: 'Book a slot', d: 'Pick a day and a time window. We confirm it.' },
+  { t: 'We arrive with the tools', d: 'The van brings the shop. You keep your day.' },
+  { t: 'Scan and quote', d: 'We scan, show you what we found and give you the price.' },
+  { t: 'Repair and test drive', d: 'We do the work and take it for a test drive before we go.' },
+];
+const reviews = [
+  { q: 'Did my brakes in the parking lot.', who: 'Chris, Bloomington' },
+  { q: 'Diagnosed what two shops missed.', who: 'Maya, Brooklyn Park' },
+  { q: 'On time and clear on cost.', who: 'Eli, Lakeville' },
+];
+const scanRows = [
+  { n: 'Front pads', s: 'Worn' },
+  { n: 'Front rotors', s: 'OK' },
+  { n: 'Brake fluid', s: 'OK' },
+  { n: 'Battery', s: 'OK' },
+];
+// Stylized, not to scale. l: label side. Minneapolis is the hub the routes start from.
+const towns = [
+  { n: 'Minneapolis', lat: 44.98, lon: -93.27, big: true, l: 'left' },
+  { n: 'St. Paul', lat: 44.95, lon: -93.09, big: true, l: 'below' },
+  { n: 'Bloomington', lat: 44.84, lon: -93.3, l: 'right' },
+  { n: 'Brooklyn Park', lat: 45.09, lon: -93.35, l: 'below' },
+  { n: 'Lakeville', lat: 44.65, lon: -93.24, l: 'right' },
+  { n: 'Apple Valley', lat: 44.73, lon: -93.22, l: 'right' },
+  { n: 'Coon Rapids', lat: 45.12, lon: -93.29, l: 'above' },
+  { n: 'Maplewood', lat: 44.95, lon: -93.0, l: 'above' },
+].map((t) => ({ ...t, x: ((t.lon + 93.45) / 0.55) * 1000, y: 70 + ((45.16 - t.lat) / 0.58) * 760 }));
+const hub = towns[0];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const times = ['8 to 10', '10 to 12', '12 to 2', '2 to 4'];
 ---
-<ExampleLayout name="Driveway Mobile Mechanic" kind="mechanic" description="A fictional mobile mechanic website with a sample repair estimate flow.">
-  <HeroScene
-    kind="mechanic"
-    kicker="Mobile auto repair · Twin Cities"
-    headline="Car trouble? Stay put."
-    lead="Diagnostics and select repairs where your car is parked. Check what can be done on-site and preview an estimate."
-    artwork="/examples/mobile-mechanic-hero.webp"
-    alt="Studio rendering of a graphite mobile mechanic van with chartreuse bodywork"
-    scenes={[
-      { label: 'The visit', title: 'We come to the car', description: 'See which jobs can be handled on-site and when a shop makes more sense.', href: '#on-site' },
-      { label: 'The diagnosis', title: 'Inside the engine bay', description: 'A closer look at where a diagnostic visit starts. Explore no-start checks and other on-site services.', href: '#services' },
-      { label: 'The estimate', title: 'Preview your estimate request', description: 'Pick a service, a sample vehicle, and a ZIP code.', href: '#estimate' },
-    ]}
-  />
+<DemoLayout
+  brand="Driveway Mobile Mechanic"
+  industry="mobile mechanic"
+  description="Driveway Mobile Mechanic is a fictional Twin Cities mobile auto repair business: a demo website by Accelera."
+  fonts="https://api.fontshare.com/v2/css?f[]=panchang@600,700&f[]=supreme@400,500,700&display=swap"
+  theme="#121A2B"
+  poster="/examples/mobile-mechanic/poster.webp"
+>
+  <header class="hd" data-header>
+    <a class="logo" href="#main" aria-label="Driveway Mobile Mechanic, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="2" /><path d="M16 4a12 12 0 0 1 9 4" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none" /></svg>
+      <span>Driveway <small>mobile mechanic</small></span>
+    </a>
+    <nav aria-label="Driveway Mobile Mechanic">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Book a visit</a>
+  </header>
 
-  <section id="services" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>What can be done on-site?</h2>
-        <p>Larger repairs, unsafe work areas, or jobs that need a lift are referred to a shop.</p>
-      </div>
-      <ul class="cards" role="list">
-        {services.map(({title, detail}) => <li class="card"><h3>{title}</h3><p>{detail}</p></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="feature-band" aria-label="Mobile mechanic at work">
-    <div class="wrap feature-layout">
-      <img src="/examples/mobile-mechanic.webp" alt="Illustrative photograph of a mechanic diagnosing a car outdoors" width="1050" height="700" loading="lazy" />
-      <div class="feature-copy">
-        <p class="eyebrow">The mobile visit</p>
-        <h2>Your driveway is the first stop.</h2>
-        <p>When a car won’t start, the first question is whether it needs a shop. Start with a diagnostic visit where the car is parked.</p>
-        <a href="#on-site">See what can be done on-site ↘</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="on-site" class="section">
-    <div class="wrap interaction-layout">
-      <div class="section-head">
-        <p class="eyebrow">Before the visit</p>
-        <h2>Driveway or repair shop?</h2>
-        <p>A mobile visit starts with the job, the vehicle, and a safe place to work.</p>
-      </div>
-      <div class="visit-guide">
-        <article><h3>Good driveway jobs</h3><p>Start with a no-start diagnostic, a battery check, or certain routine maintenance jobs. A flat, accessible parking spot helps the mechanic determine whether the job can be done there.</p></article>
-        <article><h3>When a shop makes sense</h3><p>Work that needs a lift, a teardown, or a controlled workspace belongs at a shop. The mechanic explains that before a visit is scheduled.</p></article>
-        <article><h3>Where the demo travels</h3><p>The example estimate flow accepts sample Minneapolis and St. Paul ZIP codes and shows what an out-of-area visitor would see.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="estimate" class="section interaction">
-    <div class="wrap interaction-layout">
-      <div class="section-head">
-        <p class="eyebrow">Estimate request demo</p>
-        <h2>Tell us what’s going on.</h2>
-        <p>Try the same choices a driver would make before asking a mobile mechanic to come out.</p>
-      </div>
-      <div class="demo-panel">
-        <form id="sample-estimate">
-          <div class="fields">
-            <label><span id="sample-service-label">Service</span>
-              <select name="service" aria-labelledby="sample-service-label" required>
-                <option value="" disabled selected>Choose a service</option>
-                <option>No-start diagnostic</option><option>Battery check</option><option>Brake inspection</option><option>Routine maintenance</option>
-              </select>
-            </label>
-            <label><span id="sample-vehicle-label">Sample vehicle</span>
-              <select name="vehicle" aria-labelledby="sample-vehicle-label" required>
-                <option value="" disabled selected>Choose a vehicle</option>
-                <option>2018 sedan</option><option>2021 SUV</option><option>2016 pickup</option>
-              </select>
-            </label>
+  <main id="main">
+    <section class="hero" data-demo-scroll data-scrub="pin" aria-labelledby="hero-h" data-hero>
+      <div class="hero__pin">
+        <div class="demo-stage hero__stage" aria-hidden="true">
+          <img src="/examples/mobile-mechanic/poster.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+          <div data-demo-canvas></div>
+          <ul class="tags">
+            <li data-part="hub" class="down" style="--lift:30px"><span><b>Hub</b><i>OK</i></span></li>
+            <li data-part="rotor" class="down" style="--lift:22px"><span><b>Rotor</b><i>OK</i></span></li>
+            <li data-part="pads" class="up" data-state="worn" style="--lift:22px"><span><b>Pads</b><i>Worn</i></span></li>
+            <li data-part="caliper" class="up" style="--lift:46px"><span><b>Caliper</b><i>OK</i></span></li>
+            <li data-part="bolts" class="up" style="--lift:30px"><span><b>Lug nuts</b><i>OK</i></span></li>
+          </ul>
+        </div>
+        <i class="hero__prog" aria-hidden="true"></i>
+        <i class="bar bar--t" aria-hidden="true"></i>
+        <i class="bar bar--b" aria-hidden="true"></i>
+        <div class="hero__copy">
+          <h1 id="hero-h" data-split>Mobile mechanic across the <span class="nw">Twin Cities</span></h1>
+          <div class="hero__row">
+            <p class="lead" data-reveal style="--d:.35s">Brakes, batteries and diagnostics at home or at work. Book a time slot online.</p>
+            <div class="hero__act" data-reveal style="--d:.5s">
+              <a class="btn" href="#contact">Book a visit</a>
+              <button type="button" class="diag" aria-pressed="false" data-diag>
+                <span class="diag__dot" aria-hidden="true"></span>
+                <span class="diag__off">Run diagnostic</span>
+                <span class="diag__on">New pads fitted</span>
+              </button>
+            </div>
           </div>
-          <label><span id="sample-zip-label">Sample ZIP code</span>
-            <select name="zip" aria-labelledby="sample-zip-label" required>
-              <option value="" disabled selected>Choose a ZIP</option>
-              <option value="55406">55406 · Minneapolis</option><option value="55104">55104 · St. Paul</option><option value="55901">55901 · Rochester</option>
+        </div>
+        <ol class="hero__parts" aria-label="Inside a brake assembly">
+          <li style="--a:.12;--b:.36"><b>01</b> The caliper lifts off, then pads, rotor, hub and lug nuts slide apart on the axle.</li>
+          <li style="--a:.36;--b:.6"><b>02</b> A scan sweep passes over every part and tags it OK or worn.</li>
+          <li style="--a:.6;--b:.84"><b>03</b> The pads are the worn part. You see the price before we order a thing.</li>
+          <li style="--a:.84;--b:1.2"><b>04</b> Back together, wheel on, test drive done.<a class="btn" href="#contact">Book a visit</a></li>
+        </ol>
+        <p class="hero__hint" aria-hidden="true">Scroll to take it apart</p>
+      </div>
+    </section>
+
+    <div class="marq" aria-hidden="true">
+      <div class="marq__track">
+        {[0, 1].map(() => (
+          <p>Brake pads<i></i>Rotors<i></i>Fluid<i></i>Battery<i></i>Starter<i></i>Alternator<i></i>Check-engine scan<i></i>Pre-purchase checks<i></i></p>
+        ))}
+      </div>
+    </div>
+
+    <section id="services" class="sec" aria-labelledby="svc-h">
+      <div class="wrap">
+        <h2 id="svc-h" data-split>The shop comes to your driveway</h2>
+        <ul class="svc" role="list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                {s.i === 'brake' && (<><circle cx="32" cy="32" r="26" /><circle cx="32" cy="32" r="9" /><circle cx="32" cy="14" r="2" /><circle cx="50" cy="32" r="2" /><circle cx="32" cy="50" r="2" /><circle cx="14" cy="32" r="2" /><path d="M10 14a26 26 0 0 1 12-9" class="hl" /></>)}
+                {s.i === 'battery' && (<><rect x="8" y="20" width="48" height="30" rx="4" /><path d="M18 20v-6h8v6M38 20v-6h8v6" /><path d="M20 35h8M24 31v8M38 35h8" class="hl" /></>)}
+                {s.i === 'scan' && (<><rect x="10" y="10" width="44" height="44" rx="6" /><path d="M10 32h44" class="hl" /><path d="M18 22h12M18 42h20" /></>)}
+              </svg>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="scan" class="sec scan" aria-labelledby="scan-h">
+      <div class="wrap scan__in">
+        <div>
+          <h2 id="scan-h" data-split>We scan first, then quote</h2>
+          <p class="muted scan__p" data-reveal>Every visit starts with a read-out of the brakes, battery and codes. You see it on the screen before you decide anything.</p>
+          <a class="btn" href="#contact" data-reveal style="--d:.15s">Check my slot</a>
+        </div>
+        <div class="tool" data-reveal>
+          <div class="tool__head"><span class="tag">Sample</span><span>Scan read-out</span></div>
+          <ul role="list">
+            {scanRows.map((r) => (
+              <li data-s={r.s}>
+                <span>{r.n}</span>
+                <b>
+                  {r.s === 'OK' ? (<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>) : (<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l6.5 11.5h-13z" /><path d="M8 6.5v3.2M8 11.6v.1" /></svg>)}
+                  {r.s}
+                </b>
+              </li>
+            ))}
+          </ul>
+          <i class="tool__line" aria-hidden="true"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="why-h">
+      <div class="wrap">
+        <h2 id="why-h" data-split>Straight answers, in your driveway</h2>
+        <ol class="why" role="list">
+          {why.map((w, i) => (
+            <li data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="why__n" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{w.t}</h3>
+                <p>{w.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="process" class="sec process" data-scrub aria-labelledby="proc-h">
+      <div class="wrap">
+        <h2 id="proc-h" data-split>Four steps, no shop visit</h2>
+        <div class="steps">
+          <i class="steps__line" aria-hidden="true"></i>
+          <ol role="list">
+            {steps.map((s, i) => (
+              <li data-reveal style={`--d:${i * 0.1}s`}>
+                <span class="steps__n">{i + 1}</span>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="band-h">
+      <div class="wrap band__in">
+        <h2 id="band-h" data-split>Pick a day. We bring the shop.</h2>
+        <a class="btn" href="#contact" data-reveal>Check my slot</a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" data-split>Sample reviews</h2>
+        <ul class="rev" role="list">
+          {reviews.map((r, i) => (
+            <li data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="tag">Sample</span>
+              <blockquote>“{r.q}”</blockquote>
+              <p>{r.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="area" class="sec area" aria-labelledby="area-h">
+      <div class="wrap area__in">
+        <div>
+          <h2 id="area-h" data-split>Wherever you park in the metro</h2>
+          <ul class="towns" role="list">{towns.map((t) => <li><span class="nw">{t.n}</span></li>)}</ul>
+        </div>
+        <figure class="map" data-reveal>
+          <svg viewBox="0 0 1000 900" role="img" aria-label="Stylized map of the Twin Cities towns served, not to scale">
+            <path class="map__river" d="M560 40 C520 220 700 300 640 460 S 760 700 700 880" />
+            {towns.filter((t) => t !== hub).map((t, i) => (
+              <path class="map__route" style={`--i:${i}`} pathLength="1" d={`M${hub.x} ${hub.y} Q${(hub.x + t.x) / 2 + 40} ${(hub.y + t.y) / 2 - 40} ${t.x} ${t.y}`} />
+            ))}
+            {towns.map((t, i) => (
+              <g class="map__town" style={`--i:${i}`} transform={`translate(${t.x} ${t.y})`}>
+                <circle r={t === hub ? 12 : t.big ? 9 : 7} />
+                <text {...{ above: { y: -22, 'text-anchor': 'middle' }, below: { y: 4, dy: '1.15em', 'text-anchor': 'middle' }, left: { x: -22, dy: '0.35em', 'text-anchor': 'end' }, right: { x: 22, dy: '0.35em', 'text-anchor': 'start' } }[t.l]}>{t.n}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Stylized, not to scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" aria-labelledby="ct-h">
+      <div class="wrap contact__in">
+        <div>
+          <h2 id="ct-h" data-split>Reserve your time</h2>
+          <p class="contact__p muted">Choose a day and a window. On a real site we would confirm it by text.</p>
+          <a class="contact__phone" href="#contact" aria-label={`Demo phone number ${phone}`}>{phone}</a>
+          <p class="muted">Demo number. This site places no calls and sends nothing.</p>
+        </div>
+        <form class="form" data-demo-form>
+          <fieldset>
+            <legend>Day <span class="tag">Sample slots</span></legend>
+            <div class="chips">
+              {days.map((d, i) => (<label><input type="radio" name="day" value={d} checked={i === 1} /><span>{d}</span></label>))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Time window</legend>
+            <div class="chips">
+              {times.map((d, i) => (<label><input type="radio" name="time" value={d} checked={i === 1} /><span>{d}</span></label>))}
+            </div>
+          </fieldset>
+          <label class="f">Name<input name="name" autocomplete="off" /></label>
+          <label class="f">Phone<input name="phone" inputmode="tel" autocomplete="off" /></label>
+          <label class="f">What does it need?
+            <select name="job">
+              <option>Brakes and rotors</option>
+              <option>Battery, starter or alternator</option>
+              <option>Check-engine scan</option>
+              <option>Pre-purchase inspection</option>
             </select>
           </label>
-          <p class="note">Sample choices only. No details are sent or saved.</p>
-          <button class="button" type="submit" disabled>Preview estimate request</button>
-          <noscript><p class="note">Turn on JavaScript to try the sample. This page cannot send an estimate request.</p></noscript>
+          <button class="btn" type="submit">Reserve my time</button>
+          <p class="form__note" role="status" aria-live="polite" hidden>Demo only: nothing was sent. On a real site this books the slot.</p>
         </form>
-        <output class="demo-result" id="estimate-result" form="sample-estimate" aria-live="polite"></output>
       </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <p class="ft__mark">Driveway <span>mobile mechanic</span></p>
+      <p class="muted">The shop comes to your driveway.</p>
+      <p class="muted ft__demo">A fictional company. Website by <a href="/">Accelera</a>, built to show what yours could look like. <a href="/work/">See all demos</a></p>
     </div>
-  </section>
-  <section class="section">
-    <div class="wrap interaction-layout">
-      <div class="section-head"><h2>Before you request a visit</h2></div>
-      <div class="questions">
-        <details><summary>What should I include in an estimate request?</summary><p>On a real site, share the vehicle year, make, model, ZIP code, and the symptom you noticed. This demo uses presets and asks for no contact information.</p></details>
-        <details><summary>Is a diagnostic visit the same as a repair?</summary><p>A diagnostic visit helps identify the problem. The mechanic explains the repair options and gives you an estimate for the work that follows.</p></details>
-        <details><summary>Will I get a price or appointment from this form?</summary><p>The result previews an inquiry. A real mechanic would confirm availability and pricing before scheduling.</p></details>
-      </div>
-    </div>
-  </section>
-</ExampleLayout>
+  </footer>
+
+  <a class="btn demo-sticky" href="#contact">Book a visit</a>
+</DemoLayout>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('#sample-estimate');
-  const result = document.querySelector<HTMLOutputElement>('#estimate-result');
-  if (form && result) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const values = new FormData(form);
-      result.value = values.get('zip') === '55901'
-        ? 'Outside the sample service area. Try Minneapolis or St. Paul to preview a request.'
-        : `Sample request preview: ${values.get('service')} for a ${values.get('vehicle')} in ${values.get('zip')}. A real shop would confirm availability and give you an estimate. Nothing was sent.`;
-    });
-    form.addEventListener('change', () => { result.value = ''; });
-    form.querySelector('button')!.disabled = false;
-  }
+  import { bootDemoScene } from '../../scripts/demo-3d';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) bootDemoScene(root, () => import('../../demos/mobile-mechanic/scene'));
+
+  // Run diagnostic: tells the scene to scan, open up and fit new pads.
+  const html = document.documentElement;
+  const diag = document.querySelector<HTMLButtonElement>('[data-diag]');
+  diag?.addEventListener('click', () => {
+    const on = diag.getAttribute('aria-pressed') !== 'true';
+    diag.setAttribute('aria-pressed', String(on));
+    html.dataset.diag = on ? 'on' : 'off';
+    dispatchEvent(new CustomEvent('demo:diag', { detail: on }));
+  });
+
+  const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.querySelector<HTMLElement>('.form__note')!.hidden = false;
+  });
 </script>
+
+<style is:global>
+  html {
+    --bg: #121a2b;
+    --surface: #22252a;
+    --fg: #eef1f4;
+    --muted: #a0a8b5;
+    --accent: #c8f048;
+    --steel: #8794a6;
+    --font-display: 'Panchang';
+    --font-body: 'Supreme';
+    --ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  h2 {
+    font-size: clamp(1.7rem, 0.9rem + 3vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    max-width: 17ch;
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font: 700 1rem/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -12px var(--accent);
+  }
+  .btn--sm {
+    min-height: 2.6rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 0.3rem;
+    box-shadow: inset 0 0 0 1px var(--muted);
+    color: var(--muted);
+    font: 700 0.7rem/1.4 var(--font-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Header */
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem max(1.25rem, calc((100% - 1240px) / 2));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    color: var(--fg);
+    font: 700 1.05rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .logo svg {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .logo small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font: 500 0.78rem/1 var(--font-body);
+  }
+  .hd nav {
+    display: none;
+    gap: 1.75rem;
+  }
+  .hd nav a {
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hd nav a:hover {
+    color: var(--fg);
+  }
+  @media (min-width: 900px) {
+    .hd nav {
+      display: flex;
+    }
+  }
+
+  /* Hero: stage fills the pin, headline sits along the bottom, letterbox bars close in on scroll */
+  .hero {
+    --hd-h: 4.4rem;
+    height: 360svh;
+  }
+  .hero__pin {
+    position: sticky;
+    top: var(--hd-h);
+    height: calc(100svh - var(--hd-h) - 2rem); /* 2rem = the demo bar above the header */
+    overflow: hidden;
+    display: grid;
+    align-items: end;
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(55% 60% at 50% 48%, #1f2c47, var(--bg) 72%);
+  }
+  .hero__stage::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 38%;
+    background: linear-gradient(0deg, var(--bg) 22%, rgba(18, 26, 43, 0) 100%);
+    pointer-events: none;
+  }
+  .hero__pin::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .motion .hero__pin::after {
+    animation: grain 0.9s steps(4) infinite;
+  }
+  @keyframes grain {
+    25% { transform: translate(-3%, 2%); }
+    50% { transform: translate(2%, -3%); }
+    75% { transform: translate(3%, 3%); }
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    height: 8svh;
+    background: var(--bg);
+    pointer-events: none;
+    transform-origin: 50% 0;
+    scale: 1 calc(var(--p, 0) * 0.8);
+  }
+  .bar--t {
+    top: 0;
+  }
+  .bar--b {
+    bottom: 0;
+    transform-origin: 50% 100%;
+  }
+  .hero__prog {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+  }
+  .tags {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  .tags li {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+  html:not(.motion) .tags {
+    display: none;
+  }
+  .tags li::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(200, 240, 72, 0.25);
+  }
+  .tags li[data-state='worn']::before {
+    background: var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tags li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: var(--lift);
+    background: var(--accent);
+  }
+  .tags .up::after {
+    bottom: 4px;
+  }
+  .tags .down::after {
+    top: 4px;
+  }
+  .tags span {
+    position: absolute;
+    left: 0;
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    background: rgba(18, 26, 43, 0.88);
+    box-shadow: inset 0 0 0 1px var(--accent);
+    white-space: nowrap;
+    font: 700 0.78rem/1.2 var(--font-body);
+  }
+  .tags .up span {
+    bottom: calc(var(--lift) + 4px);
+  }
+  .tags .down span {
+    top: calc(var(--lift) + 4px);
+  }
+  .tags i {
+    color: var(--accent);
+    font-style: normal;
+  }
+  .tags li[data-state='worn'] i {
+    text-decoration: underline wavy;
+    text-underline-offset: 3px;
+  }
+  .hero__copy {
+    --on: clamp(0, calc(1 - var(--p, 0) * 3.4), 1);
+    position: relative;
+    z-index: 2;
+    padding: 0 max(1.25rem, calc((100% - 1240px) / 2)) 2rem;
+    opacity: var(--on);
+    transform: translateY(calc(var(--p, 0) * -5rem));
+    translate: 0 calc(clamp(0, 1 - var(--on) * 40, 1) * 100vh);
+  }
+  .hero h1 {
+    max-width: 22ch;
+    font-size: clamp(2rem, 1rem + 3.1vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  .hero__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    margin-top: 1.25rem;
+  }
+  .lead {
+    max-width: 30rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+  .hero__act {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .diag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: rgba(34, 37, 42, 0.9);
+    box-shadow: inset 0 0 0 1px var(--steel);
+    color: var(--fg);
+    font: 700 0.95rem/1 var(--font-body);
+    cursor: pointer;
+  }
+  .diag__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .diag[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .diag[aria-pressed='true'] .diag__dot {
+    background: var(--accent);
+  }
+  .diag__on,
+  .diag[aria-pressed='true'] .diag__off {
+    display: none;
+  }
+  .diag[aria-pressed='true'] .diag__on {
+    display: inline;
+  }
+  html:not(.motion) .diag {
+    display: none;
+  }
+  .hero__parts {
+    position: absolute;
+    z-index: 6;
+    left: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero__parts li {
+    --on: clamp(0, min((var(--p, 0) - var(--a)) * 30, (var(--b) - var(--p, 0)) * 30), 1);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(26rem, 85vw);
+    padding-left: 1.1rem;
+    border-left: 3px solid var(--accent);
+    opacity: var(--on);
+    transform: translateX(calc((1 - var(--on)) * 2rem));
+    translate: 0 calc(clamp(0, 1 - var(--on) * 40, 1) * 100vh);
+    font: 600 clamp(1rem, 0.85rem + 0.7vw, 1.35rem) / 1.3 var(--font-display);
+  }
+  .hero__parts .btn {
+    display: flex;
+    width: fit-content;
+    margin-top: 1.1rem;
+  }
+  .hero__parts b {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+  }
+  .hero__hint {
+    position: absolute;
+    z-index: 2;
+    right: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: 1rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--p, 0) * 8);
+  }
+  .motion .hero__copy {
+    will-change: opacity, transform;
+  }
+  @media (min-width: 900px) {
+    /* Copy column on the left, vertically centered; the scene sits to its right. */
+    .hero__pin {
+      align-items: center;
+    }
+    .hero__copy {
+      width: min(36rem, 46%);
+      padding: 0 0 0 max(1.25rem, calc((100% - 1240px) / 2));
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 1rem + 2.6vw, 3.5rem);
+    }
+    .hero__row {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 1.5rem;
+    }
+    .hero__stage::after {
+      height: 26%;
+    }
+  }
+  @media (max-width: 899px) {
+    .hd .btn {
+      display: none;
+    }
+    .hero {
+      height: 400svh;
+    }
+    .hero__stage::after {
+      height: 30%;
+      opacity: calc(1 - var(--p, 0) * 3);
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 0.9rem + 4.8vw, 2.4rem);
+    }
+    .hero__copy {
+      padding-bottom: 5.6rem;
+    }
+    .hero__row {
+      margin-top: 0.8rem;
+      gap: 0.9rem;
+    }
+    .hero__act .btn {
+      display: none;
+    }
+    .lead {
+      font-size: 1rem;
+    }
+    .hero__parts {
+      bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+    .hero__parts li {
+      width: calc(100vw - 2.5rem);
+      padding: 0.9rem 1rem;
+      border-radius: 0.6rem;
+      background: rgba(18, 26, 43, 0.86);
+    }
+    .hero__hint {
+      display: none;
+    }
+    .bar {
+      height: 4svh;
+    }
+    .tags span {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.45rem;
+    }
+  }
+
+  /* Marquee */
+  .marq {
+    overflow: hidden;
+    padding-block: 1rem;
+    border-block: 1px solid rgba(135, 148, 166, 0.3);
+    background: var(--surface);
+  }
+  .marq__track {
+    display: flex;
+    width: max-content;
+  }
+  .marq p {
+    display: flex;
+    align-items: center;
+    flex: none;
+    white-space: nowrap;
+    color: var(--muted);
+    font: 600 clamp(1rem, 0.9rem + 0.6vw, 1.4rem) / 1 var(--font-display);
+  }
+  .marq i {
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline: 1.5rem;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+  .motion .marq__track {
+    animation: marq 38s linear infinite;
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sections */
+  .sec {
+    padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  }
+  .svc {
+    display: grid;
+    gap: 1.25rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc li {
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(135, 148, 166, 0.25);
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s;
+  }
+  .svc li:hover {
+    transform: translateY(-6px);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .svc svg {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.75rem;
+    fill: none;
+    stroke: var(--steel);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .svc svg .hl {
+    stroke: var(--accent);
+  }
+  .svc h3 {
+    font-size: 1.25rem;
+  }
+  .svc p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .scan {
+    background: var(--surface);
+  }
+  .scan__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .scan__p {
+    margin: 1.5rem 0 2rem;
+    max-width: 30rem;
+  }
+  .tool {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--steel);
+  }
+  .tool__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(135, 148, 166, 0.3);
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .tool ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tool li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(135, 148, 166, 0.2);
+    font: 600 clamp(1.1rem, 1rem + 0.5vw, 1.4rem) / 1.2 var(--font-display);
+  }
+  .tool li b {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    font: 700 1rem/1 var(--font-body);
+  }
+  .tool li b svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tool li[data-s='Worn'] b {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .tool__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 24px 6px rgba(200, 240, 72, 0.35);
+    opacity: 0;
+  }
+  .motion .tool__line {
+    opacity: 1;
+    animation: sweep 4.5s var(--ease) infinite;
+  }
+  @keyframes sweep {
+    0% { transform: translateY(0); }
+    70%, 100% { transform: translateY(26rem); }
+  }
+  @media (min-width: 900px) {
+    .scan__in {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .why {
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(135, 148, 166, 0.3);
+  }
+  .why li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem 2.5rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(135, 148, 166, 0.3);
+  }
+  .why__n {
+    color: var(--accent);
+    font: 700 clamp(2.4rem, 1.6rem + 3vw, 4.5rem) / 0.9 var(--font-display);
+  }
+  .why h3 {
+    font-size: clamp(1.15rem, 1rem + 0.9vw, 1.7rem);
+  }
+  .why p {
+    margin-top: 0.6rem;
+    max-width: 34rem;
+    color: var(--muted);
+  }
+
+  .process {
+    background: var(--surface);
+  }
+  .steps {
+    position: relative;
+    margin-top: 3.5rem;
+  }
+  .steps ol {
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 4.25rem;
+  }
+  .steps li p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 2px var(--accent);
+    color: var(--accent);
+    font: 700 1.1rem/1 var(--font-display);
+  }
+  .steps__line {
+    position: absolute;
+    background: var(--accent);
+    left: calc(1.5rem - 1px);
+    top: 1.5rem;
+    bottom: 3rem;
+    width: 2px;
+    transform-origin: 50% 0;
+    transform: scaleY(clamp(0, calc(var(--p, 1) * 1.7 - 0.2), 1));
+  }
+  .steps ol {
+    position: relative;
+  }
+  @media (min-width: 900px) {
+    .steps ol {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .steps__line {
+      left: 1.5rem;
+      right: 2rem;
+      top: calc(1.5rem - 1px);
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      transform-origin: 0 50%;
+      transform: scaleX(clamp(0, calc(var(--p, 1) * 1.7 - 0.2), 1));
+    }
+    .steps li {
+      padding: 4.25rem 0 0;
+    }
+  }
+
+  .band {
+    padding-block: clamp(4rem, 3rem + 4vw, 6rem);
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .band__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+  .band .btn {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .rev {
+    display: grid;
+    gap: 1.25rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rev li {
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .rev blockquote {
+    margin: 1.25rem 0;
+    font: 600 clamp(1.15rem, 1rem + 0.7vw, 1.5rem) / 1.3 var(--font-display);
+  }
+  .rev p {
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .rev {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .area__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .towns li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.4rem;
+    background: var(--surface);
+    font-size: 0.95rem;
+  }
+  .map {
+    margin: 0;
+  }
+  .map svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .map__river {
+    fill: none;
+    stroke: var(--steel);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 2 18;
+    opacity: 0.5;
+  }
+  .map__route {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.8;
+  }
+  .motion .map:not(.is-in) .map__route {
+    stroke-dashoffset: 1;
+  }
+  .motion .map .map__route {
+    transition: stroke-dashoffset 1.4s var(--ease) calc(0.3s + var(--i) * 0.12s);
+  }
+  .map__town circle {
+    fill: var(--fg);
+  }
+  .map__town text {
+    fill: var(--muted);
+    font: 500 30px var(--font-body);
+  }
+  @media (max-width: 899px) {
+    .map__town text {
+      font-size: 44px;
+    }
+    .towns {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (min-width: 900px) {
+    .area__in {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .contact {
+    background: linear-gradient(180deg, var(--bg), var(--surface));
+  }
+  .contact__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .contact__p {
+    margin-top: 1.25rem;
+    max-width: 28rem;
+  }
+  .contact__phone {
+    display: block;
+    margin: 1.75rem 0 0.5rem;
+    color: var(--accent);
+    font: 700 clamp(1.6rem, 1.1rem + 2.2vw, 2.8rem) / 1 var(--font-display);
+    text-decoration: none;
+  }
+  .form {
+    display: grid;
+    gap: 1.1rem;
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px rgba(135, 148, 166, 0.35);
+  }
+  .form fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .form legend {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chips label {
+    position: relative;
+  }
+  .chips input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chips span {
+    display: block;
+    min-width: 3.5rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(135, 148, 166, 0.4);
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .chips input:checked + span {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: none;
+  }
+  .chips input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .form .f {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .form input:not([type='radio']),
+  .form select {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(135, 148, 166, 0.5);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+  }
+  .form__note {
+    font-size: 0.9rem;
+  }
+  @media (min-width: 900px) {
+    .contact__in {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .ft {
+    padding-block: 4rem 3rem;
+    border-top: 1px solid rgba(135, 148, 166, 0.3);
+  }
+  .ft__in {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ft__mark {
+    font: 700 clamp(1.6rem, 0.9rem + 3.6vw, 3.6rem) / 1.05 var(--font-display);
+  }
+  .ft__mark span {
+    color: var(--accent);
+  }
+  .ft__demo {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .ft__demo a {
+    color: var(--fg);
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
 import TradePage from '../components/site/TradePage.astro';
+import Section from '../components/site/Section.astro';
+import DemoGrid from '../components/site/DemoGrid.astro';
 ---
 <TradePage
   path="/contractors/"
@@ -20,4 +22,12 @@ import TradePage from '../components/site/TradePage.astro';
     { q: 'Can homeowners book an estimate online?', a: 'Yes, if you want online booking. They pick the kind of project and a time.' },
     { q: 'Do you work outside the Twin Cities?', a: 'No. We only work in the seven-county Twin Cities metro.' },
   ]}
-/>
+>
+  <Fragment slot="example">
+    <Section id="remodeling-website-example" kicker="Fictional demo" title="Example remodeling website">
+      <div class="prose"><p>Walnut & Plaster is a fictional business. Its site builds a kitchen from plan to finish in 3D and ends with a request for a written estimate.</p></div>
+      <DemoGrid only={['remodeling']} />
+      <div class="prose"><p><a href="/work/">See every demo</a></p></div>
+    </Section>
+  </Fragment>
+</TradePage>

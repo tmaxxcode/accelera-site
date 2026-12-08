@@ -1,122 +1,1095 @@
 ---
-import ExampleLayout from '../../layouts/ExampleLayout.astro';
-import HeroScene from '../../components/examples/HeroScene.astro';
+/*
+  Kettle Creek Plumbing (fictional plumbing demo). Brief: 02-WEBSITE/plans/demos/plumbing.md.
+  Signature: a chrome-and-brass pipe manifold (src/demos/plumbing/scene.ts) that assembles as you scroll,
+  then runs water through; a Leak button loosens one union, drips, and a wrench tightens it again.
+  The only light theme in the batch: porcelain, cobalt, brass. Sends nothing, places no calls.
+*/
+import DemoLayout from '../../layouts/DemoLayout.astro';
 
+const phone = '(651) 555-0118';
 const services = [
-  { title: 'Active leaks', detail: 'Find out how to reach someone when a leak needs attention right away.' },
-  { title: 'Drains and fixtures', detail: 'See what the service covers before you ask about a visit.' },
-  { title: 'Water heaters', detail: 'Ask about troubleshooting, replacement, and what details to have ready.' },
+  { n: 'i', t: 'Leaks and repairs', d: 'Find it, fix it, dry it. We trace the source before we open a wall.' },
+  { n: 'ii', t: 'Drains and sewer lines', d: 'Camera-inspected, then cleared properly, so you know what was in there.' },
+  { n: 'iii', t: 'Water heaters and repipes', d: 'Tank or tankless, sized to your home, with the old unit hauled away.' },
 ];
+const spots = [
+  { id: 'union', t: 'Union nut', d: 'Slow weeps often start where two pipes meet. We check the nut and the seat, then re-seal or replace the fitting.', x: 50, y: 52 },
+  { id: 'valve', t: 'Valve stem', d: 'A drip around the handle usually points to worn packing. It is often a short repair, not a new valve.', x: 22, y: 30 },
+  { id: 'line', t: 'Supply line', d: 'Braided lines age quietly. If one is stained or bulging, we swap it before it lets go.', x: 80, y: 66 },
+];
+const why = [
+  { t: 'Upfront price', d: 'You see the price before we pick up a wrench, and it does not change on the day.' },
+  { t: 'Licensed, insured plumbers', d: 'Sample claim: edit with the real licence and insurance details for a client.' },
+  { t: 'Shoe covers and a clean work area', d: 'Drop cloths down, shoe covers on, and the floor left cleaner than we found it.' },
+];
+const steps = [
+  { t: 'Call', d: 'Tell us what the water is doing. We ask the right questions and book a visit.' },
+  { t: 'Arrive in a window', d: 'A two-way text when we are on the way, and a plumber who shows up in the window.' },
+  { t: 'Quote and approve', d: 'One price in writing, with options when there is a real choice. Nothing starts until you say yes.' },
+  { t: 'Fix and test', d: 'We do the work, run the water and the drain, then clean up and walk you through it.' },
+];
+const reviews = [
+  { q: 'Found the leak in minutes.', who: 'Joel, St. Louis Park' },
+  { q: 'Water heater swapped in a morning.', who: 'Anna, Richfield' },
+  { q: 'Left the basement spotless.', who: 'Tom, Fridley' },
+];
+// Rough positions for a stylized map (not to scale): x from longitude, y from latitude.
+const towns = [
+  { n: 'Minneapolis', lat: 44.98, lon: -93.27, big: true },
+  { n: 'St. Paul', lat: 44.95, lon: -93.09, big: true },
+  { n: 'St. Louis Park', lat: 44.95, lon: -93.37 },
+  { n: 'Richfield', lat: 44.88, lon: -93.28 },
+  { n: 'Golden Valley', lat: 45.01, lon: -93.36 },
+  { n: 'Fridley', lat: 45.09, lon: -93.26 },
+  { n: 'Inver Grove Heights', lat: 44.85, lon: -93.04 },
+  { n: 'Eagan', lat: 44.8, lon: -93.17 },
+].map((t) => ({ ...t, x: ((t.lon + 93.46) / 0.5) * 1000, y: ((45.14 - t.lat) / 0.38) * 700 }));
+const hub = towns[0];
 ---
-<ExampleLayout name="Kettle Creek Plumbing" kind="plumbing" description="A fictional plumbing website with a service-area checker and a sample urgent call path.">
-  <HeroScene
-    kind="plumbing"
-    kicker="Twin Cities plumbing · Service example"
-    headline="A leak can’t wait."
-    lead="Find help for leaks, drains, and water heaters. Check your town before you pick up the phone."
-    artwork="/examples/plumbing-hero.webp"
-    alt="Studio rendering of a brushed brass faucet and matching drain assembly"
-    scenes={[
-      { label: 'Urgent help', title: 'Know what to do next', description: 'See where the dispatch number and current availability would appear.', href: '#urgent' },
-      { label: 'The repair', title: 'See what a visit covers', description: 'Explore plumbing services and what the plumber checks on a visit.', href: '#services' },
-      { label: 'Your town', title: 'Check the service area', description: 'Choose a sample town to see whether Kettle Creek covers it.', href: '#coverage' },
-    ]}
-  />
+<DemoLayout
+  brand="Kettle Creek Plumbing"
+  industry="plumbing"
+  description="Kettle Creek Plumbing is a fictional Twin Cities plumbing company: a demo website by Accelera."
+  fonts="https://api.fontshare.com/v2/css?f[]=gambetta@500,501,600,601&f[]=switzer@400,500,600&display=swap"
+  theme="#EEF1F5"
+  poster="/examples/plumbing/poster.webp"
+>
+  <header class="hd">
+    <a class="logo" href="#main" aria-label="Kettle Creek Plumbing, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4.5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3.5-9 8-15z" fill="var(--brass)" /><path d="M12.5 19.5a3.6 3.6 0 0 0 3.5 3.8" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round" /></svg>
+      <span>Kettle Creek <em>Plumbing</em></span>
+    </a>
+    <nav aria-label="Kettle Creek">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Call a plumber</a>
+  </header>
 
-  <section id="urgent" class="section">
-    <div class="wrap interaction-layout">
-      <div class="section-head"><p class="eyebrow">Urgent plumbing</p><h2>Know what to do next.</h2></div>
-      <div class="card dialog-wrap">
-        <p>A live site would put the dispatch number and current hours here, where a homeowner can find them quickly.</p>
-        <details>
-          <summary>Preview the call step</summary>
-          <p>On a real site, tapping the business number opens your phone dialer. This example has no number and won’t place a call.</p>
-        </details>
+  <main id="main">
+    <section class="hero" data-demo-scroll data-scrub="pin" aria-labelledby="hero-h" data-hero>
+      <div class="hero__pin">
+        <div class="demo-stage hero__stage" aria-hidden="true">
+          <img src="/examples/plumbing/poster.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+          <div data-demo-canvas></div>
+        </div>
+        <div class="hero__copy">
+          <h1 id="hero-h" data-split>Plumbers for <span class="nw">Twin Cities</span> homes, <em class="key">on time</em></h1>
+          <p class="lead" data-reveal style="--d:.35s">Leaks, drains, water heaters and repipes, priced before we pick up a wrench.</p>
+          <div class="hero__ctas" data-reveal style="--d:.5s">
+            <a class="btn" href="#contact">Call a plumber</a>
+            <a class="btn btn--ghost" href="#book">Book a visit</a>
+          </div>
+        </div>
+        <ol class="hero__parts" aria-label="What the scroll shows">
+          <li style="--a:.12;--b:.36"><b>01</b> Every fitting, valve and length of pipe starts laid out, so nothing hides behind a wall.</li>
+          <li style="--a:.36;--b:.6"><b>02</b> Each union is seated and tightened by hand, then the whole run is checked.</li>
+          <li style="--a:.6;--b:.84"><b>03</b> Open the valves and water fills the line, with the gauge reading pressure all the way.</li>
+          <li style="--a:.84;--b:1.06" data-end><b>04</b> Fixed right, the first time. <a class="btn btn--sm" href="#contact">Call a plumber</a></li>
+        </ol>
+        <button class="leak" type="button" aria-pressed="false" data-leak>
+          <span class="leak__dot" aria-hidden="true"></span>
+          <span data-leak-label>Leak</span>
+        </button>
+        <p class="hero__hint" aria-hidden="true">Scroll to build it</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="feature-band" aria-label="Plumbing visit at home">
-    <div class="wrap feature-layout">
-      <img src="/examples/plumbing.webp" alt="Illustrative photograph of plumbing work below a kitchen sink" width="1050" height="700" loading="lazy" />
-      <div class="feature-copy">
-        <p class="eyebrow">Inside the service call</p>
-        <h2>Find the source. Then review the repair.</h2>
-        <p>Tell the plumber where the issue is and what you’ve noticed. Once they’ve inspected it, they can explain the options and what each involves.</p>
-        <a href="#services">Explore the services ↘</a>
+    <div class="marq" aria-hidden="true">
+      <div class="marq__t"><span>Leaks and repairs · Drains and sewer lines · Water heaters and repipes · </span><span>Leaks and repairs · Drains and sewer lines · Water heaters and repipes · </span></div>
+    </div>
+
+    <section id="services" class="sec" aria-labelledby="svc-h">
+      <div class="wrap">
+        <h2 id="svc-h" data-split>Three jobs, done <em class="key">properly</em></h2>
+        <ol class="svc" role="list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="svc__n" aria-hidden="true">{s.n}.</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="services" class="section">
-    <div class="wrap">
-      <div class="section-head"><h2>Plumbing services</h2></div>
-      <ul class="cards" role="list">
-        {services.map(({title, detail}) => <li class="card"><h3>{title}</h3><p>{detail}</p></li>)}
-      </ul>
-    </div>
-  </section>
+    <i class="wipe" data-wipe aria-hidden="true"></i>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Before we come out</p>
-        <h2>What to expect on a service visit.</h2>
+    <section class="sec spot" aria-labelledby="spot-h">
+      <div class="wrap spot__in">
+        <div class="spot__txt">
+          <h2 id="spot-h" data-split>Tap a joint to see what we check</h2>
+          <div class="spot__panel" role="status" aria-live="polite">
+            <h3 data-spot-t>{spots[0].t}</h3>
+            <p data-spot-d>{spots[0].d}</p>
+          </div>
+        </div>
+        <figure class="spot__fig" data-reveal>
+          <svg viewBox="0 0 800 440" role="img" aria-label="Illustration of a pipe run with a valve, a union and a supply line">
+            <rect x="40" y="206" width="720" height="38" rx="19" fill="var(--ink)" opacity=".1" />
+            <rect x="40" y="200" width="720" height="38" rx="19" fill="var(--surface)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" />
+            <rect x="40" y="206" width="720" height="8" rx="4" fill="var(--bg)" />
+            <g fill="var(--brass)" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2">
+              <rect x="352" y="170" width="96" height="98" rx="14" />
+              <rect x="330" y="182" width="24" height="74" rx="8" />
+              <rect x="446" y="182" width="24" height="74" rx="8" />
+            </g>
+            <path d="M400 170v-26" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2" />
+            <g>
+              <rect x="150" y="150" width="60" height="110" rx="24" fill="var(--brass)" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2" />
+              <rect x="174" y="92" width="12" height="62" fill="var(--ink)" opacity=".5" />
+              <rect x="108" y="70" width="136" height="26" rx="13" fill="var(--cobalt)" />
+            </g>
+            <path d="M610 238v70q0 40 40 40h70" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="30" stroke-linecap="round" />
+            <path d="M610 238v70q0 40 40 40h70" fill="none" stroke="var(--surface)" stroke-width="24" stroke-linecap="round" />
+          </svg>
+          {spots.map((s, i) => (
+            <button type="button" class="spot__pin" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.t} data-spot={i} style={`left:${s.x}%;top:${s.y}%`}><i></i></button>
+          ))}
+        </figure>
       </div>
-      <ol class="visit-steps">
-        <li><h3>Tell us what you noticed</h3><p>Describe which fixture is affected, when it started, and whether the issue is still happening.</p></li>
-        <li><h3>Confirm the visit</h3><p>The plumbing team checks the address, the type of service, and which appointment times are available.</p></li>
-        <li><h3>Review the options</h3><p>After inspecting the issue, the plumber explains the options so you can decide what to do next.</p></li>
+    </section>
+
+    <section class="why" aria-labelledby="why-h">
+      <div class="why__a">
+        <div class="why__stick">
+          <h2 id="why-h" data-split>The price first. Then the wrench.</h2>
+        </div>
+      </div>
+      <ol class="why__b" role="list">
+        {why.map((w, i) => (
+          <li data-reveal style={`--d:${i * 0.1}s`}>
+            <span class="why__n" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </div>
+          </li>
+        ))}
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section id="coverage" class="section interaction">
-    <div class="wrap interaction-layout">
-      <div class="section-head">
-        <p class="eyebrow">Service area demo</p>
-        <h2>Do we cover your town?</h2>
-        <p>Pick a sample town to see how a homeowner can find out before they call.</p>
+    <section id="process" class="sec process" data-scrub aria-labelledby="proc-h">
+      <div class="wrap">
+        <h2 id="proc-h" data-split>Four steps, start to <em class="key">finished</em></h2>
       </div>
-      <div class="demo-panel">
-        <form id="sample-coverage">
-          <label><span id="sample-town-label">Sample town</span>
-            <select name="town" aria-labelledby="sample-town-label" required>
-              <option value="" disabled selected>Choose a town</option>
-              <option>Minneapolis</option><option>Roseville</option><option>Woodbury</option><option>Duluth</option>
+      <div class="wrap steps__wrap">
+        <i class="steps__line" aria-hidden="true"></i>
+        <ol class="steps" role="list">
+          {steps.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s;--k:${i}`}>
+              <span class="steps__n" aria-hidden="true">{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="book" class="band" aria-labelledby="band-h">
+      <div class="wrap band__in">
+        <h2 id="band-h" data-split>Slow drain? Dripping somewhere?</h2>
+        <a class="btn btn--brass" href="#contact" data-reveal>Book a visit</a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" data-split>Sample reviews</h2>
+        <ul class="rev" role="list">
+          {reviews.map((r, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="tag">Sample</span>
+              <blockquote>“{r.q}”</blockquote>
+              <p>{r.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="area" class="sec area" aria-labelledby="area-h">
+      <div class="wrap area__in">
+        <div>
+          <h2 id="area-h" data-split>Across the <span class="nw">Twin Cities</span>, line by line</h2>
+          <ul class="towns" role="list">{towns.map((t) => <li>{t.n}</li>)}</ul>
+        </div>
+        <figure class="map" data-reveal>
+          <svg viewBox="0 0 1000 700" role="img" aria-label="Stylized map of the towns served, not to scale">
+            <path class="map__river" d="M470 0C500 120 560 200 600 300S640 480 720 700" pathLength="1" />
+            {towns.filter((t) => t !== hub).map((t, i) => (
+              <path class="map__route" style={`--i:${i}`} pathLength="1" d={`M${hub.x} ${hub.y} H${t.x} V${t.y}`} />
+            ))}
+            {towns.map((t, i) => (
+              <g class="map__town" style={`--i:${i}`} transform={`translate(${t.x} ${t.y})`}>
+                <circle r={t === hub ? 15 : t.big ? 12 : 9} />
+                <text y={-22} text-anchor="middle">{t.n}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Stylized, not to scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" aria-labelledby="ct-h">
+      <div class="wrap contact__in">
+        <div>
+          <h2 id="ct-h" data-split>Call, or tell us what the water is doing</h2>
+          <a class="btn contact__call" href="#contact">Call {phone}</a>
+          <p class="muted">Demo number. This site places no calls and sends nothing.</p>
+        </div>
+        <form class="form" data-demo-form>
+          <label>Name<input name="name" autocomplete="off" /></label>
+          <label>Phone<input name="phone" inputmode="tel" autocomplete="off" /></label>
+          <label>What's going on?
+            <select name="issue">
+              <option>A leak</option>
+              <option>Slow or clogged drain</option>
+              <option>Water heater</option>
+              <option>Repipe quote</option>
             </select>
           </label>
-          <button class="button" type="submit" disabled>Check sample coverage</button>
-          <noscript><p class="note">Turn on JavaScript to try the coverage checker.</p></noscript>
+          <button class="btn" type="submit">Book a visit</button>
+          <p class="form__note" role="status" aria-live="polite" hidden>Demo only: nothing was sent. On a real site this goes straight to the team.</p>
         </form>
-        <output class="demo-result" id="coverage-result" form="sample-coverage" aria-live="polite"></output>
       </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <p class="ft__mark">Kettle Creek <em>Plumbing</em></p>
+      <p class="muted">Fixed right, the first time. Twin Cities.</p>
+      <p class="muted ft__demo">A fictional company. Website by <a href="/">Accelera</a>, built to show what yours could look like. <a href="/work/">See all demos</a></p>
     </div>
-  </section>
-  <section class="section">
-    <div class="wrap interaction-layout">
-      <div class="section-head"><h2>Questions before you call</h2></div>
-      <div class="questions">
-        <details><summary>What counts as urgent?</summary><p>A leak that is still active or a problem affecting several fixtures is worth mentioning right away when you reach a real plumber. Tell them what you can see and where it is happening.</p></details>
-        <details><summary>Can I request a visit for a smaller job?</summary><p>A real site can direct homeowners with planned fixture work or a slow drain to a regular appointment request. This demo shows the urgent call path and service-area check.</p></details>
-        <details><summary>Does this example show actual availability?</summary><p>It uses a fictional service area and sample outcomes to show how a coverage checker can work. It does not schedule a visit.</p></details>
-      </div>
-    </div>
-  </section>
-</ExampleLayout>
+  </footer>
+
+  <a class="btn demo-sticky" href="#contact">Call a plumber</a>
+</DemoLayout>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('#sample-coverage');
-  const result = document.querySelector<HTMLOutputElement>('#coverage-result');
-  if (form && result) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const town = new FormData(form).get('town');
-      result.value = town === 'Duluth'
-        ? 'Duluth is outside this fictional service area.'
-        : `${town} is in the sample service area. A real site would show the dispatch number or offer a way to request a visit.`;
-    });
-    form.addEventListener('change', () => { result.value = ''; });
-    form.querySelector('button')!.disabled = false;
-  }
+  import { bootDemoScene } from '../../scripts/demo-3d';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) bootDemoScene(root, () => import('../../demos/plumbing/scene'));
+
+  // Leak toggle: tells the scene to loosen (on) or tighten with a wrench (off).
+  const leak = document.querySelector<HTMLButtonElement>('[data-leak]');
+  leak?.addEventListener('click', () => {
+    const on = leak.getAttribute('aria-pressed') !== 'true';
+    leak.setAttribute('aria-pressed', String(on));
+    leak.querySelector('[data-leak-label]')!.textContent = on ? 'Fix it' : 'Leak';
+    dispatchEvent(new CustomEvent('demo:leak', { detail: on }));
+  });
+
+  // The closing caption's CTA is only reachable once its frame is on screen.
+  const end = document.querySelector<HTMLElement>('[data-end]');
+  const sync = () => end && (parseFloat(root?.style.getPropertyValue('--p') || '0') > 0.86 ? end.removeAttribute('inert') : end.setAttribute('inert', ''));
+  end?.setAttribute('inert', '');
+  addEventListener('scroll', sync, { passive: true });
+
+  // Hotspot section: one pin selected at a time.
+  const pins = [...document.querySelectorAll<HTMLButtonElement>('[data-spot]')];
+  const info = (document.querySelector('[data-spot-t]') as HTMLElement | null)?.parentElement;
+  const spotText = JSON.parse(document.querySelector('[data-spot-json]')?.textContent ?? '[]');
+  pins.forEach((b) =>
+    b.addEventListener('click', () => {
+      pins.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      const s = spotText[Number(b.dataset.spot)];
+      if (info && s) {
+        info.querySelector('[data-spot-t]')!.textContent = s.t;
+        info.querySelector('[data-spot-d]')!.textContent = s.d;
+      }
+    }),
+  );
+
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.form__note')!.hidden = false;
+  });
 </script>
+<script type="application/json" data-spot-json set:html={JSON.stringify(spots)} />
+
+<style is:global>
+  html {
+    --bg: #eef1f5;
+    --surface: #fafbfd;
+    --fg: #14213d;
+    --ink: #14213d;
+    --muted: #4a586b;
+    --cobalt: #1f3fa8;
+    --brass: #c8902e;
+    --brass-deep: #7a5208;
+    --accent: var(--cobalt);
+    --font-display: 'Gambetta';
+    --font-body: 'Switzer';
+    --ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  em {
+    font-style: italic;
+    color: var(--cobalt);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+  }
+  h2 {
+    font-size: clamp(2.1rem, 1.3rem + 3.2vw, 4rem);
+    letter-spacing: -0.015em;
+    max-width: 17ch;
+  }
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--cobalt);
+    color: var(--surface);
+    font: 600 1rem/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -14px var(--cobalt);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .btn--ghost:hover {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .btn--brass {
+    background: var(--brass);
+    color: var(--ink);
+  }
+  .btn--sm {
+    min-height: 2.6rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Header */
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem max(1.25rem, calc((100% - 1240px) / 2));
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    color: var(--ink);
+    font: 600 1.25rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .logo svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .logo em {
+    color: var(--cobalt);
+  }
+  .hd nav {
+    display: none;
+    gap: 1.75rem;
+  }
+  .hd nav a {
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hd nav a:hover {
+    color: var(--ink);
+  }
+  .hd .btn {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .hd nav {
+      display: flex;
+    }
+    .hd .btn {
+      display: inline-flex;
+    }
+  }
+
+  /* Hero: pinned for 3 screens while the manifold assembles. Centered, editorial. */
+  .hero {
+    --hd-h: 4.4rem;
+    height: 300svh;
+  }
+  .hero__pin {
+    position: sticky;
+    top: var(--hd-h);
+    height: calc(100svh - var(--hd-h));
+    overflow: hidden;
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 70% at 50% 62%, var(--surface), var(--bg) 75%);
+  }
+  .hero__copy {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(1.5rem, 3.5vh, 3rem) 1.25rem 0;
+    text-align: center;
+    opacity: calc(1 - var(--p, 0) * 7);
+    transform: translateY(calc(var(--p, 0) * -6rem));
+  }
+  .hero h1 {
+    max-width: 22ch;
+    font-size: clamp(2.6rem, 1rem + 3.2vw, 4.4rem);
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  .lead {
+    margin-top: 1.1rem;
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.4rem;
+  }
+  .hero__parts {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 3rem;
+    translate: -50% 0;
+    display: grid;
+    width: min(100% - 2.5rem, 40rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+  .hero__parts li {
+    padding: 0.8rem 1.1rem 0.9rem;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    --on: clamp(0, min((var(--p, 0) - var(--a)) * 30, (var(--b) - var(--p, 0)) * 30), 1);
+    grid-area: 1 / 1;
+    opacity: var(--on);
+    transform: translateY(calc((1 - var(--on)) * 1rem));
+    font: 600 clamp(1.15rem, 0.95rem + 1vw, 1.7rem) / 1.2 var(--font-display);
+    pointer-events: none;
+  }
+  .hero__parts li .btn {
+    margin: 0.9rem auto 0;
+    display: flex;
+    width: fit-content;
+  }
+  .hero__parts li[data-end]:not([inert]) {
+    pointer-events: auto;
+  }
+  .hero__parts b {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--brass-deep);
+    font: 600 0.8rem/1 var(--font-body);
+    letter-spacing: 0.16em;
+  }
+  .hero__hint {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 0.9rem;
+    translate: -50% 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--p, 0) * 8);
+  }
+  .leak {
+    position: absolute;
+    z-index: 3;
+    right: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0.5rem 1.2rem 0.5rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1.5px var(--ink),
+      0 10px 24px -12px var(--ink);
+    color: var(--ink);
+    font: 600 0.95rem/1 var(--font-body);
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .leak__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--cobalt);
+  }
+  .leak[aria-pressed='true'] {
+    background: var(--cobalt);
+    color: var(--surface);
+    box-shadow: 0 10px 24px -12px var(--cobalt);
+  }
+  .leak[aria-pressed='true'] .leak__dot {
+    background: var(--brass);
+  }
+  @media (max-width: 899px) {
+    .hero__stage {
+      bottom: calc(46% * (1 - min(var(--p, 0) * 6, 1)));
+    }
+    .hero__copy {
+      inset: auto 0 0;
+      padding: 0 1.25rem calc(5.6rem + env(safe-area-inset-bottom));
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 1.1rem + 5vw, 3.2rem);
+    }
+    .hero__ctas {
+      display: none;
+    }
+    .lead {
+      margin-top: 0.8rem;
+    }
+    .hero__parts {
+      bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+    .hero__hint {
+      display: none;
+    }
+    .leak {
+      right: auto;
+      left: 1rem;
+      bottom: auto;
+      top: 0.75rem;
+    }
+  }
+  .motion .hero__copy {
+    will-change: opacity, transform;
+  }
+
+  /* Marquee */
+  .marq {
+    overflow: hidden;
+    padding-block: 1.1rem;
+    background: var(--cobalt);
+    color: var(--surface);
+  }
+  .marq__t {
+    display: flex;
+    width: max-content;
+    font: 600 clamp(1.3rem, 1rem + 1.4vw, 2rem) / 1 var(--font-display);
+    font-style: italic;
+    white-space: nowrap;
+  }
+  .motion .marq__t {
+    animation: marq 38s linear infinite;
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sections */
+  .sec {
+    padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+  }
+  .wipe {
+    display: block;
+    width: min(100% - 2.5rem, 1240px);
+    height: 3px;
+    margin-inline: auto;
+    background: var(--brass);
+    transform-origin: 0 50%;
+  }
+  .motion .wipe {
+    transform: scaleX(0);
+    transition: transform 1.4s var(--ease);
+  }
+  .motion .wipe.is-in {
+    transform: none;
+  }
+  .svc {
+    display: grid;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .svc li {
+    display: grid;
+    gap: 0.4rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .svc__n {
+    color: var(--brass-deep);
+    font: italic 600 clamp(2rem, 1.4rem + 2vw, 3.2rem) / 1 var(--font-display);
+  }
+  .svc h3 {
+    font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem);
+    letter-spacing: -0.01em;
+  }
+  .svc p {
+    max-width: 30rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0;
+    }
+    .svc li {
+      align-content: start;
+      gap: 1rem;
+      padding: 2rem 2rem 2.5rem 0;
+      border-top: 3px solid var(--ink);
+      border-bottom: 0;
+    }
+    .svc li + li {
+      padding-left: 2rem;
+      border-left: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    }
+  }
+
+  /* Hotspot section */
+  .spot {
+    background: var(--surface);
+  }
+  .spot__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .spot__panel {
+    margin-top: 2rem;
+    padding: 1.5rem 1.6rem;
+    border-left: 4px solid var(--brass);
+    background: var(--bg);
+    min-height: 9rem;
+  }
+  .spot__panel p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  .spot__fig {
+    position: relative;
+    margin: 0;
+  }
+  .spot__fig svg {
+    width: 100%;
+    height: auto;
+  }
+  .spot__pin {
+    position: absolute;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+  .spot__pin i {
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow:
+      0 0 0 3px var(--cobalt),
+      0 0 0 8px color-mix(in srgb, var(--cobalt) 20%, transparent);
+    transition: transform 0.3s var(--ease);
+  }
+  .spot__pin[aria-pressed='true'] i {
+    background: var(--cobalt);
+    transform: scale(1.25);
+  }
+  @media (min-width: 900px) {
+    .spot__in {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+
+  /* Why: split screen */
+  .why {
+    display: grid;
+  }
+  .why__a {
+    background: var(--cobalt);
+    color: var(--surface);
+  }
+  .why__stick {
+    padding: clamp(4rem, 3rem + 5vw, 7rem) max(1.25rem, calc((100% - 1240px) / 2)) clamp(3rem, 5vw, 7rem);
+  }
+  .why__a h2 {
+    max-width: 12ch;
+    color: var(--surface);
+  }
+  .why__b {
+    display: grid;
+    align-content: center;
+    gap: 2.5rem;
+    margin: 0;
+    padding: clamp(3rem, 6vw, 7rem) max(1.25rem, calc((100% - 1240px) / 2));
+    list-style: none;
+  }
+  .why__b li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .why__n {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--brass);
+    color: var(--ink);
+    font: 600 1.3rem/1 var(--font-display);
+  }
+  .why__b p {
+    margin-top: 0.4rem;
+    max-width: 28rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .why {
+      grid-template-columns: 1fr 1fr;
+    }
+    .why__stick {
+      position: sticky;
+      top: 5rem;
+      padding-right: 3rem;
+      padding-left: max(1.25rem, calc((100vw - 1240px) / 2));
+    }
+    .why__b {
+      padding-left: 5rem;
+      padding-right: max(1.25rem, calc((100vw - 1240px) / 2));
+    }
+  }
+
+  /* Process: chapter cards on a brass pipe */
+  .steps__wrap {
+    position: relative;
+    margin-top: 3.5rem;
+  }
+  .steps__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1.5rem;
+    display: none;
+    height: 3px;
+    background: var(--brass);
+    transform-origin: 0 50%;
+    transform: scaleX(clamp(0, calc(var(--p, 1) * 2 - 0.35), 1));
+  }
+  .steps {
+    display: flex;
+    gap: 1rem;
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .steps li {
+    position: relative;
+    flex: 0 0 min(78vw, 18rem);
+    scroll-snap-align: start;
+    padding: 1.75rem 1.5rem 2rem;
+    background: var(--surface);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 12%, transparent), 0 24px 40px -30px var(--ink);
+  }
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--cobalt);
+    color: var(--surface);
+    font: 600 1.4rem/1 var(--font-display);
+  }
+  .steps li p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .steps__line {
+      display: block;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .steps li {
+      flex: none;
+      translate: 0 calc((1 - var(--p, 1)) * var(--k) * 1.2rem);
+    }
+  }
+
+  .band {
+    padding-block: clamp(4rem, 3rem + 4vw, 6rem);
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .band h2 {
+    max-width: 16ch;
+  }
+  .band__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  /* Reviews */
+  .rev {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rev li {
+    padding: 2rem;
+    border-top: 3px solid var(--brass);
+    background: var(--surface);
+    box-shadow: 0 24px 40px -32px var(--ink);
+  }
+  .rev blockquote {
+    margin: 1rem 0 1.25rem;
+    font: 500 clamp(1.5rem, 1.2rem + 1vw, 2rem) / 1.2 var(--font-display);
+  }
+  .rev p {
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--muted);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .rev {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+    }
+    .rev li:nth-child(2) {
+      margin-top: 3rem;
+    }
+    .rev li:nth-child(3) {
+      margin-top: 6rem;
+    }
+  }
+
+  /* Service area */
+  .area {
+    background: var(--surface);
+  }
+  .area__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .towns li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.4rem;
+    background: var(--bg);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .map {
+    margin: 0;
+  }
+  .map svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .map__river {
+    fill: none;
+    stroke: var(--cobalt);
+    stroke-width: 26;
+    stroke-linecap: round;
+    opacity: 0.1;
+  }
+  .map__route {
+    fill: none;
+    stroke: var(--brass);
+    stroke-width: 6;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .motion .map:not(.is-in) .map__route {
+    stroke-dashoffset: 1;
+  }
+  .motion .map .map__route {
+    transition: stroke-dashoffset 1.4s var(--ease) calc(0.3s + var(--i) * 0.12s);
+  }
+  .map__town circle {
+    fill: var(--surface);
+    stroke: var(--cobalt);
+    stroke-width: 6;
+  }
+  .map__town text {
+    fill: var(--ink);
+    font: 600 26px var(--font-body);
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 8px;
+  }
+  @media (min-width: 900px) {
+    .area__in {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  /* Contact */
+  .contact__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .contact__call {
+    margin: 2rem 0 0.9rem;
+    min-height: 3.6rem;
+    padding-inline: 2rem;
+    font-size: 1.25rem;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    padding: 2rem;
+    border-top: 3px solid var(--brass);
+    background: var(--surface);
+    box-shadow: 0 30px 50px -36px var(--ink);
+  }
+  .form label {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .form input,
+  .form select {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    border-radius: 0.4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
+  .form__note {
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+  @media (min-width: 900px) {
+    .contact__in {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .ft {
+    padding-block: 4rem 3rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .ft__in {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ft__mark {
+    font: 600 clamp(2.4rem, 1.2rem + 4.6vw, 5rem) / 1 var(--font-display);
+  }
+  .ft__demo {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .ft__demo a {
+    color: var(--ink);
+  }
+</style>

@@ -33,17 +33,17 @@ const pieces = [
         <li data-reveal style="--d:.25s"><a href={speedToLead.href}>{speedToLead.name}</a> for new sites and rebuilds</li>
       </ul>
       <a class="ch__more" href="/website-design-minnesota/">How we build websites <Icon name="arrow" size={18} /></a>
-      <p><a href="/who-we-help/">Who we help</a></p>
+      <p><a href="/work/">See our work</a> · <a href="/who-we-help/">Who we help</a></p>
     </div>
 
-    <figure class="mock" data-scrub aria-label="Sample website for a fictional plumbing business, assembling piece by piece">
+    <figure class="mock" data-scrub aria-label="Sample website for a fictional service business, assembling piece by piece">
       <div class="mock__frame">
-        <div class="mock__bar"><i></i><i></i><i></i><span>kettlecreek-sample.site</span></div>
+        <div class="mock__bar"><i></i><i></i><i></i><span>your-business.site</span></div>
         <div class="mock__page">
           {pieces.map((p) => <div class:list={['mp', p.cls]} style={`--s:${p.s};--dx:${p.dx};--dy:${p.dy}`} />)}
         </div>
       </div>
-      <figcaption><span class="tag">Sample</span> A fictional plumbing business. <a href="/examples/plumbing/">See the plumbing example</a>.</figcaption>
+      <figcaption><span class="tag">Sample</span> A fictional service business. <a href="/work/">See the live demos</a>.</figcaption>
     </figure>
   </div>
 </section>

@@ -34,7 +34,7 @@ const groups = [
   { label: 'Who we help', items: pages.filter((p) => p.path === '/who-we-help/' || p.group === 'trade') },
   { label: 'Company', items: pages.filter((p) => p.group === 'company') },
 ];
-const menuLinks = [...pages.filter((p) => p.group === 'service'), ...pages.filter((p) => ['/who-we-help/', '/pricing/', '/how-it-works/', '/about/', '/contact/'].includes(p.path))];
+const menuLinks = [...pages.filter((p) => p.group === 'service'), ...pages.filter((p) => ['/who-we-help/', '/work/', '/pricing/', '/how-it-works/', '/about/', '/contact/'].includes(p.path))];
 const active = (path: string) => (path === '/' ? here === '/' : here.startsWith(path));
 const svg = (raw: string) => raw.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const auditPath = '/free-website-audit/';
