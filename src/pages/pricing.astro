@@ -10,7 +10,7 @@ import FaqList from '../components/site/FaqList.astro';
 import AuditCta from '../components/site/AuditCta.astro';
 import Term from '../components/ui/Term.astro';
 import Icon from '../components/ui/Icon.astro';
-import { prices, terms, speedToLead } from '../config/offer';
+import { prices, terms, speedToLead, retainerTiers } from '../config/offer';
 import PackageGrid from '../components/site/PackageGrid.astro';
 import { breadcrumbSchema, faqSchema } from '../config/schema';
 
@@ -30,6 +30,27 @@ const faq = [
   <Section id="packages" kicker="Content packages" title="Fixed prices for videos" tone="paper">
     <PackageGrid />
     <p class="more"><a href="/content-packages/">What each package includes, with samples</a></p>
+  </Section>
+  <Section id="retainers" kicker="Monthly retainers" title="Recurring support for your website" layout="split">
+    <div class="prose">
+      <p>One-time builds get you online. Monthly retainers keep you there. These tiers cover hosting, security, updates, and—on the higher tiers—lead capture, automation, and booking systems.</p>
+      <p class="more"><strong>Even one extra customer per month pays for the service.</strong></p>
+    </div>
+    <div class="tier-grid">
+      {retainerTiers.map((t) => (
+        <div class="tier">
+          <div class="tier__head">
+            <h3 class="tier__name">{t.name}</h3>
+            <span class="tier__price">{t.price}</span>
+          </div>
+          <ul class="tier__includes" role="list">
+            {t.includes.map((i) => (
+              <li class="tier__item"><Icon name="check" size={16} /> {i}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   </Section>
   <Section id="websites" kicker="Websites" title="One flat price, after a short call" layout="split">
     <div class="prose">
@@ -77,5 +98,59 @@ const faq = [
   }
   .terms :global(svg) {
     margin-top: 4px;
+  }
+  .tier-grid {
+    display: grid;
+    gap: var(--s-6);
+    margin-top: var(--s-6);
+  }
+  @media (min-width: 768px) {
+    .tier-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .tier {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+  }
+  .tier__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--s-4);
+  }
+  .tier__name {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    color: var(--off-white);
+  }
+  .tier__price {
+    font-size: var(--fs-display);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--signal);
+  }
+  .tier__includes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .tier__item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--fs-small);
+    color: var(--fg-2);
+  }
+  .tier__item :global(svg) {
+    color: var(--signal);
+    flex-shrink: 0;
   }
 </style>

@@ -28,7 +28,7 @@ export const prices = {
   payment: { value: 'Half to start. Half when you approve the site.', approved: true },
 } satisfies Record<string, Term>;
 
-export const showSitePrice = false;
+export const showSitePrice = true;
 export const audit = { value: 'Free website audit', approved: true };
 export const carousels = { value: 'Available on request', approved: true };
 const speedToLeadSectionId = 'speed-to-lead';
@@ -75,6 +75,17 @@ export const contentTerms = [
   { value: 'Three-month minimum on monthly plans', approved: true },
   { value: 'Two rounds of revisions per reel', approved: true },
 ] satisfies Term[];
+
+/* Monthly retainer tiers — recurring revenue, not one-time builds. From the Selling Websites transcript:
+   monthly pricing works better than one-time fees; even one extra customer per month pays for the service. */
+export const retainerTiers = [
+  { name: 'Hosting & Maintenance', price: '$175 a month', includes: ['Mobile-responsive site', 'Hosting & security', 'Basic updates', 'SSL'], tier: 1 },
+  { name: 'Lead Capture + Automation', price: '$397 a month', includes: ['Everything in tier 1', 'Contact forms & email capture', 'Simple CRM tracking', 'Automated follow-ups'], tier: 2 },
+  { name: 'Full Marketing Automation', price: '$1,497 a month', includes: ['Everything in tier 2', 'Booking systems & dashboards', 'Email campaigns', 'Analytics & integrations'], tier: 3 },
+] as const;
+
+/* The free preview is the foot-in-door: build a working mockup first, ask for money after. */
+export const freePreview = { value: 'Free website preview', approved: true };
 
 export const terms = {
   delivery: { value: 'Live in two weeks', approved: true, note: 'Two-week delivery confirmed.' },

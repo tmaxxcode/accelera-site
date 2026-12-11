@@ -1,0 +1,169 @@
+---
+/*
+  Chapter: Color Journey
+  Scroll-controlled section where background, text, and accent colors
+  all shift together as the user scrolls. Each colorway represents a
+  different Accelera service tier or trade angle.
+*/
+import { serviceArea } from '../../config/site';
+
+const colorways = [
+  { name: 'Midnight', bg: '#0B0B0F', text: '#F4F1EA', accent: '#FF5A1F', label: 'Websites' },
+  { name: 'Ocean', bg: '#0A1E2C', text: '#F4F1EA', accent: '#00A859', label: 'Speed-to-Lead' },
+  { name: 'Forest', bg: '#0B2318', text: '#F4F1EA', accent: '#00A859', label: 'Roofing' },
+  { name: 'Ember', bg: '#1E120B', text: '#F4F1EA', accent: '#FF5A1F', label: 'Plumbing' },
+];
+---
+
+<section id="color-journey" class="cj" data-scrub aria-labelledby="cj-h">
+  <div class="container cj-container">
+    <div class="cj__copy">
+      <p class="kicker">01.75 · Color Journey</p>
+      <h2 id="cj-h" data-split>Four colorways. <em class="key">One system.</em></h2>
+      <p class="lead cj__lead">The same Accelera system adapts to any trade, any town, any season. Your site should feel like your business—not a template.</p>
+    </div>
+    <div class="cj__visual" data-scroll-target>
+      {colorways.map((cw, i) => (
+        <div class="cj__card" data-colorway={cw.name} style={`--cw-bg:${cw.bg};--cw-text:${cw.text};--cw-accent:${cw.accent}`}>
+          <div class="cj__card-inner">
+            <div class="cj__badge">{cw.label}</div>
+            <h3>{cw.name}</h3>
+            <p>{cw.label === 'Websites' ? 'Clean, conversion-focused sites that rank on Google.' : cw.label === 'Speed-to-Lead' ? 'AI lead routing that answers before morning.' : cw.label === 'Roofing' ? 'Storm-damage response with instant quotes.' : 'Emergency plumbing that answers at 2 a.m.'}</p>
+            <a href="/website-design-minnesota/" class="cj__cta">See example →</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cj {
+    position: relative;
+    padding-block: var(--s-section);
+    overflow: hidden;
+  }
+  .cj-container {
+    display: grid;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .cj__copy h2 {
+    margin-top: var(--s-4);
+    max-width: 13ch;
+    font-size: var(--fs-h1);
+  }
+  .cj__copy .lead {
+    margin-top: var(--s-5);
+    max-width: 34rem;
+  }
+  .cj__visual {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+  }
+  .cj__card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s-8);
+    border-radius: 32px;
+    background: var(--cw-bg, var(--ink));
+    color: var(--cw-text, var(--off-white));
+    transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 90, 31, 0);
+    text-align: center;
+    max-width: 420px;
+  }
+  .cj__card.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 40px 80px -20px var(--cw-accent, var(--signal));
+  }
+  .cj__badge {
+    display: inline-block;
+    padding: 0.5em 1em;
+    border-radius: var(--r-pill);
+    background: var(--cw-accent, var(--signal));
+    color: var(--ink);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--s-3);
+  }
+  .cj__card h3 {
+    font-size: var(--fs-display);
+    margin: var(--s-4) 0 var(--s-3);
+    letter-spacing: -0.02em;
+  }
+  .cj__card p {
+    font-size: var(--fs-text);
+    color: color-mix(in srgb, var(--cw-text, var(--off-white)) 70%, transparent);
+    line-height: 1.6;
+    margin-bottom: var(--s-6);
+    max-width: 280px;
+  }
+  .cj__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cw-accent, var(--signal));
+    font-weight: 700;
+    font-size: var(--fs-small);
+    text-decoration: none;
+    transition: transform 0.2s ease, gap 0.2s ease;
+  }
+  .cj__cta:hover {
+    gap: 0.75rem;
+    transform: translateX(4px);
+  }
+  .cj__cta::after {
+    content: '→';
+    font-size: var(--fs-display);
+    line-height: 1;
+  }
+  @media (min-width: 1024px) {
+    .cj-container {
+      grid-template-columns: 1fr 1.4fr;
+    }
+    .cj__visual {
+      height: 700px;
+    }
+  }
+</style>
+
+<script>
+  // Scroll-controlled color journey: activate the card whose center is closest to viewport center
+  (function () {
+    const cards = document.querySelectorAll('.cj__card');
+    if (!cards.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const card = entry.target;
+          if (entry.isIntersecting) {
+            // Deactivate all, activate this one
+            cards.forEach((c) => c.classList.remove('active'));
+            card.classList.add('active');
+            // Apply color to document root for global bleed
+            document.documentElement.style.setProperty('--cw-bg', card.style.getPropertyValue('--cw-bg'));
+            document.documentElement.style.setProperty('--cw-text', card.style.getPropertyValue('--cw-text'));
+            document.documentElement.style.setProperty('--cw-accent', card.style.getPropertyValue('--cw-accent'));
+          }
+        });
+      },
+      { threshold: 0.4 },
+    );
+    cards.forEach((card) => observer.observe(card));
+  })();
+</script>

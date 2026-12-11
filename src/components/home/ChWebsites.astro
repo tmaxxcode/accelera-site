@@ -32,7 +32,8 @@ const pieces = [
         <li data-reveal style="--d:.2s"><Term term={terms.noRetainer} /></li>
         <li data-reveal style="--d:.25s"><a href={speedToLead.href}>{speedToLead.name}</a> for new sites and rebuilds</li>
       </ul>
-      <a class="ch__more" href="/website-design-minnesota/">How we build websites <Icon name="arrow" size={18} /></a>
+      <p class="ch__preview">Want to see what your site could look like? I'll build you a free preview — your logo, your services, your reviews. Send me your web address and I'll send back the link.</p>
+      <a class="ch__more" href="mailto:hello@accelera.studio?subject=Free%20website%20preview" data-track="preview_request" data-track-label="websites_chapter">Request your free preview <Icon name="arrow" size={18} /></a>
       <p><a href="/work/">See our work</a> · <a href="/who-we-help/">Who we help</a></p>
     </div>
 
@@ -84,6 +85,16 @@ const pieces = [
     background: var(--signal);
     vertical-align: 0.1em;
   }
+  .ch__preview {
+    margin-top: var(--s-5);
+    font-size: var(--fs-small);
+    color: var(--off-white);
+    background: rgba(255, 90, 31, 0.1);
+    border: 1px solid rgba(255, 90, 31, 0.3);
+    border-radius: var(--r-pill);
+    padding: var(--s-3) var(--s-4);
+    max-width: 34rem;
+  }
   .ch__more {
     display: inline-flex;
     align-items: center;
@@ -91,10 +102,19 @@ const pieces = [
     min-height: var(--tap);
     margin-top: var(--s-5);
     font-weight: 600;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .ch__more:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) rotateX(5deg);
+    box-shadow: 0 10px 30px -10px var(--signal);
+  }
+  /* Sample site mock frame tilt */
+  .mock__frame {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .mock__frame:hover {
+    transform: rotateX(8deg) rotateY(-4deg) scale(1.02);
+    box-shadow: 0 40px 100px -40px rgba(255, 90, 31, 0.3);
   }
   @media (min-width: 1024px) {
     .ch__grid {

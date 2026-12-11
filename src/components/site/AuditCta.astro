@@ -16,8 +16,8 @@ interface Props {
   reprise?: boolean;
 }
 const {
-  title = 'Get a free website audit',
-  lead = 'Send us your web address. Tyler checks how fast it loads on a phone, how it works on a phone, your Google Business Profile and how easy it is to call you. You get a short written report with the top three fixes.',
+  title = 'Your website should ring. Ours do.',
+  lead = "I'll build you a free website preview — your logo, your services, your Google reviews — and send you the link. No cost, no strings. If you like it, we set it live.",
   reprise = false,
 } = Astro.props;
 const mark = wordmark.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
@@ -32,11 +32,11 @@ const mark = wordmark.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg 
     )
   }
   <div class="container audit__in">
-    <p class="kicker">Free, with no obligation</p>
+    <p class="kicker">Free preview. No pressure. Twin Cities only.</p>
     <h2 id="audit-h" data-split>{title}</h2>
     <p class="lead audit__lead">{lead}</p>
     <div class="audit__actions">
-      <a class="btn btn--signal audit__mail" href={auditMailto()} data-track="audit_email" data-track-label="audit">Email us for a free audit <Icon name="arrow" size={18} /></a>
+      <a class="btn btn--signal audit__mail" href={auditMailto()} data-track="audit_email" data-track-label="audit">Request your free preview <Icon name="arrow" size={18} /></a>
       <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="audit"><Icon name="phone" size={18} /> Call <Term term={contact.phoneDisplay} nowrap /></a>
     </div>
     <p class="audit__addr">No mail app? Send your web address to <strong data-audit-email><Term term={contact.email} nowrap /></strong></p>
