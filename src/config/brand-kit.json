@@ -1,6 +1,6 @@
 {
   "name": "accelera.",
-  "tagline": "Websites · Audits · Content",
+  "tagline": "Websites · Free previews · Content",
   "colors": {
     "ink": "#0B0B0F",
     "offWhite": "#F4F1EA",
@@ -18,7 +18,7 @@
     { "fg": "stone", "bg": "ink", "use": "secondary text, captions, the tagline on dark" },
     { "fg": "offWhite", "bg": "graphite", "use": "text on dark-grey cards and footers" },
     { "fg": "ink", "bg": "stone", "use": "text on stone chips and tags" },
-    { "fg": "alert", "bg": "offWhite", "use": "form error messages and failed audit checks on light" },
+    { "fg": "alert", "bg": "offWhite", "use": "form error messages on light" },
     { "fg": "offWhite", "bg": "alert", "use": "text on error banners" }
   ],
   "fonts": {
@@ -86,7 +86,7 @@
       "Say what we do in a contractor's words: \"We build your website, check what is slowing it down, and make short videos for your Facebook page.\"",
       "Use real numbers with a source: \"Your homepage took [X.X] seconds to load on a phone (Google PageSpeed, [date]).\" Never invent the number.",
       "Name the place and the trade: \"Roofers in Woodbury\", \"plumbers in the north metro\".",
-      "Tell people the next step and what it costs them: \"Send us your web address. The audit is free.\"",
+      "Tell people the next step and what it costs them: \"Send us your web address. The preview is free.\"",
       "Write short sentences a busy owner can read on a phone between jobs."
     ],
     "dont": [
