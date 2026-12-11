@@ -86,9 +86,9 @@ export const terms = {
   noRetainer: { value: 'No monthly retainer for search rankings', approved: true, note: 'Confirmed no SEO retainer per founder direction.' },
 } satisfies Record<string, Term>;
 
-/* The audit request: a mailto with a ready subject and a short template the owner fills in. */
+/* The free preview request: a mailto with a ready subject and a short template the owner fills in. */
 export function auditMailto(): string {
-  const subject = 'Website audit request';
+  const subject = 'Free website preview';
   const body = 'Business name:\nWebsite address:\nBest phone number:\n';
   return `mailto:${contact.email.value}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

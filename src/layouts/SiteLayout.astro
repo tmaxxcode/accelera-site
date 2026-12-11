@@ -1,7 +1,7 @@
 ---
 /*
   Layout for the public website: indexable, canonical, header + phone menu + footer, JSON-LD.
-  "Get a free website audit" is always on screen: in the header from 640px up, and in a bottom bar on phones.
+  "Get a free website preview" is always on screen: in the header from 640px up, and in a bottom bar on phones.
   Ad landing pages (/lp/*) use LandingLayout (noindex, no nav).
 */
 import '../styles/tokens.css';
@@ -11,7 +11,7 @@ import Term from '../components/ui/Term.astro';
 import Icon from '../components/ui/Icon.astro';
 import logoSmall from '../../public/brand/wordmark-small-on-ink.svg?raw';
 import logoFull from '../../public/brand/wordmark-on-ink.svg?raw';
-import { assertReleasable, contact } from '../config/offer';
+import { assertReleasable, auditMailto, contact } from '../config/offer';
 import { nav, pages, serviceArea } from '../config/site';
 import { orgSchema } from '../config/schema';
 
@@ -37,7 +37,6 @@ const groups = [
 const menuLinks = [...pages.filter((p) => p.group === 'service'), ...pages.filter((p) => ['/who-we-help/', '/work/', '/pricing/', '/how-it-works/', '/about/', '/contact/'].includes(p.path))];
 const active = (path: string) => (path === '/' ? here === '/' : here.startsWith(path));
 const svg = (raw: string) => raw.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
-const auditPath = '/free-website-audit/';
 ---
 <!doctype html>
 <html lang="en">
@@ -96,7 +95,7 @@ const auditPath = '/free-website-audit/';
           <a class="hdr__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="header" aria-label="Call Accelera">
             <Icon name="phone" size={18} />
           </a>
-          <a class="btn btn--signal btn--sm hdr__cta" href={auditPath} data-track="audit_cta" data-track-label="header">Get a free website audit</a>
+          <a class="btn btn--signal btn--sm hdr__cta" href={auditMailto()} data-track="preview_request" data-track-label="header">Get a free website preview</a>
           <button class="hdr__menu" type="button" popovertarget="menu" aria-label="Menu">
             <span></span><span></span>
           </button>
@@ -135,7 +134,7 @@ const auditPath = '/free-website-audit/';
         </p>
       </nav>
       <div class="menu__foot">
-        <a class="btn btn--signal" href={auditPath} data-track="audit_cta" data-track-label="menu">Get a free website audit <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--signal" href={auditMailto()} data-track="preview_request" data-track-label="menu">Get a free website preview <Icon name="arrow" size={18} /></a>
         <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="menu"><Icon name="phone" size={18} /> Call</a>
       </div>
     </div>
@@ -178,7 +177,7 @@ const auditPath = '/free-website-audit/';
 
     <div class="bar" data-bar>
       <a class="bar__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="bar" aria-label="Call Accelera"><Icon name="phone" size={20} /></a>
-      <a class="btn btn--signal bar__cta" href={auditPath} data-track="audit_cta" data-track-label="bar">Get a free website audit</a>
+      <a class="btn btn--signal bar__cta" href={auditMailto()} data-track="preview_request" data-track-label="bar">Get a free website preview</a>
     </div>
 
     <div class="grain" aria-hidden="true"></div>

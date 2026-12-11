@@ -8,6 +8,7 @@
   Reduced motion: no title sequence, no 3D, a still frame. No WebGL: the same still frame.
 */
 import Icon from '../ui/Icon.astro';
+import { auditMailto } from '../../config/offer';
 import wordmark from '../../../public/brand/wordmark-on-ink.svg?raw';
 
 interface Props {
@@ -53,9 +54,9 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
     <div class="container hh__copy">
       <p class="kicker">Twin Cities · Websites · Audits · Content</p>
       <h1 id="hero-h">More phone calls for Twin Cities service businesses.</h1>
-      <p class="lead hh__lead">We build fast websites that help you get found on Google, then confirm each inquiry and route it to your team. Start with a free website audit.</p>
+      <p class="lead hh__lead">We build fast websites that help you get found on Google, then confirm each inquiry and route it to your team. Start with a free website preview.</p>
       <div class="hh__ctas">
-        <a class="btn btn--signal" href="/free-website-audit/" data-hero-cta data-track="audit_cta" data-track-label="hero">Get a free website audit <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--signal" href={auditMailto()} data-hero-cta data-track="preview_request" data-track-label="hero">Get a free website preview <Icon name="arrow" size={18} /></a>
         <a class="btn btn--ghost" href="/who-we-help/#examples">See website examples</a>
       </div>
       <nav class="hh__chapters" data-chapter-nav aria-label="Chapters on this page">
