@@ -3,7 +3,7 @@
   Home hero: title sequence + real-time 3D (approved cinematic spec, 2026-11-30).
   1. Title sequence (first visit only, about 2.4 s, skippable): letterbox bars, the logo's six slices fly in and lock
      into "accelera.", the period settles, a signal streak runs through. It plays above the headline and never covers
-     it: the h1 and the audit button are plain HTML from the first paint (the h1 is the LCP element).
+     it: the h1 and the preview button are plain HTML from the first paint (the h1 is the LCP element).
   2. 3D: HeroScene.tsx, mounted by hero-boot.ts after first paint. The pointer tilts it; scrolling brings the layers forward one at a time while the stage holds still (the section is taller than the screen, the stage is sticky).
   Reduced motion: no title sequence, no 3D, a still frame. No WebGL: the same still frame.
 */
@@ -52,7 +52,7 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
     <button class="seq__skip" type="button" data-skip-intro>Skip intro</button>
 
     <div class="container hh__copy">
-      <p class="kicker">Twin Cities · Websites · Audits · Content</p>
+      <p class="kicker">Twin Cities · Websites · Free previews · Content</p>
       <h1 id="hero-h">More phone calls for Twin Cities service businesses.</h1>
       <p class="lead hh__lead">We build fast websites that help you get found on Google, then confirm each inquiry and route it to your team. Start with a free website preview.</p>
       <div class="hh__ctas">

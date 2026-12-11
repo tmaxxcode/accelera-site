@@ -18,7 +18,7 @@ interface Props {
   cta?: { label: string; href: string };
   call?: boolean;
 }
-const { title, lead, kicker, crumbs = [], cta = { label: 'Get a free website audit', href: '/free-website-audit/' }, call = true } = Astro.props;
+const { title, lead, kicker, crumbs = [], cta = { label: 'Get a free website preview', href: '/free-website-preview/' }, call = true } = Astro.props;
 ---
 <section id="hero" class="ph" aria-labelledby="page-h" data-scrub="top" data-ph>
   <div class="ph__rig" aria-hidden="true">
@@ -43,7 +43,7 @@ const { title, lead, kicker, crumbs = [], cta = { label: 'Get a free website aud
     <h1 id="page-h">{title}</h1>
     <p class="lead ph__lead">{lead}</p>
     <div class="ph__ctas" data-reveal="slice" style="--d:.18s">
-      <a class="btn btn--signal" href={cta.href} data-track="audit_cta" data-track-label="page-hero">{cta.label} <Icon name="arrow" size={18} /></a>
+      <a class="btn btn--signal" href={cta.href} data-track="preview_cta" data-track-label="page-hero">{cta.label} <Icon name="arrow" size={18} /></a>
       {call && <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="page-hero"><Icon name="phone" size={18} /> Call</a>}
     </div>
     <slot />

@@ -17,16 +17,16 @@ import { breadcrumbSchema, faqSchema } from '../config/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing/' }];
 const faq = [
   { q: 'What does a website cost?', a: 'It depends on how many pages and features you need. Tyler gives you one flat price after a short call, before any work starts.' },
-  { q: 'Is the free audit really free?', a: 'Yes. Tyler checks your site and sends you a short written report with the top three fixes. You do not have to hire us.' },
+  { q: 'Is the free preview really free?', a: 'Yes. Tyler builds a preview of your new site and sends you the link. You do not have to hire us.' },
   { q: 'Can I see the site before I pay the rest?', a: 'You see the finished site and approve it before anyone else can. The payment steps are listed on this page.' },
 ];
 ---
 <SiteLayout
   title="Pricing | Accelera, Twin Cities"
-  description="Accelera's content package prices, how website pricing works, and how payment works. The website audit is free. Twin Cities businesses only."
+  description="Accelera's content package prices, how website pricing works, and how payment works. The website preview is free. Twin Cities businesses only."
   schema={[breadcrumbSchema(Astro.site!, crumbs), faqSchema(faq)]}
 >
-  <PageHero kicker="Pricing" title="Plain prices. No surprises." lead="The audit is free. Content packages have fixed prices. A website gets one flat price after a short call." crumbs={crumbs} />
+  <PageHero kicker="Pricing" title="Plain prices. No surprises." lead="The preview is free. Content packages have fixed prices. A website gets one flat price after a short call." crumbs={crumbs} />
   <Section id="packages" kicker="Content packages" title="Fixed prices for videos" tone="paper">
     <PackageGrid />
     <p class="more"><a href="/content-packages/">What each package includes, with samples</a></p>
@@ -34,7 +34,7 @@ const faq = [
   <Section id="websites" kicker="Websites" title="One flat price, after a short call" layout="split">
     <div class="prose">
       <p>A website's price depends on how many pages and features you need. Tyler gives you one flat price after a 15-minute call, before any work starts. No monthly retainer for search rankings.</p>
-      <p>The audit is free, and you can start there.</p>
+      <p>The preview is free, and you can start there.</p>
       <p>Want help routing new inquiries? Ask to add <a href={speedToLead.href}>{speedToLead.name}</a> to your website or rebuild quote.</p>
     </div>
   </Section>

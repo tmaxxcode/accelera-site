@@ -18,7 +18,7 @@ export function orgSchema(site: URL) {
     description: business.description,
     founder: { '@type': 'Person', name: business.founder },
     areaServed: serviceArea.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Minnesota` })),
-    knowsAbout: ['Website design', 'Website audits', 'Short promotional videos', 'Local search for trades'],
+    knowsAbout: ['Website design', 'Short promotional videos', 'Local search for trades'],
   };
   if (contact.phoneDisplay.approved) org.telephone = contact.phoneDisplay.value;
   if (contact.email.approved) org.email = contact.email.value;

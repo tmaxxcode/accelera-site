@@ -1,7 +1,7 @@
 ---
 /*
-  Ad landing page (/lp/*, noindex, no site nav, one action: the free website audit).
-  Pages pass only what changes per ad set: the trade, the headline and the subhead. short = hero and audit only.
+  Ad landing page (/lp/*, noindex, no site nav, one action: the free website preview).
+  Pages pass only what changes per ad set: the trade, the headline and the subhead. short = hero and preview request only.
 */
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import PageHero from '../site/PageHero.astro';
@@ -10,7 +10,7 @@ import Checklist from '../site/Checklist.astro';
 import AuditCta from '../site/AuditCta.astro';
 import StickyCta from './StickyCta.astro';
 import LpFooter from './LpFooter.astro';
-import { auditChecks } from '../../config/offer';
+import { previewIncludes } from '../../config/offer';
 
 interface Props {
   title: string;
@@ -23,10 +23,10 @@ interface Props {
 const { title, description, variant, headline, sub, short = false } = Astro.props;
 ---
 <LandingLayout title={title} description={description} variant={variant}>
-  <PageHero kicker="Free website audit · Twin Cities" title={headline} lead={sub} cta={{ label: 'Get a free website audit', href: '#audit' }} />
+  <PageHero kicker="Free website preview · Twin Cities" title={headline} lead={sub} cta={{ label: 'Get a free website preview', href: '#audit' }} />
   {!short && (
-    <Section id="checks" kicker="What we check" title="What the free audit checks" layout="split">
-      <Checklist items={auditChecks.map((c) => `${c.name}: ${c.detail}`)} />
+    <Section id="checks" kicker="What is in it" title="What goes in your free preview" layout="split">
+      <Checklist items={previewIncludes.map((c) => `${c.name}: ${c.detail}`)} />
     </Section>
   )}
   <AuditCta />

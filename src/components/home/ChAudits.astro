@@ -1,33 +1,33 @@
 ---
 /*
-  Chapter 02, Free audits: a scan line sweeps down a sample site as the page scrolls and reveals labeled check
-  results. The results are illustrative (no real business, no numbers) and say so.
+  Chapter 02, Free preview: a line sweeps down a sample site as the page scrolls and adds the owner's pieces one
+  by one. The sample is illustrative (no real business) and says so.
 */
 import Icon from '../ui/Icon.astro';
-import { auditChecks } from '../../config/offer';
+import { previewIncludes } from '../../config/offer';
 
 const results = [
-  { name: 'Speed', note: 'Homepage load time on a phone, from Google PageSpeed', state: 'Needs work' },
-  { name: 'Mobile', note: 'Text size, tap targets, nothing cut off', state: 'Looks good' },
-  { name: 'Google Business Profile', note: 'Hours, category, photos', state: 'Needs work' },
-  { name: 'Contact path', note: 'Taps from the homepage to a call', state: 'Looks good' },
+  { name: 'Your logo', note: 'Colors and logo from your trucks or current site', state: 'Added' },
+  { name: 'Your services', note: 'The jobs you want more of', state: 'Added' },
+  { name: 'Your reviews', note: 'From your Google Business Profile', state: 'Added' },
+  { name: 'Your towns', note: 'The suburbs you serve', state: 'Added' },
 ];
 ---
 <section id="audits" class="ch band theme-paper" data-chapter="audits" aria-labelledby="audits-h">
   <div class="container au">
     <div class="au__copy">
-      <p class="kicker">02 · Free audits</p>
-      <h2 id="audits-h" data-split>We check your site the way a <em class="key">customer</em> sees it.</h2>
-      <p class="lead" data-reveal>Send us your web address. Tyler looks at it on a phone, checks your Google Business Profile, and sends a short written report. It is free, even if you never hire us.</p>
+      <p class="kicker">02 · Free preview</p>
+      <h2 id="audits-h" data-split>See your new site <em class="key">before</em> you pay for it.</h2>
+      <p class="lead" data-reveal>Send us your web address. Tyler builds a preview of your new site with your logo, services and Google reviews, and sends you the link. It is free, even if you never hire us.</p>
       <ul class="au__list" role="list">
-        {auditChecks.map((c, i) => (
+        {previewIncludes.map((c, i) => (
           <li data-reveal style={`--d:${i * 0.05}s`}><strong>{c.name}</strong> {c.detail}</li>
         ))}
       </ul>
-      <a class="btn btn--signal au__cta" href="/free-website-audit/" data-track="audit_cta" data-track-label="chapter">Get a free website audit <Icon name="arrow" size={18} /></a>
+      <a class="btn btn--signal au__cta" href="/free-website-preview/" data-track="preview_cta" data-track-label="chapter">Get a free website preview <Icon name="arrow" size={18} /></a>
     </div>
 
-    <figure class="scan" data-scrub aria-label="Illustrative audit of a sample website: four checks, two that need work">
+    <figure class="scan" data-scrub aria-label="Illustrative preview of a sample website: logo, services, reviews and towns added">
       <div class="scan__site" data-depth style="--depth-y:10deg" aria-hidden="true">
         <div class="scan__shot">
           <i class="s-nav"></i><i class="s-h"></i><i class="s-p"></i><i class="s-btn"></i><i class="s-img"></i><i class="s-r1"></i><i class="s-r2"></i>
@@ -43,7 +43,7 @@ const results = [
           </li>
         ))}
       </ol>
-      <figcaption><span class="tag">Illustrative</span> Example results on a sample site, not a real business.</figcaption>
+      <figcaption><span class="tag">Illustrative</span> A sample preview, not a real business.</figcaption>
     </figure>
   </div>
 </section>

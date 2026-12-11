@@ -1,0 +1,147 @@
+---
+/*
+  The free website preview: the site's main offer. Tyler builds a preview of the owner's new site and sends the link.
+  The request is a mailto with the address shown as text (phones with no mail app) and tap-to-call. No form.
+*/
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/site/PageHero.astro';
+import Section from '../components/site/Section.astro';
+import FaqList from '../components/site/FaqList.astro';
+import AuditCta from '../components/site/AuditCta.astro';
+import { previewIncludes } from '../config/offer';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../config/schema';
+
+const path = '/free-website-preview/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Free website preview', path }];
+const report = [
+  { h: 'Send your web address', p: 'Or your business name and town if you have no website yet. That is all we need to start.' },
+  { h: 'Tyler builds the preview', p: 'Your logo, your services, your Google reviews and your towns on a working page, built for phones first.' },
+  { h: 'You get the link', p: 'Open it on your phone, show your team, and compare it with what customers see today.' },
+  { h: 'You decide', p: 'If you like it, Tyler gives you one flat price after a 15-minute call. If not, that is the end of it.' },
+];
+const faq = [
+  { q: 'Is it really free?', a: 'Yes. You get the preview whether or not you ever hire us.' },
+  { q: 'What do you need from me?', a: 'Your web address and your business name. If you have no website yet, send your business name and town, and we work from your Google profile.' },
+  { q: 'Who builds it?', a: 'Tyler Maxwell, who runs Accelera. He builds and checks every preview himself.' },
+  { q: 'Will you try to sell me something?', a: 'You get the link. If you want the site, ask for a price. If not, that is fine.' },
+  { q: 'Does the preview change my current website?', a: 'No. It is a separate link. Nothing changes on your current site unless you hire us and approve the new one.' },
+];
+const site = Astro.site!;
+---
+<SiteLayout
+  title="Free Website Preview for Twin Cities Businesses | Accelera"
+  description="See your new website before you pay for it. Tyler builds a free preview with your logo, services, Google reviews and towns, and sends you the link."
+  schema={[
+    serviceSchema(site, 'Free website preview', 'A free working preview of a new business website, with the owner\'s logo, services, Google reviews and service area, sent as a link.', path),
+    breadcrumbSchema(site, crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="Free website preview"
+    title="See your new website before you pay for it."
+    lead="Send us your web address. Tyler builds a preview of your new site with your logo, your services and your Google reviews, and sends you the link. Free."
+    crumbs={crumbs}
+    cta={{ label: 'Get a free website preview', href: '#audit' }}
+  />
+
+  <Section id="covers" kicker="What is in it" title="Your business, on a site built for phones." layout="split">
+    <ol class="checks" role="list" data-audit-checks>
+      {previewIncludes.map((c, i) => (
+        <li data-reveal style={`--d:${i * 0.05}s`}>
+          <span class="checks__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span><strong>{c.name}</strong> {c.detail}.</span>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="report" kicker="How it works" title="From your web address to a link" tone="paper">
+    <ol class="report" role="list">
+      {report.map((r, i) => (
+        <li data-reveal style={`--d:${i * 0.05}s`}>
+          <span class="report__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{r.h}</h3>
+          <p>{r.p}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="report__note">Nothing changes on your current website until you say yes.</p>
+  </Section>
+
+  <Section id="questions" kicker="Questions" title="Before you ask" layout="split">
+    <FaqList items={faq} name="preview" />
+  </Section>
+
+  <AuditCta />
+</SiteLayout>
+
+<style>
+  .checks {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .checks li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: var(--fg-2);
+  }
+  .checks strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .checks__n,
+  .report__n {
+    color: var(--signal);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    padding-top: 0.35em;
+  }
+  .report {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .report li {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-5);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .report .report__n {
+    color: var(--fg-2);
+  }
+  .report h3 {
+    font-size: var(--fs-h4);
+  }
+  .report p {
+    color: var(--fg-2);
+  }
+  .report__note {
+    margin-top: var(--s-5);
+    color: var(--fg-2);
+  }
+  @media (min-width: 768px) {
+    .report {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .report {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

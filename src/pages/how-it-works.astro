@@ -11,12 +11,12 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'How it works', path: '/how
 ---
 <SiteLayout
   title="How It Works | Accelera, Twin Cities"
-  description="One 15-minute call, we build it, you approve it. How Accelera builds your website, from a free audit to launch day."
+  description="One 15-minute call, we build it, you approve it. How Accelera builds your website, from a free preview to launch day."
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
   <PageHero kicker="How it works" title="Your part takes about 15 minutes" lead="You tell us about your business. We do the building. Nothing goes live until you say yes." crumbs={crumbs} />
 
-  <Process kicker="Four steps" title="From a free audit to launch day." />
+  <Process kicker="Four steps" title="From a free preview to launch day." />
 
   <Section id="need" kicker="Your part" title="What we need from you" layout="split">
     <Checklist items={['One 15-minute call', 'Your logo and job photos, if you have them', 'One look at the finished site on your phone', 'A yes, or a list of changes']} />

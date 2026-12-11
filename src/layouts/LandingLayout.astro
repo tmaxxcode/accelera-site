@@ -1,6 +1,6 @@
 ---
 /*
-  Layout for paid/social landing pages (/lp/*): noindex, no site navigation, one action (the free website audit).
+  Layout for paid/social landing pages (/lp/*): noindex, no site navigation, one action (the free website preview).
   Same brand files as the site (Head, tokens, base, cinema).
 */
 import '../styles/tokens.css';
@@ -33,7 +33,7 @@ const svg = (raw: string) => raw.replace(/<title>.*?<\/title>/, '').replace('<sv
         <span class="lph__logo" role="img" aria-label="Accelera" set:html={svg(logoSmall)} />
         <div class="lph__act">
           <a class="lph__call" href={contact.phoneHref.value} data-track="call_click" data-track-label="header" aria-label="Call Accelera"><Icon name="phone" size={18} /></a>
-          <a class="btn btn--signal btn--sm lph__cta" href="#audit" data-track="audit_cta" data-track-label="header">Get a free website audit</a>
+          <a class="btn btn--signal btn--sm lph__cta" href="#audit" data-track="preview_cta" data-track-label="header">Get a free website preview</a>
         </div>
       </div>
     </header>

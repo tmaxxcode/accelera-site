@@ -1,7 +1,7 @@
 ---
 /*
   Privacy page DRAFT (MASTER L-3). Describes only what the site does today (checked 2026-11-16):
-  no cookies, no third-party scripts, sessionStorage for ad tags, and audit requests by email or phone
+  no cookies, no third-party scripts, sessionStorage for ad tags, and preview requests by email or phone
   (no form). Tyler approves the wording; set
   contact.privacyUrl.approved in src/config/offer.ts when he does. Not legal advice.
   Update this page before turning on GA4/Clarity (L-2) or adding a form.
@@ -19,7 +19,7 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
 ---
 <SiteLayout
   title="Privacy | Accelera, Twin Cities"
-  description="What Accelera collects when you use this site or ask for an audit, why, and how to have it deleted."
+  description="What Accelera collects when you use this site or ask for a preview, why, and how to have it deleted."
   schema={[breadcrumbSchema(Astro.site!, crumbs)]}
 >
   <PageHero
@@ -33,7 +33,7 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
     <div class="prose">
       {!draft.approved && <p><Term term={draft} suffix="." /></p>}
       <p>
-        <strong>If you ask for an audit or write to us,</strong> we get what you send: usually your name, your business name,
+        <strong>If you ask for a preview or write to us,</strong> we get what you send: usually your name, your business name,
         your website address and your phone number.
       </p>
       <p>
@@ -46,7 +46,7 @@ const draft = { value: 'Draft. Not yet approved by Tyler', approved: contact.pri
 
   <Section id="use" kicker="02" title="How we use it" layout="split" tone="paper">
     <div class="prose">
-      <p>Tyler uses your details to do your audit and to contact you about it. That is all.</p>
+      <p>Tyler uses your details to build your preview and to contact you about it. That is all.</p>
       <p>We do not sell your information, and we do not share it for anyone else's marketing.</p>
       <p>
         The company that hosts this site may keep standard server logs, like IP addresses and browser types, to keep the site

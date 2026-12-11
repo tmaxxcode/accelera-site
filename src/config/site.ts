@@ -12,7 +12,7 @@ export interface PageEntry {
 }
 
 export const pages: PageEntry[] = [
-  { path: '/', title: 'Home', summary: 'Websites, free website audits and content packages for Twin Cities service businesses.', group: 'main' },
+  { path: '/', title: 'Home', summary: 'Websites, free website previews and content packages for Twin Cities service businesses.', group: 'main' },
   {
     path: '/website-design-minnesota/',
     title: 'Websites',
@@ -20,9 +20,9 @@ export const pages: PageEntry[] = [
     group: 'service',
   },
   {
-    path: '/free-website-audit/',
-    title: 'Free website audit',
-    summary: 'Send your web address. Get a short written report with the top three fixes. Free.',
+    path: '/free-website-preview/',
+    title: 'Free website preview',
+    summary: 'Send your web address. Get a link to a preview of your new site. Free.',
     group: 'service',
   },
   {
@@ -42,7 +42,7 @@ export const pages: PageEntry[] = [
   { path: '/how-it-works/', title: 'How it works', summary: 'One short call, we build it, you approve it.', group: 'company' },
   { path: '/about/', title: 'About', summary: 'Who runs Accelera and why it is Twin Cities only.', group: 'company' },
   { path: '/faq/', title: 'FAQ', summary: 'Straight answers to the questions owners ask most.', group: 'company' },
-  { path: '/contact/', title: 'Contact', summary: 'Call, email, or ask for a free website audit.', group: 'company' },
+  { path: '/contact/', title: 'Contact', summary: 'Call, email, or ask for a free website preview.', group: 'company' },
   { path: '/privacy/', title: 'Privacy', summary: 'What we collect, why, and how to have it deleted.', group: 'company' },
 ];
 
@@ -62,5 +62,5 @@ export const business = {
   name: 'Accelera',
   founder: 'Tyler Maxwell',
   description:
-    'Accelera builds websites, runs free website audits and makes short videos for service businesses in the Twin Cities metro of Minnesota.',
+    'Accelera builds websites, makes free website previews and makes short videos for service businesses in the Twin Cities metro of Minnesota.',
 };

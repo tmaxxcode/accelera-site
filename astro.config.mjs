@@ -15,7 +15,9 @@ export default defineConfig({
     '/online-booking-minnesota/': '/website-design-minnesota/',
     '/lp/booking/': '/website-design-minnesota/',
     '/lp/missed-calls/': '/website-design-minnesota/',
-    '/tools/missed-call-calculator/': '/free-website-audit/',
+    '/tools/missed-call-calculator/': '/free-website-preview/',
+    // 2026-12-11: the free audit became the free website preview.
+    '/free-website-audit/': '/free-website-preview/',
   },
   build: {
     inlineStylesheets: 'always',

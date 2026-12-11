@@ -1,5 +1,5 @@
 ---
-/* One trade page: unique copy per trade, the three services, questions, and the free audit. */
+/* One trade page: unique copy per trade, the three services, questions, and the free preview. */
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHero from './PageHero.astro';
 import Section from './Section.astro';
@@ -24,7 +24,7 @@ interface Props {
 const p = Astro.props;
 const crumbs = [{ name: 'Home', path: '/' }, { name: p.name, path: p.path }];
 const site = Astro.site!;
-const faq = [...p.faq, { q: 'What does it cost?', a: 'The audit is free. Website prices are set after a short call about what you need. Content package prices are on the pricing page.' }];
+const faq = [...p.faq, { q: 'What does it cost?', a: 'The preview is free. Website prices are set after a short call about what you need. Content package prices are on the pricing page.' }];
 ---
 <SiteLayout title={p.title} description={p.description} schema={[serviceSchema(site, p.h1, p.description, p.path), breadcrumbSchema(site, crumbs), faqSchema(faq)]}>
   <PageHero kicker={`Who we help · ${p.name}`} title={p.h1} lead={p.lead} crumbs={crumbs} />

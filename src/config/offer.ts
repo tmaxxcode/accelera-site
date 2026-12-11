@@ -28,7 +28,6 @@ export const prices = {
 } satisfies Record<string, Term>;
 
 export const showSitePrice = false;
-export const audit = { value: 'Free website audit', approved: true };
 export const carousels = { value: 'Available on request', approved: true };
 const speedToLeadSectionId = 'speed-to-lead';
 export const speedToLead = {
@@ -93,13 +92,13 @@ export function auditMailto(): string {
   return `mailto:${contact.email.value}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-/* What the free audit covers (01-COMPANY/brand-kit/AUDIT-REPORT-TEMPLATE.md). Tyler reviews every report before it goes out. */
-export const auditChecks = [
-  { name: 'Speed', detail: 'how fast your homepage loads on a phone, measured with Google PageSpeed' },
-  { name: 'Mobile', detail: 'whether the site is easy to read and tap on a phone' },
-  { name: 'Google Business Profile', detail: 'your hours, category, photos and reviews link' },
-  { name: 'Contact path', detail: 'how many taps it takes a customer to call or book you' },
-  { name: 'Top three fixes', detail: 'what to fix first, in plain words, even if you never hire us' },
+/* What the free website preview includes. Tyler builds and checks every preview before he sends the link. */
+export const previewIncludes = [
+  { name: 'Your logo and colors', detail: 'taken from your current site, your trucks or your Google profile' },
+  { name: 'Your services', detail: 'the jobs you want more of, in plain words' },
+  { name: 'Your reviews', detail: 'real reviews from your Google Business Profile' },
+  { name: 'Your towns', detail: 'the cities and suburbs you serve' },
+  { name: 'One tap to call', detail: 'your phone number and a quote request on every screen of a phone' },
 ] as const;
 
 export function isFictionalPhone(display: string): boolean {

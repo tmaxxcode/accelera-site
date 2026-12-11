@@ -1,7 +1,7 @@
 ---
 /*
   Home: the trailer (approved cinematic spec, 2026-11-30). Title sequence and 3D hero, then four chapters joined by
-  logo-slice wipes, the pinned how-it-works, and the finale with the free audit.
+  logo-slice wipes, the pinned how-it-works, and the finale with the free preview.
 */
 import { business } from '../config/site';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -16,7 +16,7 @@ import AuditCta from '../components/site/AuditCta.astro';
 
 const chapters = [
   { id: 'websites', n: '01', title: 'Websites' },
-  { id: 'audits', n: '02', title: 'Free audits' },
+  { id: 'audits', n: '02', title: 'Free preview' },
   { id: 'content', n: '03', title: 'Content' },
   { id: 'cities', n: '04', title: 'Twin Cities' },
 ];
@@ -28,7 +28,7 @@ const chapters = [
   <HomeHero chapters={chapters} />
   <ChapterWipe n="01" title="Websites" />
   <ChWebsites />
-  <ChapterWipe n="02" title="Free audits" tone="paper" />
+  <ChapterWipe n="02" title="Free preview" tone="paper" />
   <ChAudits />
   <ChapterWipe n="03" title="Content" />
   <ChContent />
