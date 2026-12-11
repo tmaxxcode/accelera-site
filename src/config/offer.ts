@@ -75,6 +75,9 @@ export const contentTerms = [
   { value: 'Two rounds of revisions per reel', approved: true },
 ] satisfies Term[];
 
+/* The free preview is the foot-in-door: build a working mockup first, ask for money after. */
+export const freePreview = { value: 'Free website preview', approved: true };
+
 export const terms = {
   delivery: { value: 'Live in two weeks', approved: true, note: 'Two-week delivery confirmed.' },
 

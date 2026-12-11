@@ -8,7 +8,6 @@
   Reduced motion: no title sequence, no 3D, a still frame. No WebGL: the same still frame.
 */
 import Icon from '../ui/Icon.astro';
-import { contact } from '../../config/offer';
 import wordmark from '../../../public/brand/wordmark-on-ink.svg?raw';
 
 interface Props {
@@ -53,11 +52,11 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
 
     <div class="container hh__copy">
       <p class="kicker">Twin Cities · Websites · Audits · Content</p>
-      <h1 id="hero-h">Websites for Twin Cities home-service businesses.</h1>
-      <p class="lead hh__lead">We build your website, check what is slowing it down, and make short videos for your Facebook page.</p>
+      <h1 id="hero-h">More phone calls for Twin Cities service businesses.</h1>
+      <p class="lead hh__lead">We build fast websites that help you get found on Google, then confirm each inquiry and route it to your team. Start with a free website audit.</p>
       <div class="hh__ctas">
         <a class="btn btn--signal" href="/free-website-audit/" data-hero-cta data-track="audit_cta" data-track-label="hero">Get a free website audit <Icon name="arrow" size={18} /></a>
-        <a class="btn btn--ghost" href={contact.phoneHref.value} data-track="call_click" data-track-label="hero"><Icon name="phone" size={18} /> Call</a>
+        <a class="btn btn--ghost" href="/who-we-help/#examples">See website examples</a>
       </div>
       <nav class="hh__chapters" data-chapter-nav aria-label="Chapters on this page">
         <ol role="list">
@@ -268,9 +267,6 @@ const period = wordmark.match(/<path id="period" fill="#FF5A1F" d="([^"]+)"/)?.[
   @media (max-width: 639px) {
     .hh__ctas .btn--signal {
       flex: 1 1 100%;
-    }
-    .hh__ctas .btn--ghost {
-      display: none;
     }
     .hh__chapters {
       display: none;

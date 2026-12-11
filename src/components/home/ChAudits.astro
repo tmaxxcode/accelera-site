@@ -28,7 +28,7 @@ const results = [
     </div>
 
     <figure class="scan" data-scrub aria-label="Illustrative audit of a sample website: four checks, two that need work">
-      <div class="scan__site" aria-hidden="true">
+      <div class="scan__site" data-depth style="--depth-y:10deg" aria-hidden="true">
         <div class="scan__shot">
           <i class="s-nav"></i><i class="s-h"></i><i class="s-p"></i><i class="s-btn"></i><i class="s-img"></i><i class="s-r1"></i><i class="s-r2"></i>
         </div>
@@ -76,6 +76,11 @@ const results = [
   }
   .au__cta {
     margin-top: var(--s-6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .au__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px var(--signal);
   }
   @media (min-width: 1024px) {
     .au {

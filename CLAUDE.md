@@ -46,7 +46,7 @@ Flows run Playwright on the installed Google Chrome (no browser download). `test
 2. **Brand:** Ink #0B0B0F, Paper #F4F1EA, Signal #FF5A1F; Satoshi display / General Sans text. Never orange text on light backgrounds. Guide: `~/Desktop/accelera/01-COMPANY/brand-kit/BRAND.md`. Client demo builds must not reuse these hexes (`02-WEBSITE/tools/check-palette.mjs`).
 3. **No doorway pages:** no cookie-cutter city or city×trade pages.
 4. **No invented proof:** no fake reviews, clients, logos or figures; samples are labelled SAMPLE. Every stat needs a primary source.
-5. **3D is home-page only.** Other pages and landing pages use the static hero.
+5. **3D is home page and `/examples/` demos only.** Demos boot their three.js scene through `src/scripts/demo-3d.ts` (poster first, scene after load). Other pages and landing pages use the static hero.
 6. **Privacy page** describes only what the site actually does today.
 
 ## Quality bar (Task 12, 2026-12-01)

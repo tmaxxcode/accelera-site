@@ -1,0 +1,1233 @@
+---
+/*
+  Stonegable Roofing (fictional roofing demo). Brief: 02-WEBSITE/plans/demos/roofing.md.
+  Signature: a roof-system cutaway in 3D (src/demos/roofing/scene.ts) whose layers lift apart on scroll,
+  with a Clear / Hail switch. Sends nothing, places no calls.
+*/
+import DemoLayout from '../../layouts/DemoLayout.astro';
+
+const phone = '(651) 555-0163';
+const services = [
+  { t: 'Roof replacement', d: 'Tear-off to the deck, then a full system: shield, underlayment, shingles and ridge.' },
+  { t: 'Storm and hail repair', d: 'Inspection, photos of what we find, and help with the insurance paperwork.' },
+  { t: 'Gutters and ice dam prevention', d: 'Ventilation, insulation and flashing, so meltwater leaves instead of backing up.' },
+];
+const layerList = [
+  { n: 'Ridge cap', m: 'Copper', d: 'Seals the peak where both slopes meet and sheds wind-driven rain.' },
+  { n: 'Shingles', m: 'Asphalt, laid in staggered courses', d: 'The visible skin. Each course overlaps the one below it.' },
+  { n: 'Underlayment', m: 'Synthetic fabric', d: 'A second line of defence if a shingle lifts or cracks.' },
+  { n: 'Ice and water shield', m: 'Self-sealing membrane', d: 'Seals around nails and along the eaves where ice dams form.' },
+  { n: 'Deck', m: 'Plywood or OSB on rafters', d: 'The structure everything else is fastened to. We inspect it before we cover it.' },
+];
+const why = [
+  { t: 'Every layer explained and photographed', d: 'You see what is under your shingles before it is covered up again.' },
+  { t: 'A written quote with materials named', d: 'Brand, product and layer, listed. No "or equivalent" on the day.' },
+  { t: 'Cleanup with a magnet sweep', d: 'The yard, the driveway and the gutters get swept for nails before we leave.' },
+];
+const steps = [
+  { t: 'Request an inspection', d: 'Tell us about the roof. We book a time to look at it.' },
+  { t: 'Written quote', d: 'Layers, materials and price on paper, with options where there is a real choice.' },
+  { t: 'Tear-off and install', d: 'Down to the deck, then back up layer by layer, photographed as we go.' },
+  { t: 'Final walk-through', d: 'We go over the finished roof with you and sweep for nails.' },
+];
+const reviews = [
+  { q: 'Showed me every layer.', who: 'Karen, Apple Valley' },
+  { q: 'Hail claim made easy.', who: 'Dave, Lino Lakes' },
+  { q: 'Crew was done in two days.', who: 'Sophie, Shakopee' },
+];
+const towns = [
+  { n: 'Minneapolis', lat: 44.98, lon: -93.27, big: true },
+  { n: 'St. Paul', lat: 44.95, lon: -93.09, big: true },
+  { n: 'Apple Valley', lat: 44.73, lon: -93.22 },
+  { n: 'Lino Lakes', lat: 45.16, lon: -93.09 },
+  { n: 'Shakopee', lat: 44.8, lon: -93.53 },
+  { n: 'Chanhassen', lat: 44.86, lon: -93.53 },
+  { n: 'Stillwater', lat: 45.06, lon: -92.81 },
+  { n: 'Coon Rapids', lat: 45.12, lon: -93.29 },
+].map((t) => ({ ...t, x: ((t.lon + 93.65) / 0.95) * 1000, y: ((45.2 - t.lat) / 0.52) * 780 }));
+const px = (lat: number, lon: number) => `${(((lon + 93.65) / 0.95) * 1000).toFixed(0)} ${(((45.2 - lat) / 0.52) * 780).toFixed(0)}`;
+const miss = `M${px(45.2, -93.33)} L${px(45.12, -93.3)} Q${px(45.04, -93.27)} ${px(44.98, -93.25)} L${px(44.93, -93.2)} Q${px(44.9, -93.12)} ${px(44.84, -93.0)} L${px(44.72, -92.85)}`;
+const mn = `M${px(44.7, -93.65)} Q${px(44.76, -93.5)} ${px(44.79, -93.4)} T${px(44.88, -93.2)}`;
+const stcroix = `M${px(45.2, -92.8)} L${px(45.06, -92.79)} Q${px(44.95, -92.78)} ${px(44.85, -92.8)}`;
+const ticks = [0.14, 0.22, 0.3, 0.38, 0.46];
+---
+<DemoLayout
+  brand="Stonegable Roofing"
+  industry="roofing"
+  description="Stonegable Roofing is a fictional Twin Cities roofing company: a demo website by Accelera."
+  fonts="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap"
+  theme="#252B31"
+  poster="/examples/roofing/poster.webp"
+>
+  <header class="hd" data-header>
+    <a class="logo" href="#main" aria-label="Stonegable Roofing, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17 16 5l13 12" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 17v10h16V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><path d="M13 27v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      <span>Stonegable <small>Roofing</small></span>
+    </a>
+    <nav aria-label="Stonegable">
+      <a href="#services">Services</a>
+      <a href="#layers">The layers</a>
+      <a href="#process">Process</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Get a roof quote</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-demo-scroll data-scrub="pin" aria-labelledby="hero-h" data-hero>
+      <div class="hero__pin">
+        <div class="demo-stage hero__stage" aria-hidden="true">
+          <img src="/examples/roofing/poster.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+          <div data-demo-canvas></div>
+        </div>
+        <ul class="tags" aria-hidden="true">
+          <li data-tag><span>Copper ridge cap</span></li>
+          <li data-tag><span>Shingles</span></li>
+          <li data-tag><span>Underlayment</span></li>
+          <li data-tag><span>Ice and water shield</span></li>
+          <li data-tag><span>Deck</span></li>
+        </ul>
+        <div class="grain" aria-hidden="true"></div>
+
+        <div class="hero__copy">
+          <h1 id="hero-h" data-split>Roofing for <span class="nw">Twin Cities</span> homes, built to last</h1>
+          <p class="lead" data-reveal style="--d:.35s">Replacements, repairs and storm damage help, with every layer explained.</p>
+          <div class="hero__ctas" data-reveal style="--d:.5s">
+            <a class="btn" href="#contact">Get a roof quote</a>
+            <a class="btn btn--ghost" href="#layers">See the layers</a>
+          </div>
+        </div>
+
+        <div class="weather" role="group" aria-label="Weather over the roof" data-reveal style="--d:.7s">
+          <button type="button" data-hail="off" aria-pressed="true">Clear</button>
+          <button type="button" data-hail="on" aria-pressed="false">Hail</button>
+        </div>
+        <p class="weather__note" role="status" aria-live="polite" data-hail-note hidden>Hail dents the shingles. The deck below stays clear.</p>
+
+        <ol class="chap" aria-label="Inside a roof system">
+          <li style="--a:.12;--b:.36"><b>01 · Lift</b> The copper ridge cap and the shingles lift away first, so you can see the courses and the metal underneath.</li>
+          <li style="--a:.36;--b:.6"><b>02 · Seal</b> Under them sit the underlayment and a self-sealing ice and water shield, laid over the deck.</li>
+          <li style="--a:.6;--b:.84"><b>03 · Inside</b> The camera slips between the layers. Every one is photographed before it is covered again.</li>
+          <li style="--a:.84;--b:1.2"><b>04 · Done</b> Reassembled from the deck up. <a href="#contact">Get a roof quote</a></li>
+        </ol>
+        <p class="hero__ticks" aria-hidden="true">{ticks.map((a) => <i style={`--a:${a}`}></i>)}</p>
+        <p class="hero__hint" aria-hidden="true">Scroll to lift the layers</p>
+      </div>
+    </section>
+
+    <section id="services" class="sec" aria-labelledby="svc-h">
+      <div class="wrap">
+        <h2 id="svc-h" data-split>Three jobs, done from the deck up</h2>
+        <ul class="svc" role="list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="svc__n">0{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+              <a href="#contact">Get a roof quote</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {[0, 1].map(() => (
+          <span>Tear-off to deck · Every layer photographed · Written quote · Magnet sweep · Built to shed Minnesota weather · </span>
+        ))}
+      </div>
+    </div>
+
+    <section id="layers" class="sec layers" data-scrub aria-labelledby="lay-h">
+      <div class="wrap layers__in">
+        <div>
+          <h2 id="lay-h" data-split>Five layers between you and the sky</h2>
+          <p class="muted" data-reveal>Flip the hero to Hail and watch where the damage stops. The shingle layer takes the hits. The deck stays dry.</p>
+          <a class="btn btn--ghost" href="#main" data-reveal>Back to the 3D roof</a>
+        </div>
+        <div class="stack" aria-hidden="true">
+          {layerList.map((_, i) => (
+            <i style={`--i:${i}`}></i>
+          ))}
+        </div>
+        <ol class="ledger" role="list">
+          {layerList.map((l, i) => (
+            <li data-reveal style={`--d:${i * 0.07}s`}>
+              <span class="ledger__n">0{i + 1}</span>
+              <div>
+                <h3>{l.n}</h3>
+                <p class="ledger__m">{l.m}</p>
+                <p>{l.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="why-h">
+      <div class="wrap">
+        <h2 id="why-h" data-split>Nothing hidden under the shingles</h2>
+        <ul class="why" role="list">
+          {why.map((w, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s;--o:${i}`}>
+              <span class="why__n">{i + 1}</span>
+              <div>
+                <h3>{w.t}</h3>
+                <p>{w.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="process" class="sec process" data-scrub aria-labelledby="proc-h">
+      <div class="wrap">
+        <h2 id="proc-h" data-split>Four steps, start to walk-through</h2>
+        <div class="track">
+          <i class="track__line" aria-hidden="true"></i>
+          <ol class="steps" role="list">
+            {steps.map((s, i) => (
+              <li data-reveal style={`--d:${i * 0.1}s`}>
+                <span class="steps__n">0{i + 1}</span>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="band-h">
+      <div class="wrap band__in">
+        <h2 id="band-h" data-split>Not sure what is up there?</h2>
+        <a class="btn" href="#contact" data-reveal>Free inspection</a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" data-split>Sample reviews</h2>
+        <ul class="rev" role="list">
+          {reviews.map((r, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="tag">Sample</span>
+              <blockquote>“{r.q}”</blockquote>
+              <p>{r.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="area" class="sec area" aria-labelledby="area-h">
+      <div class="wrap area__in">
+        <div>
+          <h2 id="area-h" data-split>Across the metro, river to river</h2>
+          <ul class="towns" role="list">{towns.map((t) => <li>{t.n}</li>)}</ul>
+        </div>
+        <figure class="map" data-reveal>
+          <svg viewBox="0 0 1000 780" role="img" aria-label="Stylized map of the towns served, with the rivers, not to scale">
+            <path class="map__river" pathLength="1" style="--i:0" d={miss} />
+            <path class="map__river" pathLength="1" style="--i:1" d={mn} />
+            <path class="map__river map__river--edge" pathLength="1" style="--i:2" d={stcroix} />
+            {towns.map((t, i) => (
+              <g class="map__town" style={`--i:${i}`} transform={`translate(${t.x.toFixed(0)} ${t.y.toFixed(0)})`}>
+                <circle class="map__pulse" r={t.big ? 22 : 16} />
+                <circle class="map__dot" r={t.big ? 9 : 7} />
+                <text x={t.n === 'Stillwater' || t.n === 'St. Paul' ? -16 : 18} y="9" text-anchor={t.n === 'Stillwater' || t.n === 'St. Paul' ? 'end' : 'start'}>{t.n}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Stylized, not to scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" aria-labelledby="ct-h">
+      <div class="wrap contact__in">
+        <div>
+          <h2 id="ct-h" data-split>Tell us about the roof</h2>
+          <a class="contact__phone" href="#contact" aria-label={`Demo phone number ${phone}`}>{phone}</a>
+          <p class="muted">Demo number. This site places no calls and sends nothing.</p>
+        </div>
+        <form class="form" data-demo-form>
+          <label>Name<input name="name" autocomplete="off" /></label>
+          <label>Phone<input name="phone" inputmode="tel" autocomplete="off" /></label>
+          <label>Town
+            <select name="town">{towns.map((t) => <option>{t.n}</option>)}</select>
+          </label>
+          <label>What do you need?
+            <select name="need">
+              <option>Roof replacement</option>
+              <option>Storm or hail damage</option>
+              <option>Gutters or ice dams</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Request my quote</button>
+          <p class="form__note" role="status" aria-live="polite" hidden>Demo only: nothing was sent. On a real site this goes straight to the team.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <p class="ft__mark">Stonegable <span>Roofing</span></p>
+      <p class="muted">Built to shed Minnesota weather.</p>
+      <p class="muted ft__demo">A fictional company. Website by <a href="/">Accelera</a>, built to show what yours could look like. <a href="/work/">See all demos</a></p>
+    </div>
+  </footer>
+
+  <a class="btn demo-sticky" href="#contact">Get a roof quote</a>
+</DemoLayout>
+
+<script>
+  import { bootDemoScene } from '../../scripts/demo-3d';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) bootDemoScene(root, () => import('../../demos/roofing/scene'));
+
+  // Clear / Hail: tells the scene and shows a one-line note.
+  const note = document.querySelector<HTMLElement>('[data-hail-note]')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-hail]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const on = b.dataset.hail === 'on';
+      document.querySelectorAll('[data-hail]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      note.hidden = !on;
+      dispatchEvent(new CustomEvent('demo:hail', { detail: on }));
+    }),
+  );
+
+  // The closing caption's link is only reachable while that caption is showing.
+  const endCap = document.querySelector<HTMLElement>('.chap li:last-child')!;
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const sync = () => {
+    const p = Number(hero.style.getPropertyValue('--p') || 0);
+    endCap.inert = p < 0.86 && !!document.documentElement.classList.contains('motion');
+  };
+  addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  sync();
+
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.form__note')!.hidden = false;
+  });
+</script>
+
+<style is:global>
+  html {
+    --bg: #252b31;
+    --surface: #313941;
+    --fg: #eef0f1;
+    --muted: #aab3ba;
+    --accent: #da9468;
+    --sky: #a9c6d9;
+    --font-display: 'Clash Display';
+    --font-body: 'Satoshi';
+    --ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+  }
+  .kicker {
+    margin-bottom: 1rem;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  h2 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+  }
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: var(--accent);
+    color: var(--bg);
+    font: 700 1rem/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px var(--accent);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px rgba(238, 240, 241, 0.35);
+  }
+  .btn--sm {
+    min-height: 2.6rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Header */
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem max(1.25rem, calc((100% - 1240px) / 2));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(218, 148, 104, 0.35);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    color: var(--fg);
+    font: 600 1.15rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .logo svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .logo small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--accent);
+    font: 700 0.66rem/1 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .hd nav {
+    display: none;
+    gap: 1.75rem;
+  }
+  .hd nav a {
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hd nav a:hover {
+    color: var(--fg);
+  }
+  @media (min-width: 960px) {
+    .hd nav {
+      display: flex;
+    }
+  }
+
+  /* Hero: wide letterboxed frame, pinned for 4 screens */
+  .hero {
+    --hd-h: 4.3rem;
+    --bar: 0rem;
+    height: 400svh;
+  }
+  .hero__pin {
+    position: sticky;
+    top: var(--hd-h);
+    height: calc(100svh - var(--hd-h));
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(55% 60% at 66% 48%, #3a4650, var(--bg) 72%);
+  }
+  .hero__stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--bg) 0%, transparent 38%);
+    pointer-events: none;
+  }
+  .grain {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 5;
+    padding: 0 1.25rem;
+    max-width: 38rem;
+    opacity: calc(1 - var(--p, 0) * 8);
+    transform: translateX(calc(var(--p, 0) * -4rem));
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.6rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .lead {
+    margin-top: 1.25rem;
+    max-width: 30rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .tags {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-live] .tags {
+    display: block;
+  }
+  .tags li {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    opacity: var(--o, 0);
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .tags li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.4rem;
+    height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(218, 148, 104, 0.25);
+  }
+  .tags span {
+    position: absolute;
+    left: 2.7rem;
+    top: 0;
+    translate: 0 -50%;
+    white-space: nowrap;
+    font: 600 clamp(0.8rem, 0.7rem + 0.5vw, 1.15rem) / 1 var(--font-display);
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 8px var(--bg);
+  }
+  .weather {
+    position: absolute;
+    z-index: 6;
+    right: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: calc(var(--bar) + 1.2rem);
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 0.5rem;
+    background: rgba(49, 57, 65, 0.9);
+    box-shadow: inset 0 0 0 1px rgba(169, 198, 217, 0.3);
+  }
+  .weather button {
+    min-height: 2.75rem;
+    min-width: 5rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--muted);
+    font: 700 0.95rem/1 var(--font-body);
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .weather button[aria-pressed='true'] {
+    background: var(--sky);
+    color: var(--bg);
+  }
+  .weather__note {
+    position: absolute;
+    z-index: 6;
+    right: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: calc(var(--bar) + 4.6rem);
+    max-width: 17rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.4rem;
+    background: var(--surface);
+    color: var(--sky);
+    font-size: 0.85rem;
+    text-align: right;
+  }
+  .chap {
+    position: absolute;
+    z-index: 5;
+    left: max(1.25rem, calc((100% - 1240px) / 2));
+    top: 50%;
+    translate: 0 -50%;
+    width: min(21rem, 34vw);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chap li {
+    --on: clamp(0, min((var(--p, 0) - var(--a)) * 30, (var(--b) - var(--p, 0)) * 30), 1);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+    padding: 1rem 1.1rem;
+    border-left: 2px solid var(--accent);
+    background: rgba(37, 43, 49, 0.82);
+    opacity: var(--on);
+    transform: translateY(calc((1 - var(--on)) * 1.2rem));
+    font: 500 clamp(1rem, 0.9rem + 0.4vw, 1.2rem) / 1.35 var(--font-body);
+  }
+  .chap a {
+    display: block;
+    margin-top: 0.7rem;
+    color: var(--accent);
+    font-weight: 700;
+    pointer-events: auto;
+  }
+  .chap b {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--accent);
+    font: 700 0.72rem/1 var(--font-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .hero__ticks {
+    position: absolute;
+    z-index: 5;
+    left: max(1.25rem, calc((100% - 1240px) / 2));
+    bottom: calc(var(--bar) + 1.5rem);
+    display: flex;
+    gap: 0.35rem;
+    margin: 0;
+  }
+  .hero__ticks i {
+    width: 1.6rem;
+    height: 3px;
+    background: rgba(238, 240, 241, 0.25);
+    position: relative;
+  }
+  .hero__ticks i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(clamp(0, (var(--p, 0) - var(--a)) * 10, 1));
+  }
+  .hero__hint {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: calc(var(--bar) + 0.6rem);
+    translate: -50% 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--p, 0) * 10);
+  }
+  @media (min-width: 900px) {
+    .hero__copy {
+      padding-left: max(1.25rem, calc((100% - 1240px) / 2));
+      max-width: 31rem;
+    }
+    .hero__stage {
+      left: 40%;
+      mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+    }
+    .hero__stage::after {
+      background: linear-gradient(90deg, var(--bg) 0%, transparent 22%);
+    }
+  }
+  @media (max-width: 899px) {
+    .hero__pin {
+      align-items: end;
+    }
+    .hero__pin {
+      --sb: clamp(20%, calc(46% - var(--p, 0) * 300%), 46%);
+    }
+    .hero__stage {
+      bottom: var(--sb);
+      background: radial-gradient(70% 70% at 50% 50%, #3a4650, var(--bg) 75%);
+    }
+    .hero__stage::after {
+      background: linear-gradient(0deg, var(--bg) 0%, transparent 25%);
+    }
+    .hero__copy {
+      padding-bottom: 6rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 1.1rem + 4.6vw, 3.1rem);
+    }
+    .hero__ctas {
+      display: none;
+    }
+    .hd .btn {
+      display: none;
+    }
+    .lead {
+      margin-top: 0.8rem;
+    }
+    .weather {
+      right: auto;
+      left: 1.25rem;
+      bottom: auto;
+      top: calc(var(--bar) + 0.7rem);
+    }
+    .weather__note {
+      right: 1.25rem;
+      bottom: auto;
+      top: calc(var(--bar) + 0.7rem);
+      max-width: 9.5rem;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.72rem;
+    }
+    .tags span {
+      left: 1.6rem;
+      font-size: 0.72rem;
+    }
+    .tags li::before {
+      width: 1.3rem;
+    }
+    .chap {
+      left: 1.25rem;
+      right: 1.25rem;
+      top: auto;
+      bottom: calc(6rem + env(safe-area-inset-bottom));
+      translate: none;
+      width: auto;
+    }
+    .chap li {
+      top: auto;
+      bottom: 0;
+      translate: none;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.95rem;
+    }
+    .hero__ticks,
+    .hero__hint {
+      display: none;
+    }
+  }
+  .motion .hero__copy {
+    will-change: opacity, transform;
+  }
+
+  /* Sections */
+  .sec {
+    padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+  }
+  .svc {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc li {
+    position: relative;
+    padding: 3.5rem 1.75rem 2rem;
+    background: var(--surface);
+    clip-path: polygon(0 14%, 50% 0, 100% 14%, 100% 100%, 0 100%);
+    transition: transform 0.4s var(--ease);
+  }
+  .svc li::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0;
+  }
+  .svc li:hover {
+    transform: translateY(-6px);
+  }
+  .svc__n {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    font: 600 1rem/1 var(--font-display);
+  }
+  .svc p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+  .svc a {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .svc li:nth-child(2) {
+      margin-top: 2.5rem;
+    }
+  }
+
+  .marquee {
+    overflow: hidden;
+    padding-block: 1.2rem;
+    border-block: 1px solid rgba(218, 148, 104, 0.4);
+    color: var(--accent);
+    font: 600 clamp(1.1rem, 0.9rem + 1vw, 1.7rem) / 1 var(--font-display);
+    white-space: nowrap;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+  .marquee__track span {
+    padding-right: 1rem;
+  }
+  .motion .marquee__track {
+    animation: slide 40s linear infinite;
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Layer explorer */
+  .layers {
+    background: linear-gradient(180deg, var(--bg), #2a3138);
+  }
+  .layers__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .layers__in .muted {
+    margin: 1.25rem 0 1.5rem;
+    max-width: 30rem;
+  }
+  .stack {
+    position: relative;
+    height: 15rem;
+    max-width: 24rem;
+  }
+  .stack i {
+    --lift: calc(var(--p, 1) * 1);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.6rem;
+    border-radius: 0.3rem;
+    transform: translateY(calc(var(--i) * (0.55 - var(--lift) * 2.4) * -1rem + 0.5rem)) skewX(-20deg);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(238, 240, 241, 0.15);
+  }
+  .stack i:nth-child(1) {
+    background: var(--accent);
+  }
+  .stack i:nth-child(2) {
+    background: #4a5560;
+  }
+  .stack i:nth-child(3) {
+    background: #6b747b;
+  }
+  .stack i:nth-child(4) {
+    background: #1b2024;
+  }
+  .stack i:nth-child(5) {
+    background: #b48a55;
+  }
+  .ledger {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(170, 179, 186, 0.25);
+  }
+  .ledger li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(170, 179, 186, 0.25);
+  }
+  .ledger__n {
+    color: var(--accent);
+    font: 600 1rem/1.6 var(--font-display);
+  }
+  .ledger__m {
+    margin: 0.2rem 0 0.4rem;
+    color: var(--sky);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .ledger p:last-child {
+    color: var(--muted);
+  }
+  @media (min-width: 960px) {
+    .layers__in {
+      grid-template-columns: 5fr 4fr 6fr;
+      align-items: center;
+    }
+  }
+
+  /* Why: rows offset like shingle courses */
+  .why {
+    display: grid;
+    gap: 1rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .why li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.75rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: 0 8px 0 -4px rgba(0, 0, 0, 0.25);
+  }
+  .why__n {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.4rem;
+    background: var(--accent);
+    color: var(--bg);
+    font: 600 1.4rem/1 var(--font-display);
+  }
+  .why p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .why li {
+      width: min(100%, 44rem);
+      margin-left: calc(var(--o) * 8%);
+    }
+  }
+
+  /* Process: horizontal track */
+  .track {
+    position: relative;
+    margin-top: 3.5rem;
+  }
+  .track__line {
+    position: absolute;
+    left: 0.9rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform-origin: 50% 0;
+    transform: scaleY(clamp(0, calc(var(--p, 1) * 1.7 - 0.2), 1));
+  }
+  .steps {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0 0 0 3rem;
+    list-style: none;
+  }
+  .steps li {
+    position: relative;
+  }
+  .steps li::before {
+    content: '';
+    position: absolute;
+    left: -2.6rem;
+    top: 0.35rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--accent);
+    rotate: 45deg;
+  }
+  .steps__n {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    font: 600 2.6rem/1 var(--font-display);
+  }
+  .steps li p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .track__line {
+      left: 0;
+      right: 0;
+      top: 0.9rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      transform-origin: 0 50%;
+      transform: scaleX(clamp(0, calc(var(--p, 1) * 1.8 - 0.3), 1));
+    }
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      padding: 2.8rem 0 0;
+    }
+    .steps li::before {
+      left: 0;
+      top: -1.9rem;
+    }
+  }
+
+  .band {
+    padding-block: clamp(4rem, 3rem + 4vw, 6rem);
+    padding-top: clamp(6rem, 5rem + 4vw, 8rem);
+    background: var(--accent);
+    color: var(--bg);
+    clip-path: polygon(0 0, 50% 3rem, 100% 0, 100% 100%, 0 100%);
+  }
+  .band__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .band .btn {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .rev {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rev li {
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    border-top: 3px solid var(--accent);
+  }
+  .rev blockquote {
+    margin: 1rem 0;
+    font: 600 clamp(1.35rem, 1.1rem + 0.9vw, 1.8rem) / 1.2 var(--font-display);
+  }
+  .rev p {
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.25rem;
+    box-shadow: inset 0 0 0 1px var(--muted);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .rev {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .rev li:nth-child(2) {
+      margin-top: 2.5rem;
+    }
+    .rev li:nth-child(3) {
+      margin-top: 5rem;
+    }
+  }
+
+  .area__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .towns li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.3rem;
+    background: var(--surface);
+    font-size: 0.95rem;
+  }
+  .map {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+  .map svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .map__river {
+    fill: none;
+    stroke: var(--sky);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+  .map__river--edge {
+    stroke-width: 3;
+    stroke-dasharray: 0.04 0.02;
+  }
+  .motion .map:not(.is-in) .map__river:not(.map__river--edge) {
+    stroke-dashoffset: 1;
+  }
+  .motion .map .map__river:not(.map__river--edge) {
+    transition: stroke-dashoffset 1.8s var(--ease) calc(var(--i) * 0.3s);
+  }
+  .map__dot {
+    fill: var(--accent);
+  }
+  .map__pulse {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0.5;
+  }
+  .motion .map__pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 3.2s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.35s);
+  }
+  @keyframes pulse {
+    from {
+      transform: scale(0.5);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+  .map__town text {
+    fill: var(--fg);
+    font: 500 30px var(--font-body);
+  }
+  @media (min-width: 900px) {
+    .area__in {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+
+  .contact {
+    background: linear-gradient(180deg, var(--bg), #1f242a);
+  }
+  .contact__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .contact__phone {
+    display: block;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--accent);
+    font: 600 clamp(2rem, 1.4rem + 2.6vw, 3.5rem) / 1 var(--font-display);
+    text-decoration: none;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    border-top: 3px solid var(--accent);
+  }
+  .form label {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .form input,
+  .form select {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(170, 179, 186, 0.4);
+    border-radius: 0.4rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+  .form__note {
+    color: var(--fg);
+    font-size: 0.9rem;
+  }
+  @media (min-width: 900px) {
+    .contact__in {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .ft {
+    padding-block: 4rem 3rem;
+    border-top: 1px solid rgba(218, 148, 104, 0.4);
+  }
+  .ft__in {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ft__mark {
+    font: 600 clamp(2.2rem, 1.2rem + 4vw, 4.5rem) / 1 var(--font-display);
+  }
+  .ft__mark span {
+    color: var(--accent);
+  }
+  .ft__demo {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .ft__demo a {
+    color: var(--fg);
+  }
+</style>

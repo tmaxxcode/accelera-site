@@ -1,0 +1,36 @@
+---
+/* /work/: the portfolio. Fictional demo sites, one per industry, each a live page you can scroll and try. */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/site/PageHero.astro';
+import Section from '../components/site/Section.astro';
+import DemoGrid from '../components/site/DemoGrid.astro';
+import AuditCta from '../components/site/AuditCta.astro';
+import { breadcrumbSchema } from '../config/schema';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }];
+---
+<SiteLayout
+  title="Work: Website Demos for Twin Cities Service Businesses | Accelera"
+  description="Live demo websites Accelera built for fictional Twin Cities service businesses: heating and cooling, plumbing, electrical, roofing, remodeling and more."
+  schema={[breadcrumbSchema(Astro.site!, crumbs)]}
+>
+  <PageHero
+    kicker="Work"
+    title="Sites built for the way your customers hire you"
+    lead="Each one is a working demo for a fictional Twin Cities business, with its own brand, its own 3D scene and its own way to call, ask for a quote or book. Open one and scroll."
+    crumbs={crumbs}
+  />
+  <Section id="demos" title="Live demos">
+    <DemoGrid filter />
+    <p class="note">The businesses are fictional. The demos send no data and place no calls.</p>
+  </Section>
+  <AuditCta />
+</SiteLayout>
+
+<style>
+  .note {
+    margin-top: var(--s-6);
+    color: var(--fg-2);
+    font-size: var(--fs-small);
+  }
+</style>

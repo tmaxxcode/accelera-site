@@ -1,0 +1,1122 @@
+---
+/*
+  Clearwater Home Care (fictional house-cleaning demo). Brief: 02-WEBSITE/plans/demos/cleaning.md.
+  Signature: soap bubbles over a kitchen counter in 3D (src/demos/cleaning/scene.ts). The cursor pops them; scrolling
+  wipes the dull, smudged counter and tile clean. A Before / After slider does the same by hand.
+  Sends nothing, places no calls.
+*/
+import DemoLayout from '../../layouts/DemoLayout.astro';
+
+const phone = '(952) 555-0126';
+const services = [
+  { t: 'Recurring cleaning', d: 'Weekly, biweekly or monthly, the same checklist every visit. Change the day or skip a visit online.' },
+  { t: 'Deep and move-in/out cleans', d: 'Inside the appliances, baseboards and cabinets. For the weeks around a move or a big reset.' },
+  { t: 'Add-ons', d: 'Windows, the fridge, a basket of laundry folded. Add them to any visit when you want them.' },
+];
+const why = [
+  { t: 'A room-by-room checklist, every visit', d: 'You can see what gets done in each room, and it is the same list each time.' },
+  { t: 'The same team where possible', d: 'Fewer new faces in your home, and a team that learns how you like it done.' },
+  { t: 'We re-clean if something is missed', d: 'Tell us, and we come back and finish it.' },
+];
+const steps = [
+  { t: 'Book a time', d: 'Pick a day and a time window online. Change it later if the week changes.' },
+  { t: 'Short home walkthrough', d: 'We look at the rooms with you and note what matters in your home.' },
+  { t: 'We clean to the checklist', d: 'Room by room, top to bottom, the way the list says.' },
+  { t: 'Quick check and sign-off', d: 'We walk it with you before we go. Anything missed gets fixed.' },
+];
+const rooms = [
+  { n: 'Kitchen', a: 0.12, items: ['Counters and backsplash wiped', 'Sink scrubbed and rinsed', 'Appliance fronts polished'] },
+  { n: 'Bathrooms', a: 0.3, items: ['Tile and tub scrubbed', 'Mirror and chrome streak-free', 'Toilet and floor finished'] },
+  { n: 'Living areas', a: 0.48, items: ['Surfaces dusted', 'Floors vacuumed and mopped', 'Cushions straightened'] },
+  { n: 'Bedrooms', a: 0.66, items: ['Dusted top to bottom', 'Floors vacuumed', 'Beds made on request'] },
+];
+const reviews = [
+  { q: 'Kitchen sparkled.', who: 'Beth, Plymouth' },
+  { q: 'Easy to rebook.', who: 'Sam, Woodbury' },
+  { q: 'Great with our dog.', who: 'Tara, Richfield' },
+];
+// Rough positions for a stylized map (not to scale). l: label side.
+const towns = [
+  { n: 'Minneapolis', lat: 44.98, lon: -93.27, big: true, l: 'left' },
+  { n: 'St. Paul', lat: 44.95, lon: -93.09, big: true, l: 'below' },
+  { n: 'Plymouth', lat: 45.01, lon: -93.46, l: 'above' },
+  { n: 'Maple Grove', lat: 45.07, lon: -93.46, l: 'above' },
+  { n: 'Woodbury', lat: 44.92, lon: -92.96, l: 'below' },
+  { n: 'Richfield', lat: 44.88, lon: -93.28, l: 'left' },
+  { n: 'Eagan', lat: 44.8, lon: -93.17, l: 'right' },
+  { n: 'Shoreview', lat: 45.08, lon: -93.15, l: 'right' },
+].map((t) => ({ ...t, x: ((t.lon + 93.62) / 0.74) * 1000, y: ((45.12 - t.lat) / 0.38) * 560 }));
+const hub = towns[0];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+---
+<DemoLayout
+  brand="Clearwater Home Care"
+  industry="house cleaning"
+  description="Clearwater Home Care is a fictional Twin Cities house cleaning company: a demo website by Accelera."
+  fonts="https://api.fontshare.com/v2/css?f[]=chillax@500,600&f[]=supreme@400,500,700&display=swap"
+  theme="#F1F9FA"
+  poster="/examples/cleaning/poster.webp"
+>
+  <header class="hd" data-header>
+    <a class="logo" href="#main" aria-label="Clearwater Home Care, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M9.5 15.5a6 6 0 0 1 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="25" cy="7" r="4" fill="var(--citrus)" /></svg>
+      <span>Clearwater <small>Home Care</small></span>
+    </a>
+    <nav aria-label="Clearwater Home Care">
+      <a href="#services">Services</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#process">How it works</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Book a clean</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-demo-scroll data-scrub="pin" aria-labelledby="hero-h" data-hero>
+      <div class="hero__pin">
+        <div class="demo-stage hero__stage" aria-hidden="true">
+          <img src="/examples/cleaning/poster.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+          <div data-demo-canvas></div>
+        </div>
+        <div class="hero__copy">
+          <h1 id="hero-h" data-split>House cleaning for <span class="nw">Twin Cities</span> homes</h1>
+          <p class="lead" data-reveal style="--d:.35s">Recurring and one-time cleans with a checklist, the same team and a booking you can change online.</p>
+          <div class="hero__ctas" data-reveal style="--d:.5s">
+            <a class="btn" href="#contact">Book a clean</a>
+            <a class="btn btn--ghost" href="#contact">Call {phone}</a>
+          </div>
+          <label class="cmp" data-reveal style="--d:.65s">
+            <span>Before</span>
+            <input type="range" min="0" max="100" value="0" step="1" aria-label="Wipe the counter: before to after" data-wipe />
+            <span>After</span>
+          </label>
+        </div>
+        <ol class="hero__caps" aria-label="What the wipe shows">
+          <li style="--a:.12;--b:.36"><b>01</b> A checklist starts with the surfaces touched most. This counter is the first stop.</li>
+          <li style="--a:.36;--b:.6"><b>02</b> Soap, water and a clean cloth. The wipe takes the smudges, film and fingerprints with it.</li>
+          <li style="--a:.6;--b:.84"><b>03</b> Streak-free, so the light runs across it clean. The same pass in every room.</li>
+          <li style="--a:.84;--b:1.2"><b>04</b> Home, reset. Pick a time and we bring the checklist.<a class="btn" href="#contact">Book a clean</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="marq" aria-hidden="true">
+      <div class="marq__track">
+        {[0, 1].map(() => (
+          <ul>
+            {['Kitchens', 'Bathrooms', 'Baseboards', 'Windows', 'Fridges', 'Floors', 'Move-out cleans', 'Laundry fold'].map((w) => (
+              <li>{w}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+
+    <section id="services" class="sec" aria-labelledby="svc-h">
+      <div class="wrap">
+        <h2 id="svc-h" data-split>A clean you can count on, set up once</h2>
+        <ul class="svc" role="list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="svc__bub" aria-hidden="true"><i></i><i></i></span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="checklist" class="sec check" data-scrub aria-labelledby="chk-h">
+      <div class="wrap check__in">
+        <div>
+          <h2 id="chk-h" data-split>The list, room by room</h2>
+          <p class="muted" data-reveal>Every visit works through the same list. A sample of what is on it:</p>
+          <a class="btn btn--ghost btn--dark" href="#contact" data-reveal>Check availability</a>
+        </div>
+        <div class="check__card" data-reveal>
+          {rooms.map((r) => (
+            <section style={`--a:${r.a}`}>
+              <h3>{r.n}</h3>
+              <ul role="list">
+                {r.items.map((it, k) => (
+                  <li style={`--a:${r.a + k * 0.05}`}>
+                    <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></i>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec why-sec" aria-labelledby="why-h">
+      <div class="wrap">
+        <h2 id="why-h" data-split>What you can expect</h2>
+        <ol class="why" role="list">
+          {why.map((w, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="why__n" aria-hidden="true">{i + 1}</span>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="process" class="sec process" data-scrub aria-labelledby="proc-h">
+      <div class="wrap">
+        <h2 id="proc-h" data-split>Four steps, then it is done</h2>
+        <ol class="steps" role="list">
+          {steps.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="steps__n">{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <i class="steps__line" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <section class="wrap band-wrap" aria-labelledby="band-h">
+      <div class="band">
+        <i class="band__b band__b--1" aria-hidden="true"></i>
+        <i class="band__b band__b--2" aria-hidden="true"></i>
+        <i class="band__b band__b--3" aria-hidden="true"></i>
+        <h2 id="band-h" data-split>Pick a day. We handle the rest.</h2>
+        <a class="btn btn--citrus" href="#contact" data-reveal>Check availability</a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" data-split>Sample reviews</h2>
+        <ul class="rev" role="list">
+          {reviews.map((r, i) => (
+            <li data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="tag">Sample</span>
+              <blockquote>“{r.q}”</blockquote>
+              <p>{r.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="area" class="sec area" aria-labelledby="area-h">
+      <div class="wrap area__in">
+        <div>
+          <h2 id="area-h" data-split>Across the Twin Cities</h2>
+          <ul class="towns" role="list">{towns.map((t) => <li>{t.n}</li>)}</ul>
+        </div>
+        <figure class="map" data-reveal>
+          <svg viewBox="0 0 1000 560" role="img" aria-label="Stylized map of the towns served, not to scale">
+            {towns.filter((t) => t !== hub).map((t, i) => (
+              <path class="map__route" style={`--i:${i}`} pathLength="1" d={`M${hub.x} ${hub.y} Q${(hub.x + t.x) / 2} ${Math.min(hub.y, t.y) - 60} ${t.x} ${t.y}`} />
+            ))}
+            {towns.map((t, i) => (
+              <g class="map__town" style={`--i:${i}`} transform={`translate(${t.x} ${t.y})`}>
+                <circle r={t === hub ? 11 : t.big ? 9 : 6} />
+                <text {...{ above: { y: -20, 'text-anchor': 'middle' }, below: { y: 1, dy: '1.15em', 'text-anchor': 'middle' }, left: { x: -18, dy: '0.35em', 'text-anchor': 'end' }, right: { x: 18, dy: '0.35em', 'text-anchor': 'start' } }[t.l]}>{t.n}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Stylized, not to scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" aria-labelledby="ct-h">
+      <div class="wrap contact__in">
+        <div>
+          <h2 id="ct-h" data-split>Reserve a recurring clean</h2>
+          <a class="contact__phone" href="#contact" aria-label={`Demo phone number ${phone}`}>{phone}</a>
+          <p class="muted">Demo number. This site places no calls and sends nothing.</p>
+        </div>
+        <form class="form" data-demo-form>
+          <fieldset data-chips="single">
+            <legend>How often</legend>
+            <div class="chips">
+              {['Weekly', 'Every 2 weeks', 'Monthly', 'One time'].map((f, i) => <button type="button" class="chip" aria-pressed={i === 1 ? 'true' : 'false'}>{f}</button>)}
+            </div>
+          </fieldset>
+          <fieldset data-chips="multi">
+            <legend>Best days</legend>
+            <div class="chips">
+              {days.map((d, i) => <button type="button" class="chip" aria-pressed={i === 2 ? 'true' : 'false'}>{d}</button>)}
+            </div>
+          </fieldset>
+          <fieldset data-chips="single">
+            <legend>Time</legend>
+            <div class="chips">
+              {['Morning', 'Midday', 'Afternoon'].map((f, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+            </div>
+          </fieldset>
+          <label>Name<input name="name" autocomplete="off" /></label>
+          <label>Phone or email<input name="contact" autocomplete="off" /></label>
+          <button class="btn" type="submit">Reserve my clean</button>
+          <p class="form__note" role="status" aria-live="polite" hidden>Demo only: nothing was sent.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <p class="ft__mark">Home, reset.</p>
+      <p class="muted">Clearwater Home Care. House cleaning for Twin Cities homes.</p>
+      <p class="muted ft__demo">A fictional company. Website by <a href="/">Accelera</a>, built to show what yours could look like. <a href="/work/">See all demos</a></p>
+    </div>
+  </footer>
+
+  <a class="btn demo-sticky" href="#contact">Book a clean</a>
+</DemoLayout>
+
+<script>
+  import { bootDemoScene } from '../../scripts/demo-3d';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) bootDemoScene(root, () => import('../../demos/cleaning/scene'));
+
+  // Before / After slider: drives the scene's wipe by hand; scrolling hands control back to the page.
+  const slider = document.querySelector<HTMLInputElement>('[data-wipe]');
+  slider?.addEventListener('input', () => dispatchEvent(new CustomEvent('demo:wipe', { detail: Number(slider.value) / 100 })));
+  addEventListener(
+    'scroll',
+    () => {
+      if (!slider || !root) return;
+      const r = root.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      const x = Math.min(1, Math.max(0, (p - 0.16) / 0.64));
+      slider.value = String(Math.round(x * x * (3 - 2 * x) * 100));
+    },
+    { passive: true },
+  );
+
+  // Chips: single-select groups behave like radios, multi-select like toggles.
+  document.querySelectorAll<HTMLElement>('[data-chips]').forEach((g) =>
+    g.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
+      if (!b) return;
+      if (g.dataset.chips === 'multi') b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      else g.querySelectorAll('.chip').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    }),
+  );
+
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.form__note')!.hidden = false;
+  });
+</script>
+
+<style is:global>
+  html {
+    --bg: #f1f9fa;
+    --surface: #ffffff;
+    --fg: #0d2e33;
+    --muted: #3f6166;
+    --accent: #0f6c73;
+    --citrus: #e9c34a;
+    --line: rgba(15, 108, 115, 0.18);
+    --font-display: 'Chillax', system-ui, sans-serif;
+    --font-body: 'Supreme', system-ui, sans-serif;
+    --ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  h2 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    max-width: 20ch;
+  }
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: 700 1rem/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -14px var(--accent);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .btn--sm {
+    min-height: 2.6rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  .btn--citrus {
+    background: var(--citrus);
+    color: var(--fg);
+  }
+
+  /* Header */
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem max(1.25rem, calc((100% - 1200px) / 2));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    color: var(--accent);
+    font: 600 1.2rem/1 var(--font-display);
+    text-decoration: none;
+  }
+  .logo svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .logo span {
+    color: var(--fg);
+  }
+  .logo small {
+    margin-left: 0.15rem;
+    color: var(--muted);
+    font: 500 1.2rem/1 var(--font-display);
+  }
+  .hd nav {
+    display: none;
+    gap: 1.75rem;
+  }
+  .hd nav a {
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hd nav a:hover {
+    color: var(--accent);
+  }
+  @media (min-width: 900px) {
+    .hd nav {
+      display: flex;
+    }
+  }
+
+  /* Hero: pinned for 3 screens while the counter is wiped clean */
+  .hero {
+    --hd-h: 4.4rem;
+    height: 300svh;
+  }
+  .hero__pin {
+    position: sticky;
+    top: var(--hd-h);
+    height: calc(100svh - var(--hd-h));
+    overflow: hidden;
+    display: grid;
+    align-items: end;
+    background: var(--bg);
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    mask-image: linear-gradient(180deg, transparent, #000 9%, #000 90%, transparent);
+  }
+  /* Desktop: the lead stops short of the counter edge. */
+  @media (min-width: 900px) {
+    .hero__copy .lead {
+      max-width: 24rem;
+    }
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+    padding: 0 1.25rem 2rem;
+    max-width: 40rem;
+    opacity: calc(1 - var(--p, 0) * 3.2);
+    transform: translateY(calc(var(--p, 0) * -6rem));
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.6rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  .lead {
+    margin-top: 1.25rem;
+    max-width: 28rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .cmp {
+    display: inline-grid;
+    grid-template-columns: auto 11rem auto;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .cmp input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    background: transparent;
+    accent-color: var(--accent);
+    cursor: ew-resize;
+  }
+  html:not(.motion) .cmp {
+    display: none;
+  }
+  .hero__caps {
+    position: absolute;
+    z-index: 2;
+    left: max(1.25rem, calc((100% - 1200px) / 2));
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero__caps li {
+    --on: clamp(0, min((var(--p, 0) - var(--a)) * 30, (var(--b) - var(--p, 0)) * 30), 1);
+    grid-area: 1 / 1;
+    width: min(23rem, 100%);
+    padding: 1.25rem 1.4rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 20px 50px -24px rgba(13, 46, 51, 0.35), inset 0 0 0 1px var(--line);
+    backdrop-filter: blur(10px);
+    opacity: var(--on);
+    transform: translateX(calc((1 - var(--on)) * -2rem));
+    /* Off-screen while hidden, so the last caption's button can't be tapped invisibly. */
+    translate: 0 calc(clamp(0, 1 - var(--on) * 40, 1) * 100vh);
+    font: 500 clamp(1.05rem, 0.9rem + 0.7vw, 1.35rem) / 1.3 var(--font-display);
+  }
+  .hero__caps .btn {
+    margin-top: 1rem;
+  }
+  .hero__caps b {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+  @media (min-width: 900px) {
+    .hero__pin {
+      align-items: center;
+    }
+    .hero__copy {
+      padding: 0 0 0 max(1.25rem, calc((100% - 1200px) / 2));
+    }
+  }
+  html:not(.motion) .hero__stage img {
+    object-position: 100% 50%;
+  }
+  @media (min-width: 900px) {
+    /* No scene runs (reduced motion): keep the still poster clear of the copy. */
+    html:not(.motion) .hero__stage img {
+      object-fit: contain;
+    }
+  }
+  @media (max-width: 899px) {
+    .hd .btn {
+      display: none;
+    }
+    .hero__stage {
+      bottom: calc(57% - 30% * min(1, var(--p, 0) * 3));
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 1.2rem + 4.8vw, 3.3rem);
+    }
+    .hero__copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-bottom: 5.5rem;
+    }
+    .lead {
+      margin-top: 0.8rem;
+      font-size: 1rem;
+    }
+    .hero__ctas {
+      margin-top: 1rem;
+    }
+    .hero__ctas .btn--ghost {
+      display: none;
+    }
+    .cmp {
+      margin-top: 0.9rem;
+      grid-template-columns: auto 9rem auto;
+    }
+    .hero__caps {
+      top: auto;
+      bottom: calc(6rem + env(safe-area-inset-bottom));
+      translate: none;
+      left: 1.25rem;
+      right: 1.25rem;
+    }
+    .hero__caps li {
+      align-self: end;
+      width: 100%;
+    }
+    .hero__caps .btn {
+      display: none;
+    }
+  }
+  .motion .hero__copy {
+    will-change: opacity, transform;
+  }
+
+  /* Marquee */
+  .marq {
+    overflow: hidden;
+    padding-block: 1.1rem;
+    background: var(--accent);
+    color: #fff;
+  }
+  .marq__track {
+    display: flex;
+    width: max-content;
+    animation: marq 38s linear infinite;
+  }
+  .marq ul {
+    display: flex;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0 1.25rem;
+    list-style: none;
+    font: 500 clamp(1.1rem, 1rem + 0.6vw, 1.5rem) / 1 var(--font-display);
+    white-space: nowrap;
+  }
+  .marq li::after {
+    content: '';
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-left: 2.5rem;
+    border-radius: 50%;
+    background: var(--citrus);
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sections */
+  .sec {
+    padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+  }
+  .svc {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc li {
+    padding: 2rem;
+    border-radius: 2rem;
+    background: var(--surface);
+    box-shadow: 0 24px 60px -34px rgba(15, 108, 115, 0.45), inset 0 0 0 1px var(--line);
+    transition: translate 0.4s var(--ease);
+  }
+  .svc li:hover {
+    translate: 0 -0.4rem;
+  }
+  .svc p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+  .svc__bub {
+    position: relative;
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff 0 10%, #bfe9ea 38%, #5fbcc1 100%);
+  }
+  .svc__bub i {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--citrus);
+  }
+  .svc__bub i:first-child {
+    right: -0.2rem;
+    top: 0.1rem;
+    width: 1rem;
+    height: 1rem;
+  }
+  .svc__bub i:last-child {
+    left: -0.3rem;
+    bottom: 0.2rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--accent);
+  }
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+    }
+    .svc li:nth-child(2) {
+      margin-top: 3rem;
+    }
+  }
+
+  .check {
+    background: var(--surface);
+  }
+  .check__in {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .check__in .muted {
+    margin: 1.5rem 0 1.75rem;
+    max-width: 26rem;
+  }
+  .check__card {
+    display: grid;
+    gap: 1.75rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-radius: 2rem;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .check__card h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+  }
+  .check__card ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .check__card li {
+    --on: clamp(0, calc((var(--p, 1) - var(--a)) * 14), 1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .check__card li i {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(calc(0.55 + var(--on) * 0.45));
+    opacity: calc(0.25 + var(--on) * 0.75);
+  }
+  .check__card li i svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    opacity: var(--on);
+  }
+  @media (min-width: 900px) {
+    .check__in {
+      grid-template-columns: 5fr 7fr;
+    }
+    .check__card {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .why {
+    display: grid;
+    gap: 2.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .why__n {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--citrus);
+    color: var(--fg);
+    font: 600 1.5rem/1 var(--font-display);
+  }
+  .why p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    max-width: 24rem;
+  }
+  @media (min-width: 900px) {
+    .why {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .process {
+    background: var(--surface);
+  }
+  .steps {
+    display: grid;
+    gap: 2.5rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font: 600 1.3rem/1 var(--font-display);
+  }
+  .steps__line {
+    display: none;
+    height: 3px;
+    margin-top: 3rem;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--citrus));
+    transform-origin: 0 50%;
+    transform: scaleX(clamp(0, calc(var(--p, 1) * 1.8 - 0.3), 1));
+  }
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .steps__line {
+      display: block;
+    }
+  }
+
+  .band-wrap {
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .band {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+    border-radius: 2.5rem;
+    background: var(--accent);
+    color: #fff;
+  }
+  .band > h2,
+  .band > .btn {
+    position: relative;
+    z-index: 1;
+  }
+  .band__b {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 60%);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  }
+  .band__b--1 {
+    right: 8%;
+    top: -3rem;
+    width: 9rem;
+    height: 9rem;
+  }
+  .band__b--2 {
+    right: 26%;
+    bottom: -2rem;
+    width: 5rem;
+    height: 5rem;
+  }
+  .band__b--3 {
+    left: 45%;
+    top: 1rem;
+    width: 2rem;
+    height: 2rem;
+    background: var(--citrus);
+    box-shadow: none;
+  }
+
+  .rev {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rev li {
+    padding: 2rem;
+    border-radius: 2rem;
+    background: var(--surface);
+    box-shadow: 0 24px 60px -36px rgba(15, 108, 115, 0.45), inset 0 0 0 1px var(--line);
+  }
+  .rev blockquote {
+    margin: 1rem 0;
+    font: 500 clamp(1.4rem, 1.1rem + 1vw, 1.9rem) / 1.2 var(--font-display);
+  }
+  .rev p {
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--citrus);
+    color: var(--fg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .rev {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+    }
+    .rev li:nth-child(2) {
+      margin-top: 2.5rem;
+    }
+    .rev li:nth-child(3) {
+      margin-top: 5rem;
+    }
+  }
+
+  .area__in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .towns li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.95rem;
+  }
+  .map {
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 2rem;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .map svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .map__route {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+  .motion .map:not(.is-in) .map__route {
+    stroke-dashoffset: 1;
+  }
+  .motion .map .map__route {
+    transition: stroke-dashoffset 1.4s var(--ease) calc(0.3s + var(--i) * 0.12s);
+  }
+  .map__town circle {
+    fill: var(--accent);
+    stroke: var(--citrus);
+    stroke-width: 4;
+    paint-order: stroke;
+  }
+  .map__town text {
+    fill: var(--fg);
+    font: 500 28px var(--font-body);
+  }
+  @media (max-width: 899px) {
+    .map__town text {
+      font-size: 44px;
+    }
+    .towns {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (min-width: 900px) {
+    .area__in {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .contact {
+    background: var(--surface);
+  }
+  .contact__in {
+    display: grid;
+    gap: 3rem;
+  }
+  .contact__phone {
+    display: block;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--accent);
+    font: 600 clamp(2rem, 1.4rem + 2.6vw, 3.5rem) / 1 var(--font-display);
+    text-decoration: none;
+  }
+  .form {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border-radius: 2rem;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .form fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .form legend,
+  .form label {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .form legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--fg);
+    font: 500 0.95rem/1 var(--font-body);
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: none;
+  }
+  .form label {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .form input {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+  }
+  .form__note {
+    color: var(--fg);
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .contact__in {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .ft {
+    padding-block: 4rem 3rem;
+  }
+  .ft__in {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ft__mark {
+    color: var(--accent);
+    font: 600 clamp(2.4rem, 1.2rem + 5vw, 5.5rem) / 1 var(--font-display);
+  }
+  .ft__demo {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .ft__demo a {
+    color: var(--accent);
+  }
+</style>

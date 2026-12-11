@@ -19,7 +19,7 @@ async (page, only) => {
     }
   };
   const paths = ['/', '/website-design-minnesota/', '/free-website-audit/', '/content-packages/', '/plumbers/', '/roofers/', '/auto-repair/',
-    '/contractors/', '/pricing/', '/how-it-works/', '/about/', '/faq/', '/contact/', '/privacy/'];
+    '/contractors/', '/pricing/', '/how-it-works/', '/about/', '/faq/', '/contact/', '/privacy/', '/who-we-help/', '/work/'];
   const lp = ['/lp/trades/', '/lp/trades-quick/', '/lp/plumbers/', '/lp/roofers/', '/lp/auto-repair/'];
   const widths = [[390, 844], [768, 1024], [1024, 768], [1440, 900]];
   const fresh = async (opts = {}) => {

@@ -23,8 +23,8 @@ const pieces = [
   <div class="container ch__grid">
     <div class="ch__copy">
       <p class="kicker">01 · Websites</p>
-      <h2 id="websites-h" data-split>Your trade. Your towns. <em class="key">One tap</em> to call.</h2>
-      <p class="lead" data-reveal>We build a website around the work you want more of and the places you do it. It loads fast on a phone and puts your number one tap away.</p>
+      <h2 id="websites-h" data-split>Make it easy to <em class="key">hire you.</em></h2>
+      <p class="lead" data-reveal>We build your site around the services you offer and the places you work. Customers can call for service, ask for a quote, or book an appointment, depending on how you work.</p>
       <ul class="ch__facts" role="list">
         <li data-reveal style="--d:.05s"><Term term={terms.delivery} /></li>
         <li data-reveal style="--d:.1s">{terms.approveFirst.value}</li>
@@ -32,12 +32,14 @@ const pieces = [
         <li data-reveal style="--d:.2s"><Term term={terms.noRetainer} /></li>
         <li data-reveal style="--d:.25s"><a href={speedToLead.href}>{speedToLead.name}</a> for new sites and rebuilds</li>
       </ul>
-      <a class="ch__more" href="/website-design-minnesota/">How we build websites <Icon name="arrow" size={18} /></a>
+      <p class="ch__preview">Want to see what your site could look like? I'll build you a free preview — your logo, your services, your reviews. Send me your web address and I'll send back the link.</p>
+      <a class="ch__more" href="mailto:hello@accelera.studio?subject=Free%20website%20preview" data-track="preview_request" data-track-label="websites_chapter">Request your free preview <Icon name="arrow" size={18} /></a>
+      <p><a href="/work/">See our work</a> · <a href="/who-we-help/">Who we help</a></p>
     </div>
 
-    <figure class="mock" data-scrub aria-label="Sample website for a fictional plumbing business, assembling piece by piece">
-      <div class="mock__frame">
-        <div class="mock__bar"><i></i><i></i><i></i><span>kettlecreek-sample.site</span></div>
+    <figure class="mock" data-scrub aria-label="Sample website for a fictional service business, assembling piece by piece">
+      <div class="mock__frame" data-depth>
+        <div class="mock__bar"><i></i><i></i><i></i><span>your-business.site</span></div>
         <div class="mock__page">
           {pieces.map((p) => <div class:list={['mp', p.cls]} style={`--s:${p.s};--dx:${p.dx};--dy:${p.dy}`} />)}
         </div>
@@ -83,6 +85,16 @@ const pieces = [
     background: var(--signal);
     vertical-align: 0.1em;
   }
+  .ch__preview {
+    margin-top: var(--s-5);
+    font-size: var(--fs-small);
+    color: var(--off-white);
+    background: rgba(255, 90, 31, 0.1);
+    border: 1px solid rgba(255, 90, 31, 0.3);
+    border-radius: var(--r-pill);
+    padding: var(--s-3) var(--s-4);
+    max-width: 34rem;
+  }
   .ch__more {
     display: inline-flex;
     align-items: center;
@@ -90,6 +102,19 @@ const pieces = [
     min-height: var(--tap);
     margin-top: var(--s-5);
     font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ch__more:hover {
+    transform: translateY(-2px) rotateX(5deg);
+    box-shadow: 0 10px 30px -10px var(--signal);
+  }
+  /* Sample site mock frame tilt */
+  .mock__frame {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .mock__frame:hover {
+    transform: rotateX(8deg) rotateY(-4deg) scale(1.02);
+    box-shadow: 0 40px 100px -40px rgba(255, 90, 31, 0.3);
   }
   @media (min-width: 1024px) {
     .ch__grid {

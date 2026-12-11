@@ -12,7 +12,8 @@ export const GET: APIRoute = ({ site }) => {
     `> ${business.description}`,
     `Service area: ${serviceArea.join(', ')} counties, Minnesota. Twin Cities only. Founder: ${business.founder}.`,
     section('Services', 'service'),
-    section('Trades', 'trade'),
+    ...pages.filter((p) => p.path === '/who-we-help/').map(link),
+    section('Trade-specific pages', 'trade'),
     section('Company', 'company'),
   ].join('\n\n');
   return new Response(body + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

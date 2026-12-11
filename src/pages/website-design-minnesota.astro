@@ -16,7 +16,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Website design', path }];
 const faq = [
   {
     q: 'Will my site show up on Google?',
-    a: 'We build every page around your trade and the towns you serve, which is what search engines and people look for. No one can promise a ranking, and we will not.',
+    a: 'We build every page around your services and the places you serve, which is what search engines and people look for. No one can promise a ranking, and we will not.',
   },
   {
     q: 'Do I need a new site if I already have one?',
@@ -37,7 +37,7 @@ const site = Astro.site!;
   title="Web Design for Twin Cities Contractors & Trades | Accelera"
   description="Website design for Twin Cities plumbers, roofers, auto shops and contractors. Built to be found for your trade and towns, with your number one tap away."
   schema={[
-    serviceSchema(site, 'Website design for trades', 'Websites for plumbers, roofers, auto repair shops and contractors in the Twin Cities metro.', path),
+    serviceSchema(site, 'Website design for service businesses', 'Mobile-friendly websites for service businesses in the Twin Cities metro.', path),
     breadcrumbSchema(site, crumbs),
     faqSchema(faq),
   ]}
@@ -49,14 +49,13 @@ const site = Astro.site!;
     crumbs={crumbs}
   />
 
-  <Section id="why" kicker="The job" title="What a trade website has to do" layout="split">
+  <Section id="why" kicker="The job" title="What your website has to do" layout="split">
     <div class="prose">
-      <p>When a pipe bursts or a roof leaks, people search for help close by. They call one of the first few names they see.</p>
+      <p>A homeowner looking for a cleaner, a dog owner looking for a groomer, and a driver who needs a repair all need clear answers about the service before they reach out.</p>
       <p>
-        Your site has two jobs. Be one of those names for the work you want. Then make the next step easy: one tap to call, or a
-        time they can book.
+        Show the services you offer and where you work. Then give people a clear next step, whether that means a call, a quote request, or a time they can book.
       </p>
-      <p>Pretty pictures do not do either of those things on their own. Clear words about your trade and your towns do.</p>
+      <p>We plan that contact path with you before we start the design.</p>
     </div>
   </Section>
 
@@ -64,8 +63,8 @@ const site = Astro.site!;
     <Checklist
       items={[
         'A page for each kind of job you want more of',
-        'Your trade and your towns in plain words',
-        'Your phone number one tap away on every page',
+        'Your services and service area in plain words',
+        'An easy way to call or request a quote',
         'Built to load fast on a phone',
         'Online booking built in, if you add it',
         'You check the finished site and approve it before launch',
